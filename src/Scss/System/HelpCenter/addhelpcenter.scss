@@ -1,0 +1,77 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+
+.AddHelpCenter-container {
+  @include mixin.main_page;
+
+  .addhelpcenter-container {
+    @include mixin.page;
+
+    .addhelpcenter-headingname {
+      @include mixin.heading_name_text;
+
+      &::before {
+        @include mixin.heading_name;
+      }
+    }
+
+    .addhelpcenter-form-container {
+      @include mixin.page_size;
+
+      .form-row {
+        @include form_mixin.form-row;
+
+        .form-group.full-width {
+          width: 100%;
+          margin-right: 0;
+        }
+      }
+
+      form {
+        width: 100%;
+      }
+
+      .form-group {
+        label {
+          @include form_mixin.form_label;
+        }
+
+        input,
+        textarea {
+          @include form_mixin.form_input;
+          width: 100%;
+          box-sizing: border-box;
+        }
+
+        &.full-width {
+          width: 100%;
+          margin-right: 0;
+        }
+
+        .helpcenter-char-count {
+          display: block;
+          margin-top: 6px;
+          font-size: 0.78rem;
+          color: var(--text-secondary, #6c757d);
+          text-align: right;
+        }
+      }
+
+      .form-actions {
+        @include form_mixin.btn_group;
+
+        .save-btn {
+          @include form_mixin.save_btn;
+        }
+
+        .cancel-btn {
+          @include form_mixin.cancel_btn;
+        }
+      }
+    }
+  }
+}
+
+.alert {
+  @include mixin.alert;
+}

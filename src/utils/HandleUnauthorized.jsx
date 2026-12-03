@@ -1,0 +1,22 @@
+import { removeOwnerFcmToken } from './firebase';
+
+const HandleUnauthorized = (result, logoutUser) => {
+    const currentUrl = window.location.href;
+    const URL = import.meta.env.VITE_URL;
+
+    if (["Unauthorized, Token Not Get", "Unauthorized, Token does not match", "Token expired, please log in again", "Invalid token, please log in again"].includes(result?.message)) {
+        console.log("Unauthorized / Token expired. Cleaning FCM and redirecting to Signin...");
+        try {
+            removeOwnerFcmToken();
+        } catch { /* ignore */ }
+
+        if (!currentUrl.includes(URL)) {
+            logoutUser();
+            window.location.href = URL;
+            return false;
+        }
+    }
+    return false;
+};
+
+export default HandleUnauthorized;

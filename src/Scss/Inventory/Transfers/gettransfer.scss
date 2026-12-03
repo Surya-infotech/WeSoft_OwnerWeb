@@ -1,0 +1,100 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.tablediv {
+  @include table_mixin.main_table;
+
+  .transfertable,
+  .itemtable {
+    @include table_mixin.table;
+
+    thead {
+      th {
+        @include table_mixin.table_thead;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    tbody {
+      tr {
+        @include table_mixin.table_tr;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    .tdclick {
+      @include table_mixin.table_tdclick;
+    }
+
+    .edit-icon {
+      @include table_mixin.edit_icon;
+    }
+
+    .delete-icon {
+      @include table_mixin.delete_icon;
+    }
+
+    .receive-icon {
+      color: #059669 !important;
+      padding: 3px;
+
+      &:hover:not(:disabled) {
+        background-color: #059669 !important;
+        color: #ffffff !important;
+      }
+    }
+
+    .dispatch-icon {
+      color: #2563eb !important;
+      padding: 3px;
+
+      &:hover:not(:disabled) {
+        background-color: #2563eb !important;
+        color: #ffffff !important;
+      }
+    }
+
+    .cancel-icon {
+      color: #dc2626 !important;
+      padding: 3px;
+
+      &:hover:not(:disabled) {
+        background-color: #dc2626 !important;
+        color: #ffffff !important;
+      }
+    }
+
+    .action-cell {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+
+      .edit-icon,
+      .receive-icon,
+      .dispatch-icon,
+      .cancel-icon {
+        flex-shrink: 0;
+      }
+    }
+  }
+}
+
+.cancel-transfer-message {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+
+  .cancel-transfer-note {
+    display: block;
+    margin-top: 8px;
+    color: #dc2626;
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,40 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.DatewiseReport-container {
+    @include mixin.main_page;
+
+    .Datewisereport-container {
+        @include mixin.page;
+
+        .Datewisereport-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .Datewisereport-form-container {
+            @include mixin.page_size;
+
+            .Datewisereport-header {
+                @include mixin.page_header;
+
+                .dropdowns-wrapper {
+                    display: flex;
+                    gap: 15px;
+                    flex-wrap: wrap;
+
+                    .branch-dropdown-container,
+                    .fiscal-year-dropdown-container {
+                        min-width: 200px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

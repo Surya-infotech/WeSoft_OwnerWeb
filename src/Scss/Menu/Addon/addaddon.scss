@@ -1,0 +1,234 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+
+.AddAddon-container {
+  @include mixin.main_page;
+
+  .Addaddon-container {
+    @include mixin.page;
+
+    .AddAddon-headingname {
+      @include mixin.heading_name_text;
+
+      &::before {
+        @include mixin.heading_name;
+      }
+    }
+
+    .horizontal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px;
+      margin-bottom: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: color-mix(in srgb, var(--secondary-color) 22%, var(--background-color));
+      box-shadow: var(--shadow-sm);
+
+      .tab-button {
+        flex: 1 1 auto;
+        min-width: min(120px, 100%);
+        min-height: 44px;
+        padding: 10px 18px;
+        border: none;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--muted-text);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+
+        &:hover:not(.active):not(:disabled) {
+          color: var(--text-color);
+          background: color-mix(in srgb, var(--primary-color) 10%, transparent);
+        }
+
+        &:focus-visible {
+          outline: 2px solid color-mix(in srgb, var(--primary-color) 45%, transparent);
+          outline-offset: 2px;
+        }
+
+        &.active {
+          background: var(--page-color);
+          color: var(--primary-color);
+          box-shadow: var(--shadow-sm);
+          border: 1px solid color-mix(in srgb, var(--primary-color) 18%, var(--border-color));
+        }
+
+        &:disabled {
+          cursor: not-allowed;
+          opacity: 0.5;
+        }
+      }
+    }
+
+    .AddAddon-form-container {
+      @include mixin.page_size;
+      height: auto !important;
+
+      .form-row {
+        @include form_mixin.form-row;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .form-group {
+        label {
+          @include form_mixin.form_label;
+        }
+
+        input {
+          @include form_mixin.form_input;
+        }
+      }
+
+      .add-button-container {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 10px;
+      }
+
+      .branchbtn {
+        border-radius: 5px !important;
+        font-size: 14px;
+        width: 35px;
+        height: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white !important;
+      }
+
+      .add-btn {
+        background-color: var(--primary-color) !important;
+        border-radius: 5px !important;
+        color: white !important;
+
+        &:hover {
+          background-color: var(--primary-color) !important;
+        }
+      }
+
+      .branch-pricing-section {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 25px;
+
+        .branch-price-row {
+          background: color-mix(in srgb, var(--secondary-color) 4%, var(--page-color));
+          border: 1px solid var(--border-color);
+          border-radius: var(--radius-md);
+          padding: 20px 24px;
+          display: grid;
+          grid-template-columns: 2fr 1fr auto;
+          align-items: flex-start;
+          gap: 20px;
+          box-shadow: var(--shadow-sm);
+          transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+          &:hover {
+            border-color: color-mix(in srgb, var(--primary-color) 35%, var(--border-color));
+            box-shadow: var(--shadow-md);
+          }
+
+          .form-group {
+            margin: 0 !important;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+
+            >div {
+              display: flex;
+              flex-direction: column;
+              width: 100%;
+            }
+
+            label,
+            div>label {
+              @include form_mixin.form_label;
+            }
+
+            input {
+              @include form_mixin.form_input;
+              margin-bottom: 0 !important;
+              height: 42px;
+            }
+
+            .dropdown,
+            .dropdown-component-container {
+              margin-bottom: 0 !important;
+              position: relative !important;
+            }
+
+            .dropdownbtn {
+              height: 42px;
+              margin-bottom: 0 !important;
+            }
+
+            .dropdownul {
+              position: absolute !important;
+              top: 100% !important;
+              left: 0 !important;
+              margin-top: 4px !important;
+              z-index: 1050 !important;
+            }
+          }
+
+          .branch-remove-placeholder {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            align-self: flex-end;
+          }
+
+          .remove-btn {
+            margin: 0 !important;
+            background-color: #dc3545 !important;
+            border-radius: 5px !important;
+            flex-shrink: 0;
+            align-self: flex-end;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            &:hover {
+              background-color: #bd2130 !important;
+            }
+          }
+        }
+      }
+
+      .button-group {
+        @include form_mixin.btn_group;
+
+        button {
+          @include form_mixin.btn;
+        }
+
+        .next-btn {
+          @include form_mixin.save_btn;
+          width: auto !important;
+        }
+      }
+
+      .submit-btn {
+        @include form_mixin.save_btn;
+      }
+
+      .cancelbtn {
+        @include form_mixin.cancel_btn;
+      }
+    }
+  }
+}
+
+.alert {
+  @include mixin.alert;
+}

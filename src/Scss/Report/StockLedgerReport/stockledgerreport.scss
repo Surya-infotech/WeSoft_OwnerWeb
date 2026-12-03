@@ -1,0 +1,25 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.StockLedgerReport-container {
+    @include mixin.main_page;
+
+    .stockledgerreport-container {
+        @include mixin.page;
+
+        .stockledgerreport-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .stockledgerreport-form-container {
+            @include mixin.page_size;
+
+            .stockledgerreport-header {
+                @include mixin.page_header;
+            }
+        }
+    }
+}

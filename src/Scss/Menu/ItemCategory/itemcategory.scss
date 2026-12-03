@@ -1,0 +1,33 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.ItemCategory-container {
+    @include mixin.main_page;
+
+    .itemcategory-container {
+        @include mixin.page;
+
+        .itemcategory-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .itemcategory-form-container {
+            @include mixin.page_size;
+
+            .itemcategory-header {
+                @include mixin.page_header;
+
+                .add-new-btn {
+                    @include mixin.add_new_btn;
+                }
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

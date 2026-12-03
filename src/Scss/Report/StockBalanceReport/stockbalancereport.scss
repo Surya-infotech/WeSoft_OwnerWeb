@@ -1,0 +1,25 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.StockBalanceReport-container {
+    @include mixin.main_page;
+
+    .stockbalancereport-container {
+        @include mixin.page;
+
+        .stockbalancereport-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .stockbalancereport-form-container {
+            @include mixin.page_size;
+
+            .stockbalancereport-header {
+                @include mixin.page_header;
+            }
+        }
+    }
+}

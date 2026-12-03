@@ -1,0 +1,372 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+
+.AddRecipe-container {
+    @include mixin.main_page;
+
+    .Addrecipe-container {
+        @include mixin.page;
+
+        .Addrecipe-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .Addrecipe-form-container {
+            @include mixin.page_size;
+
+            .form-row {
+                @include form_mixin.form_row;
+            }
+
+            .form-group {
+                label {
+                    @include form_mixin.form_label;
+                }
+
+                input,
+                select,
+                textarea {
+                    @include form_mixin.form_input;
+                    width: 100%;
+                }
+            }
+
+            .recipe-items-container {
+                margin-top: 0;
+                margin-bottom: 25px;
+
+                .recipe-items-header-bar {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 12px;
+
+                    .section-label {
+                        font-weight: 600;
+                        font-size: 15px;
+                        color: var(--text-color);
+                        margin: 0;
+                    }
+                }
+
+                .add-ingredient-inline-btn {
+                    margin-top: 14px;
+                    background: none;
+                    border: none;
+                    color: var(--primary-color);
+                    font-size: 13px;
+                    cursor: pointer;
+                    font-weight: 600;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 4px;
+                    padding: 4px 8px;
+                    border-radius: var(--radius-sm);
+                    transition: background-color 0.2s;
+
+                    &:hover {
+                        background-color: color-mix(in srgb, var(--primary-color) 10%, transparent);
+                    }
+                }
+            }
+
+            .recipe-items-table {
+                background-color: var(--background-color);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-sm);
+                padding: 15px;
+                margin-top: 10px;
+
+                .table-header {
+                    display: flex;
+                    gap: 15px;
+                    padding-bottom: 10px;
+                    margin-bottom: 12px;
+                    border-bottom: 1px solid var(--border-color);
+                    font-weight: 600;
+                    font-size: 13px;
+                    color: var(--text-color);
+
+                    .col-material {
+                        flex: 5;
+                    }
+
+                    .col-quantity {
+                        flex: 3;
+                    }
+
+                    .col-unit {
+                        width: 100px;
+                        text-align: center;
+                    }
+
+                    .col-action {
+                        width: 44px;
+                        text-align: center;
+                    }
+                }
+
+                .table-row {
+                    display: flex;
+                    gap: 15px;
+                    align-items: center;
+                    margin-bottom: 12px;
+
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+
+                    .col-material {
+                        flex: 5;
+
+                        .dropdownbtn {
+                            height: 44px !important;
+                            margin-bottom: 0 !important;
+                            box-sizing: border-box;
+                        }
+
+                        .dropdown {
+                            position: relative;
+                        }
+
+                        .dropdownul {
+                            position: absolute;
+                            top: 100% !important;
+                            left: 0 !important;
+                            margin-top: 4px !important;
+                            width: 100% !important;
+                            z-index: 1050 !important;
+                        }
+                    }
+
+                    .col-quantity {
+                        flex: 3;
+
+                        input {
+                            @include form_mixin.form_input;
+                            height: 44px !important;
+                            margin-bottom: 0 !important;
+                            box-sizing: border-box;
+                            width: 100%;
+                        }
+                    }
+
+                    .col-unit {
+                        width: 100px;
+
+                        input {
+                            @include form_mixin.form_input;
+                            height: 44px !important;
+                            margin-bottom: 0 !important;
+                            box-sizing: border-box;
+                            text-align: center;
+                            background-color: color-mix(in srgb, var(--form-input-color) 80%, transparent) !important;
+                            font-weight: 600;
+                            width: 100%;
+
+                            &:focus,
+                            &:hover {
+                                box-shadow: none !important;
+                            }
+                        }
+                    }
+
+                    .col-action {
+                        width: 44px;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+
+                        .delete-row-btn {
+                            background: transparent;
+                            border: none;
+                            color: #dc2626;
+                            cursor: pointer;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            width: 36px;
+                            height: 36px;
+                            border-radius: var(--radius-sm);
+                            transition: background-color 0.2s;
+
+                            &:hover {
+                                background-color: color-mix(in srgb, #dc2626 10%, transparent);
+                            }
+                        }
+                    }
+                }
+            }
+
+            .addon-recipes-section {
+                margin-top: 10px;
+
+                .addon-recipes-header-bar {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 16px;
+
+                    .section-label {
+                        font-weight: 600;
+                        font-size: 15px;
+                        color: var(--text-color);
+                        margin: 0;
+                    }
+
+                    .addon-btn {
+                        @include mixin.add_new_btn;
+                        background: #475569 !important;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 4px;
+                        padding: 6px 14px !important;
+                        font-size: 13px !important;
+                        border-radius: var(--radius-sm);
+                        height: auto !important;
+
+                        &:hover {
+                            background: #334155 !important;
+                        }
+                    }
+                }
+
+                .addon-recipes-footer-bar {
+                    display: flex;
+                    justify-content: flex-end;
+                    margin-top: 16px;
+                    margin-bottom: 24px;
+
+                    .addon-btn {
+                        @include mixin.add_new_btn;
+                        background: #475569 !important;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 4px;
+                        padding: 6px 14px !important;
+                        font-size: 13px !important;
+                        border-radius: var(--radius-sm);
+                        height: auto !important;
+
+                        &:hover {
+                            background: #334155 !important;
+                        }
+                    }
+                }
+
+                .addon-recipe-card {
+                    background: var(--background-color, #fff);
+                    border: 1px solid var(--border-color);
+                    border-radius: var(--radius-sm);
+                    padding: 18px;
+                    margin-bottom: 20px;
+
+                    .addon-card-header {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: flex-start;
+                        margin-bottom: 16px;
+                        gap: 15px;
+
+                        .addon-selector-wrap,
+                        .form-group {
+                            flex: 1;
+                            width: 100%;
+                            margin: 0 !important;
+
+                            .addon-field-label,
+                            label {
+                                @include form_mixin.form_label;
+                            }
+
+                            .dropdown {
+                                position: relative;
+                                width: 100%;
+                                margin-bottom: 0 !important;
+                            }
+
+                            .dropdownbtn {
+                                height: 44px !important;
+                                margin-bottom: 0 !important;
+                                width: 100%;
+                                box-sizing: border-box;
+                            }
+
+                            .dropdownul {
+                                position: absolute;
+                                top: 100% !important;
+                                left: 0 !important;
+                                margin-top: 4px !important;
+                                width: 100% !important;
+                                z-index: 1050 !important;
+                            }
+                        }
+
+                        .delete-card-btn {
+                            background: transparent;
+                            border: none;
+                            color: #dc2626;
+                            cursor: pointer;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            width: 44px;
+                            height: 44px;
+                            margin-top: 25px;
+                            border-radius: var(--radius-sm);
+                            transition: background-color 0.2s;
+
+                            &:hover {
+                                background-color: color-mix(in srgb, #dc2626 10%, transparent);
+                            }
+                        }
+                    }
+
+                    .add-ingredient-inline-btn {
+                        margin-top: 14px;
+                        background: none;
+                        border: none;
+                        color: var(--primary-color);
+                        font-size: 13px;
+                        cursor: pointer;
+                        font-weight: 600;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 4px;
+                        padding: 4px 8px;
+                        border-radius: var(--radius-sm);
+                        transition: background-color 0.2s;
+
+                        &:hover {
+                            background-color: color-mix(in srgb, var(--primary-color) 10%, transparent);
+                        }
+                    }
+                }
+            }
+
+            .button-group {
+                @include form_mixin.btn_group;
+
+                button {
+                    @include form_mixin.btn;
+                }
+            }
+
+            .submit-btn {
+                @include form_mixin.save_btn;
+            }
+
+            .cancelbtn {
+                @include form_mixin.cancel_btn;
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

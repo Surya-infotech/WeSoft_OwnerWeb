@@ -1,0 +1,29 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.DayCloseReport-container {
+    @include mixin.main_page;
+
+    .DayClosereport-container {
+        @include mixin.page;
+
+        .DayClosereport-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .DayClosereport-form-container {
+            @include mixin.page_size;
+
+            .DayClosereport-header {
+                @include mixin.page_header;
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

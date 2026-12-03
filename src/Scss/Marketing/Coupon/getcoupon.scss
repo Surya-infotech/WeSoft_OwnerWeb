@@ -1,0 +1,194 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+@mixin coupon-shared-badges {
+    .coupon-code-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-weight: 700;
+        font-size: 12.5px;
+        letter-spacing: 0.4px;
+        background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+        color: var(--primary-color);
+        border: 1px dashed color-mix(in srgb, var(--primary-color) 45%, transparent);
+    }
+
+    .coupon-scope-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 9px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+
+        svg {
+            font-size: 14px;
+        }
+
+        &.business {
+            background-color: rgba(16, 185, 129, 0.12);
+            color: #059669;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+
+        &.branch {
+            background-color: rgba(59, 130, 246, 0.12);
+            color: #2563eb;
+            border: 1px solid rgba(59, 130, 246, 0.25);
+        }
+    }
+}
+
+.tablediv {
+    @include table_mixin.main_table;
+
+    .coupontable {
+        @include table_mixin.table;
+
+        thead {
+            th {
+                @include table_mixin.table_thead;
+                white-space: nowrap;
+            }
+
+            td {
+                @include table_mixin.table_td;
+            }
+        }
+
+        tbody {
+            tr {
+                @include table_mixin.table_tr;
+            }
+
+            td {
+                @include table_mixin.table_td;
+                white-space: nowrap;
+                @include coupon-shared-badges;
+
+                .branch-count {
+                    cursor: pointer;
+                    color: var(--primary-color);
+                    font-weight: 600;
+                }
+            }
+        }
+
+        .edit-icon {
+            @include table_mixin.edit_icon;
+        }
+
+        .delete-icon {
+            @include table_mixin.delete_icon;
+        }
+    }
+}
+
+.coupon-detail-modal {
+    @include coupon-shared-badges;
+
+    .modal-dialog {
+        max-width: 680px;
+    }
+
+    .coupon-detail-body {
+        max-height: 75vh;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 24px;
+    }
+
+    .detail-hero-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        background: var(--hover-color, #f8fafc);
+        border: 1px solid var(--border-color, #e2e8f0);
+        border-radius: 12px;
+        gap: 16px;
+        flex-wrap: wrap;
+
+        .detail-hero-info {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+
+            .detail-coupon-name {
+                font-size: 17px;
+                font-weight: 700;
+                margin: 0;
+                color: var(--text-color, #1e293b);
+            }
+        }
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px 24px;
+
+        @media (max-width: 576px) {
+            grid-template-columns: 1fr;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+
+            .detail-label {
+                font-size: 12px;
+                font-weight: 500;
+                color: var(--text-secondary, #64748b);
+                letter-spacing: 0.2px;
+            }
+
+            .detail-value {
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--text-color, #1e293b);
+                word-break: break-word;
+
+                &.discount-value-highlight {
+                    color: #047857;
+                    font-size: 15px;
+                }
+            }
+        }
+    }
+
+    .detail-description-box {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 14px 16px;
+        background: var(--hover-color, #f8fafc);
+        border: 1px solid var(--border-color, #e2e8f0);
+        border-radius: 10px;
+
+        .detail-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary, #64748b);
+            letter-spacing: 0.2px;
+        }
+
+        .detail-description-text {
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--text-color, #1e293b);
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin: 0;
+        }
+    }
+}

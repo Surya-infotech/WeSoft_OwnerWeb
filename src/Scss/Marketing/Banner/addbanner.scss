@@ -1,0 +1,69 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+
+.AddBanner-container {
+  @include mixin.main_page;
+
+  .Addbanner-container {
+    @include mixin.page;
+
+    .Addbanner-headingname {
+      @include mixin.heading_name_text;
+
+      &::before {
+        @include mixin.heading_name;
+      }
+    }
+
+    .Addbanner-form-container {
+      @include mixin.page_size;
+
+      .form-row {
+        @include form_mixin.form-row;
+      }
+
+      .imageflex {
+        @include form_mixin.imageflex;
+      }
+
+      .form-group {
+        label {
+          @include form_mixin.form_label;
+        }
+
+        input:not([type="radio"]):not([type="file"]),
+        textarea {
+          @include form_mixin.form_input;
+        }
+
+        .radio-group {
+          @include form_mixin.radio_group;
+        }
+
+        .imgpreview {
+          @include form_mixin.imgpreview;
+        }
+      }
+
+      .button-group {
+        @include form_mixin.btn_group;
+
+        button {
+          @include form_mixin.btn;
+        }
+      }
+
+      .submit-btn {
+        @include form_mixin.save_btn;
+      }
+
+      .cancelbtn {
+        @include form_mixin.cancel_btn;
+      }
+    }
+  }
+}
+
+.alert {
+  @include mixin.alert;
+}

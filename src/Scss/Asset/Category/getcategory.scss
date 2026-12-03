@@ -1,0 +1,72 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.tablediv {
+  @include table_mixin.main_table;
+
+  .assettable,
+  .assetcategorytable {
+    @include table_mixin.table;
+
+    thead {
+      th {
+        @include table_mixin.table_thead;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    tbody {
+      tr {
+        @include table_mixin.table_tr;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    .tdclick {
+      @include table_mixin.table_tdclick;
+    }
+
+    .action-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .edit-icon {
+      @include table_mixin.edit_icon;
+    }
+
+    .delete-icon {
+      @include table_mixin.delete_icon;
+    }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 20px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      text-transform: capitalize;
+
+      &.active {
+        background-color: #ecfdf5;
+        color: #047857;
+        border-color: #a7f3d0;
+      }
+      &.inactive {
+        background-color: #f3f4f6;
+        color: #4b5563;
+        border-color: #e5e7eb;
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+
+.AddTransfer-container,
+.AddAsset-container {
+    @include mixin.main_page;
+
+    .Addtransfer-container,
+    .Addasset-container {
+        @include mixin.page;
+
+        .Addtransfer-headingname,
+        .Addasset-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .Addtransfer-form-container,
+        .Addasset-form-container {
+            @include mixin.page_size;
+            height: auto !important;
+
+            .form-row {
+                @include form_mixin.form_row;
+            }
+
+            .form-group {
+                label {
+                    @include form_mixin.form_label;
+                }
+
+                input,
+                select,
+                textarea {
+                    @include form_mixin.form_input;
+                    width: 100%;
+                }
+
+                .react-datepicker-wrapper {
+                    width: 100%;
+
+                    .react-datepicker__input-container {
+                        width: 100%;
+
+                        input {
+                            @include form_mixin.form_input;
+                            width: 100%;
+                        }
+                    }
+                }
+
+                .dropdownbtn {
+                    height: 44px !important;
+                    box-sizing: border-box;
+                }
+            }
+
+            .button-group {
+                @include form_mixin.btn_group;
+
+                button {
+                    @include form_mixin.btn;
+                }
+
+                .submit-btn {
+                    @include form_mixin.save_btn;
+                }
+
+                .cancelbtn {
+                    @include form_mixin.cancel_btn;
+                }
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

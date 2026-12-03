@@ -1,0 +1,55 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.kpi-summary-cards {
+  @include table_mixin.kpi_grid;
+}
+
+.tablediv {
+  @include table_mixin.main_table;
+
+  .reviewtable {
+    @include table_mixin.table;
+
+    thead {
+      th {
+        @include table_mixin.table_thead;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    tbody {
+      tr {
+        @include table_mixin.table_tr;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    .tdclick {
+      @include table_mixin.table_tdclick;
+    }
+
+    .edit-icon {
+      @include table_mixin.edit_icon;
+    }
+
+    .delete-icon {
+      @include table_mixin.delete_icon;
+    }
+
+    .rating-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+
+      svg {
+        color: #ffc107;
+      }
+    }
+  }
+}

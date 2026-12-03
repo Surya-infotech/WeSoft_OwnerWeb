@@ -1,0 +1,40 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.FinanceReport-container {
+    @include mixin.main_page;
+
+    .financereport-container {
+        @include mixin.page;
+
+        .financereport-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .financereport-form-container {
+            @include mixin.page_size;
+
+            .financereport-header {
+                @include mixin.page_header;
+
+                .dropdowns-wrapper {
+                    display: flex;
+                    gap: 15px;
+                    flex-wrap: wrap;
+
+                    .branch-dropdown-container,
+                    .fiscal-year-dropdown-container {
+                        min-width: 200px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

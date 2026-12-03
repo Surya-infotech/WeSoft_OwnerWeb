@@ -1,0 +1,41 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.TableReservation-container {
+    @include mixin.main_page;
+
+    .tablereservation-container {
+        @include mixin.page;
+
+        .tablereservation-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .tablereservation-form-container {
+            @include mixin.page_size;
+
+            .tablereservation-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+                flex-wrap: wrap;
+                gap: 15px;
+
+                .dropdowns-wrapper {
+                    display: flex;
+                    gap: 15px;
+                    flex-wrap: wrap;
+
+                    .branch-dropdown-container,
+                    .fiscal-year-dropdown-container {
+                        min-width: 200px;
+                    }
+                }
+            }
+        }
+    }
+}

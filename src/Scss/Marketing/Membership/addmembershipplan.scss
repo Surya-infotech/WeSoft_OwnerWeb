@@ -1,0 +1,323 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+
+.AddMembership-container {
+    @include mixin.main_page;
+
+    .Addmembership-container {
+        @include mixin.page;
+
+        .Addmembership-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .Addmembership-form-container {
+            @include mixin.page_size;
+            height: auto !important;
+
+            .form-row {
+                @include form_mixin.form_row;
+            }
+
+            .form-group {
+                label {
+                    @include form_mixin.form_label;
+                }
+
+                input:not([type="radio"]):not([type="checkbox"]):not([type="color"]):not(.dropdown-search-input):not(.color-hex-input):not(.allowance-qty-input),
+                select,
+                textarea,
+                textarea.form-control {
+                    @include form_mixin.form_input;
+                    width: 100%;
+                }
+
+                .color-input-wrapper {
+                    @include form_mixin.form_input;
+                    display: flex !important;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 4px 12px !important;
+                    min-height: 44px;
+                    height: 44px;
+                    box-sizing: border-box;
+
+                    &:focus-within {
+                        box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--primary-color) 35%, transparent) !important;
+                    }
+
+                    input[type="color"] {
+                        width: 28px;
+                        height: 28px;
+                        padding: 0;
+                        border: none;
+                        background: transparent;
+                        cursor: pointer;
+                        flex-shrink: 0;
+                        margin: 0 !important;
+                        border-radius: 6px;
+
+                        &::-webkit-color-swatch-wrapper {
+                            padding: 0;
+                        }
+
+                        &::-webkit-color-swatch {
+                            border: 1px solid var(--border-color);
+                            border-radius: 6px;
+                        }
+                    }
+
+                    input.color-hex-input {
+                        flex: 1;
+                        width: 100%;
+                        height: 100%;
+                        border: none !important;
+                        outline: none !important;
+                        background: transparent !important;
+                        padding: 0 !important;
+                        margin: 0 !important;
+                        box-shadow: none !important;
+                        color: var(--text-color) !important;
+                        font-size: 14px;
+
+                        &::placeholder {
+                            color: var(--text-color) !important;
+                            opacity: 0.6;
+                        }
+                    }
+                }
+
+                textarea,
+                textarea.form-control {
+                    resize: vertical;
+                    min-height: 96px;
+                }
+
+                .dropdown-wrapper .dropdownbtn,
+                .multidropdown-wrapper .dropdownbtn {
+                    min-height: 44px !important;
+                    height: auto !important;
+                    padding: 8px 12px !important;
+                    box-sizing: border-box;
+                }
+
+                .multidropdown-wrapper {
+                    margin-bottom: 15px;
+
+                    .dropdownbtn {
+                        margin-bottom: 0 !important;
+                    }
+                }
+
+                .radio-group {
+                    @include form_mixin.radio_group;
+                }
+
+                .icon-picker-grid {
+                    display: grid;
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
+                    gap: 8px;
+                    margin-bottom: 15px;
+
+                    .icon-picker-option {
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 6px;
+                        min-height: 44px;
+                        padding: 8px 10px;
+                        border: 1px solid var(--border-color);
+                        border-radius: var(--radius-sm);
+                        background-color: var(--form-input-color);
+                        color: var(--text-color);
+                        font-size: 13px;
+                        font-weight: 500;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        cursor: pointer;
+                        transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+
+                        &:hover {
+                            border-color: var(--primary-color);
+                        }
+
+                        .icon-picker-glyph {
+                            display: inline-flex;
+                            align-items: center;
+                            color: var(--text-color);
+                            opacity: 0.85;
+                            flex-shrink: 0;
+                        }
+
+                        &.selected {
+                            border-color: var(--primary-color);
+                            background-color: color-mix(in srgb, var(--primary-color) 10%, transparent);
+                            font-weight: 600;
+                            box-shadow: 0 0 0 1px var(--primary-color);
+
+                            .icon-picker-glyph {
+                                color: var(--primary-color);
+                                opacity: 1;
+                            }
+                        }
+                    }
+                }
+
+                .switch-wrapper {
+                    padding-top: 6px;
+                    margin-bottom: 15px;
+                }
+
+                .percentage-sign {
+                    font-weight: 500;
+                }
+            }
+
+            .allowance-table {
+                background-color: var(--background-color);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-sm);
+                padding: 15px;
+                margin-bottom: 12px;
+
+                .allowance-head {
+                    display: grid;
+                    grid-template-columns: 2fr 1fr 1fr 40px;
+                    gap: 12px;
+                    padding-bottom: 10px;
+                    margin-bottom: 12px;
+                    border-bottom: 1px solid var(--border-color);
+                    font-weight: 600;
+                    font-size: 13px;
+                    color: var(--text-color);
+                }
+
+                .col-action {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+            }
+
+            .allowance-rows {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+
+                .allowance-row {
+                    display: grid;
+                    grid-template-columns: 2fr 1fr 1fr 40px;
+                    gap: 12px;
+                    align-items: center;
+
+                    input.allowance-qty-input {
+                        @include form_mixin.form_input;
+                        margin-bottom: 0 !important;
+                        min-height: 44px !important;
+                        height: 44px !important;
+                        padding: 8px 12px !important;
+                        width: 100%;
+                        box-sizing: border-box;
+                    }
+
+                    .dropdown-wrapper {
+                        margin-bottom: 0 !important;
+                        width: 100%;
+
+                        .dropdownbtn {
+                            margin-bottom: 0 !important;
+                            min-height: 44px !important;
+                            height: 44px !important;
+                            padding: 8px 12px !important;
+                            box-sizing: border-box;
+                        }
+
+                        .dropdownul {
+                            margin-top: 4px !important;
+                        }
+                    }
+
+                    .delete-icon {
+                        @include table_mixin.delete_icon;
+                    }
+                }
+            }
+
+            .add-allowance-inline-btn {
+                margin-top: 2px;
+                margin-bottom: 14px;
+                background: none;
+                border: none;
+                color: var(--primary-color);
+                font-size: 13px;
+                cursor: pointer;
+                font-weight: 600;
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+                padding: 4px 8px;
+                border-radius: var(--radius-sm);
+                transition: background-color 0.2s;
+
+                &:hover:not(:disabled) {
+                    background-color: color-mix(in srgb, var(--primary-color) 10%, transparent);
+                }
+
+                &:disabled {
+                    opacity: 0.5;
+                    cursor: not-allowed;
+                }
+            }
+
+            .button-group {
+                @include form_mixin.btn_group;
+
+                button {
+                    @include form_mixin.btn;
+                }
+            }
+
+            .submit-btn {
+                @include form_mixin.save_btn;
+            }
+
+            .cancelbtn {
+                @include form_mixin.cancel_btn;
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}
+
+@media (max-width: 768px) {
+    .AddMembership-container .Addmembership-container .Addmembership-form-container {
+        .form-row {
+            flex-direction: column;
+
+            .form-group {
+                width: 100%;
+            }
+        }
+
+        .form-group .icon-picker-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .allowance-table .allowance-head {
+            display: none;
+        }
+
+        .allowance-rows .allowance-row {
+            grid-template-columns: 1fr;
+        }
+    }
+}

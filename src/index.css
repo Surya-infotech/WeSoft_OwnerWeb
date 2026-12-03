@@ -1,0 +1,46 @@
+/* Global object-fit fill for all images across all pages */
+img {
+    object-fit: fill !important;
+}
+
+/* Sortable table headers cursor pointer across all pages */
+table thead th:has(svg),
+table thead th svg,
+.tablediv th:has(svg),
+.tablediv th svg,
+th:has(.MuiSvgIcon-root),
+th:has(svg) {
+    cursor: pointer !important;
+    user-select: none;
+}
+
+.file-input-hidden {
+    display: none !important;
+}
+
+.switch-wrapper {
+    padding-top: 6px;
+}
+
+.required,
+.required-asterisk {
+    color: #dc3545 !important;
+}
+
+.premium-badge-icon {
+    color: #eab308 !important;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.text-start {
+    text-align: start !important;
+}
+
+.text-center {
+    text-align: center !important;
+}
+
+.text-end {
+    text-align: end !important;
+}

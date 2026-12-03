@@ -1,0 +1,60 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.tablediv {
+    @include table_mixin.main_table;
+
+    .financecategorytable {
+        @include table_mixin.table;
+
+        thead {
+            th {
+                @include table_mixin.table_thead;
+            }
+
+            td {
+                @include table_mixin.table_td;
+            }
+        }
+
+        tbody {
+            tr {
+                @include table_mixin.table_tr;
+            }
+
+            td {
+                @include table_mixin.table_td;
+            }
+        }
+
+        .tdclick {
+            @include table_mixin.table_tdclick;
+        }
+
+        .type-badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: capitalize;
+            display: inline-block;
+
+            &.income {
+                background-color: color-mix(in srgb, #10b981 14%, transparent);
+                color: #059669;
+            }
+
+            &.expense {
+                background-color: color-mix(in srgb, #ef4444 14%, transparent);
+                color: #dc2626;
+            }
+        }
+
+        .edit-icon {
+            @include table_mixin.edit_icon;
+        }
+
+        .delete-icon {
+            @include table_mixin.delete_icon;
+        }
+    }
+}

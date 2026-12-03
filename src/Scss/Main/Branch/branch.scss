@@ -1,0 +1,42 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.Branch-container {
+    @include mixin.main_page;
+
+    .branch-container {
+        @include mixin.page;
+
+        .branch-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .branch-form-container {
+            @include mixin.page_size;
+
+            .branch-header {
+                @include mixin.page_header;
+
+                .export-icon-btn {
+                    color: var(--primary-color) !important;
+                    background-color: transparent !important;
+
+                    &:hover {
+                        background-color: color-mix(in srgb, var(--primary-color) 8%, transparent) !important;
+                    }
+                }
+
+                .add-new-btn {
+                    @include mixin.add_new_btn;
+                }
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

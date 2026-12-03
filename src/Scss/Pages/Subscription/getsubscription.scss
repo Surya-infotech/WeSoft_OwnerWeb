@@ -1,0 +1,327 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+@use "../../Customize/var.scss" as var;
+
+.current-plan-details {
+  margin-bottom: 24px;
+
+  .current-plan-card {
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: linear-gradient(135deg,
+        color-mix(in srgb, var(--primary-color) 12%, var(--page-color)) 0%,
+        var(--page-color) 50%);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+  }
+
+  .current-plan-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 22px 24px;
+
+    &--empty {
+      justify-content: center;
+      align-items: center;
+      padding: 32px 24px;
+      text-align: center;
+    }
+  }
+
+  .current-plan-left {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .current-plan-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .current-plan-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: color-mix(in srgb, var(--primary-color) 16%, var(--page-color));
+    color: var(--primary-color);
+    border: 1px solid color-mix(in srgb, var(--primary-color) 28%, transparent);
+  }
+
+  .current-plan-title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text-color);
+    word-break: break-word;
+  }
+
+  .current-plan-expiry {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary, #6c757d);
+  }
+
+  .current-plan-expiry-icon {
+    font-size: 1.1rem !important;
+    color: var(--primary-color);
+    opacity: 0.9;
+    flex-shrink: 0;
+  }
+
+  .current-plan-expiry-label {
+    font-weight: 600;
+    color: var(--text-color);
+  }
+
+  .current-plan-expiry-value {
+    font-weight: 500;
+  }
+
+  .current-plan-tz {
+    font-weight: 500;
+    font-size: 0.88em;
+    color: var(--text-secondary, #6c757d);
+  }
+
+  .current-plan-empty-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    max-width: 420px;
+  }
+
+  .current-plan-content--loading {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    padding: 28px 24px;
+    min-height: 72px;
+  }
+
+  .current-plan-content--empty .purchase-plan-btn {
+    padding: 10px 22px;
+    border-radius: var(--radius-md, 8px);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--primary-color);
+    background: var(--primary-color);
+    color: #fff;
+    transition: filter 0.15s ease;
+
+    &:hover {
+      filter: brightness(1.06);
+    }
+  }
+
+  .current-plan-right {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 10px;
+
+    .purchase-plan-btn,
+    .upgrade-plan-btn,
+    .cancel-plan-btn {
+      padding: 10px 18px;
+      border-radius: var(--radius-md, 8px);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease,
+        opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .purchase-plan-btn,
+    .upgrade-plan-btn {
+      border: 1px solid var(--primary-color);
+      background: var(--primary-color);
+      color: #fff;
+
+      &:hover:not(:disabled) {
+        filter: brightness(1.06);
+      }
+    }
+
+    .cancel-plan-btn {
+      border: 1px solid var(--border-color);
+      background: var(--page-color);
+      color: var(--text-color);
+
+      &:hover:not(:disabled) {
+        border-color: color-mix(in srgb, #b91c1c 45%, var(--border-color));
+        background: color-mix(in srgb, #dc2626 10%, var(--page-color));
+        color: #b91c1c;
+      }
+
+      &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .current-plan-details {
+    .current-plan-content {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 18px 16px;
+      gap: 18px;
+
+      &--empty {
+        padding: 28px 16px;
+      }
+    }
+
+    .current-plan-title {
+      font-size: 1.2rem;
+    }
+
+    .current-plan-right {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+
+      .purchase-plan-btn,
+      .upgrade-plan-btn,
+      .cancel-plan-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  }
+}
+
+.tablediv {
+  @include table_mixin.main_table;
+
+  .subscriptiontable {
+    @include table_mixin.table;
+
+    thead {
+      th {
+        @include table_mixin.table_thead;
+        user-select: none;
+        white-space: nowrap;
+        cursor: pointer;
+
+        &.sortable {
+          cursor: pointer;
+        }
+
+        svg,
+        .sort-icon {
+          vertical-align: middle;
+          font-size: 16px;
+          margin-left: 4px;
+        }
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    tbody {
+      tr {
+        @include table_mixin.table_tr;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    .tdclick {
+      @include table_mixin.table_tdclick;
+    }
+
+    .discount-amount {
+      color: red;
+    }
+
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: inline-block;
+      min-width: 100px !important;
+      text-align: center;
+      color: white;
+
+      &.status-active {
+        background-color: green;
+      }
+
+      &.status-expired {
+        background-color: red;
+      }
+
+      &.status-cancelled {
+        background-color: gray;
+      }
+
+      &.status-default {
+        background-color: #666;
+      }
+    }
+
+    .action-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+
+      .action-icon {
+        padding: 4px;
+        transition: all 0.2s ease;
+
+        &.view-icon {
+          color: var.$save_btn_color;
+
+          &:hover {
+            color: var.$save_btn_hover_bgcolor;
+            background-color: rgba(0, 0, 0, 0.05);
+            transform: scale(1.1);
+          }
+        }
+
+        &.download-icon {
+          color: var(--primary-color);
+
+          &:hover:not(:disabled) {
+            background-color: rgba(0, 0, 0, 0.05);
+            transform: scale(1.1);
+          }
+
+          &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+          }
+        }
+      }
+    }
+  }
+}

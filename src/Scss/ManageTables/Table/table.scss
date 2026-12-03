@@ -1,0 +1,59 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.Table-container {
+    @include mixin.main_page;
+
+    .table-container {
+        @include mixin.page;
+
+        .table-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .table-form-container {
+            @include mixin.page_size;
+
+            .table-header {
+                @include mixin.page_header;
+                flex-wrap: wrap;
+                gap: 10px;
+
+                .table-view-toggle {
+                    display: inline-flex;
+                    border: 1px solid var(--border-color, #cbd5e1);
+                    border-radius: 8px;
+                    overflow: hidden;
+                    background: var(--page-color, #fff);
+
+                    button {
+                        padding: 7px 14px;
+                        border: none;
+                        background: transparent;
+                        color: var(--text-color, #334155);
+                        font-size: 13px;
+                        font-weight: 600;
+                        cursor: pointer;
+                        transition: background 0.15s ease, color 0.15s ease;
+
+                        &.active {
+                            background: var(--primary-color, #0d9488);
+                            color: #fff;
+                        }
+                    }
+                }
+
+                .add-new-btn {
+                    @include mixin.add_new_btn;
+                }
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

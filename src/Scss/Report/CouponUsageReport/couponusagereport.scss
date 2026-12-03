@@ -1,0 +1,152 @@
+@use "../../Customize/var.scss" as var;
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.CouponUsageReport-container {
+    @include mixin.main_page;
+
+    .couponusagereport-container {
+        @include mixin.page;
+
+        .couponusagereport-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .couponusagereport-form-container {
+            @include mixin.page_size;
+
+            .couponusagereport-header {
+                @include mixin.page_header;
+
+                .report-filter-bar {
+                    display: inline-flex;
+                    align-items: center;
+                    flex-wrap: wrap;
+                    gap: 12px;
+                    margin-bottom: 0;
+                    position: relative;
+                    z-index: 20;
+
+                    .filter-dropdown-wrapper {
+                        min-width: 195px;
+                        position: relative;
+                        margin: 0 !important;
+                        margin-bottom: 0 !important;
+
+                        .dropdown-wrapper {
+                            margin: 0 !important;
+                            margin-bottom: 0 !important;
+                            padding-bottom: 0 !important;
+                            width: 100%;
+                        }
+
+                        .dropdown {
+                            margin: 0;
+                            position: relative;
+                        }
+
+                        .dropdownbtn {
+                            margin-bottom: 0 !important;
+                            height: 42px;
+                            min-width: 195px;
+                            font-size: 13px;
+                            padding: 8px 14px !important;
+                            display: flex !important;
+                            align-items: center !important;
+                            justify-content: space-between !important;
+                            box-sizing: border-box;
+                            background-color: var(--page-color) !important;
+                            border: var.$form_input_border_color !important;
+                            border-radius: var(--radius-sm);
+                            color: var(--text-color);
+                        }
+
+                        .dropdownul {
+                            position: absolute;
+                            top: 100% !important;
+                            left: 0 !important;
+                            z-index: 1000;
+                            margin-top: 4px !important;
+                            min-width: 100% !important;
+                            width: max-content !important;
+                            max-width: 320px !important;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}
+
+.kpi-summary-cards {
+    @include table_mixin.kpi_grid;
+}
+
+.tablediv {
+    @include table_mixin.main_table;
+
+    .couponusagereporttable {
+        @include table_mixin.table;
+
+        thead {
+            th {
+                @include table_mixin.table_thead;
+                cursor: pointer;
+                user-select: none;
+                white-space: nowrap;
+
+                svg {
+                    vertical-align: middle;
+                    margin-left: 4px;
+                }
+            }
+        }
+
+        tbody {
+            tr {
+                @include table_mixin.table_tr;
+            }
+
+            td {
+                @include table_mixin.table_td;
+                white-space: nowrap;
+                vertical-align: middle;
+            }
+        }
+
+        .order-link-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            color: var(--primary-color, #2563eb);
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .coupon-code-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            border-radius: 6px;
+            background-color: color-mix(in srgb, var(--primary-color, #16a34a) 12%, transparent);
+            color: var(--primary-color, #16a34a);
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 0.4px;
+        }
+
+        .discount-amount-cell {
+            color: #dc2626;
+            font-weight: 600;
+        }
+    }
+}

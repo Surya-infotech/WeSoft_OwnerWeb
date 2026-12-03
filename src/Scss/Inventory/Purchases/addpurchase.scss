@@ -1,0 +1,312 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+
+.AddPurchase-container {
+    @include mixin.main_page;
+
+    .Addpurchase-container {
+        @include mixin.page;
+
+        .Addpurchase-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .Addpurchase-form-container {
+            @include mixin.page_size;
+
+            .form-row {
+                @include form_mixin.form_row;
+            }
+
+            .form-group {
+                label {
+                    @include form_mixin.form_label;
+                }
+
+                input,
+                select,
+                textarea {
+                    @include form_mixin.form_input;
+                    width: 100%;
+                }
+
+                .react-datepicker-wrapper {
+                    width: 100%;
+
+                    .react-datepicker__input-container {
+                        width: 100%;
+                    }
+                }
+            }
+
+            .purchase-items-container {
+                margin-top: 24px;
+                margin-bottom: 25px;
+
+                .purchase-items-header-bar {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 12px;
+
+                    .section-label {
+                        font-weight: 600;
+                        font-size: 15px;
+                        color: var(--text-color);
+                        margin: 0;
+                    }
+
+                    .add-new-btn {
+                        @include mixin.add_new_btn;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 4px;
+                        padding: 6px 14px !important;
+                        font-size: 13px !important;
+                        border-radius: var(--radius-sm);
+                        height: auto !important;
+                    }
+                }
+
+                .purchase-items-table {
+                    background-color: var(--background-color);
+                    border: 1px solid var(--border-color);
+                    border-radius: var(--radius-sm);
+                    padding: 15px;
+
+                    .table-header {
+                        display: flex;
+                        gap: 12px;
+                        padding-bottom: 10px;
+                        margin-bottom: 12px;
+                        border-bottom: 1px solid var(--border-color);
+                        font-weight: 600;
+                        font-size: 13px;
+                        color: var(--text-color);
+
+                        .col-material {
+                            flex: 1;
+                        }
+
+                        .col-unit {
+                            flex: 1;
+                            min-width: 200px;
+                        }
+
+                        .col-qty,
+                        .col-rate {
+                            width: 120px;
+                            flex: none;
+                        }
+
+                        .col-total {
+                            width: 100px;
+                            flex: none;
+                            text-align: right;
+                        }
+
+                        .col-action {
+                            width: 44px;
+                            flex: none;
+                            text-align: center;
+                        }
+                    }
+
+                    .table-row {
+                        display: flex;
+                        gap: 12px;
+                        align-items: flex-start;
+                        margin-bottom: 12px;
+
+                        &:last-child {
+                            margin-bottom: 0;
+                        }
+
+                        .col-material {
+                            flex: 1;
+
+                            .dropdownbtn {
+                                height: 44px !important;
+                                margin-bottom: 0 !important;
+                                box-sizing: border-box;
+                            }
+
+                            .dropdown {
+                                position: relative;
+                            }
+
+                            .dropdownul {
+                                position: absolute;
+                                top: 100% !important;
+                                left: 0 !important;
+                                margin-top: 4px !important;
+                                width: 100% !important;
+                                z-index: 1050 !important;
+                            }
+                        }
+
+                        .col-unit {
+                            flex: 1;
+                            min-width: 200px;
+
+                            .dropdownbtn {
+                                height: 44px !important;
+                                margin-bottom: 0 !important;
+                                box-sizing: border-box;
+                            }
+
+                            .dropdown {
+                                position: relative;
+                            }
+
+                            .dropdownul {
+                                position: absolute;
+                                top: 100% !important;
+                                left: 0 !important;
+                                margin-top: 4px !important;
+                                width: 100% !important;
+                                z-index: 1050 !important;
+                            }
+                        }
+
+                        .col-qty,
+                        .col-rate {
+                            width: 120px;
+                            flex: none;
+
+                            input {
+                                @include form_mixin.form_input;
+                                height: 44px !important;
+                                margin-bottom: 0 !important;
+                                box-sizing: border-box;
+                                width: 100%;
+                            }
+                        }
+
+                        .col-qty {
+                            .conversion-hint {
+                                display: block;
+                                font-size: 11px;
+                                color: var(--primary-color);
+                                margin-top: 4px;
+                                font-weight: 600;
+                                line-height: 1.2;
+                                white-space: nowrap;
+                            }
+                        }
+
+                        .col-total {
+                            width: 100px;
+                            height: 44px;
+                            flex: none;
+                            display: flex;
+                            align-items: center;
+                            justify-content: flex-end;
+
+                            .total-amount {
+                                font-weight: 700;
+                                font-size: 15px;
+                                color: var(--text-color);
+                            }
+                        }
+
+                        .col-action {
+                            width: 44px;
+                            height: 44px;
+                            flex: none;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+
+                            .delete-row-btn {
+                                background: transparent;
+                                border: none;
+                                color: #dc2626;
+                                cursor: pointer;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                width: 36px;
+                                height: 36px;
+                                border-radius: var(--radius-sm);
+                                transition: background-color 0.2s;
+
+                                &:hover {
+                                    background-color: color-mix(in srgb, #dc2626 10%, transparent);
+                                }
+                            }
+                        }
+                    }
+
+                    .grand-total-row {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        gap: 12px;
+                        margin-top: 15px;
+                        padding-top: 12px;
+                        border-top: 1px solid var(--border-color);
+                        font-size: 16px;
+                        font-weight: 700;
+                        color: var(--text-color);
+
+                        .add-ingredient-inline-btn {
+                            background: none;
+                            border: none;
+                            color: var(--primary-color);
+                            font-size: 13px;
+                            cursor: pointer;
+                            font-weight: 600;
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 4px;
+                            padding: 4px 8px;
+                            border-radius: var(--radius-sm);
+                            transition: background-color 0.2s;
+
+                            &:hover {
+                                background-color: color-mix(in srgb, var(--primary-color) 10%, transparent);
+                            }
+
+                            &:disabled {
+                                opacity: 0.5;
+                                cursor: not-allowed;
+                            }
+                        }
+
+                        .grand-total-wrap {
+                            display: flex;
+                            align-items: center;
+                            gap: 8px;
+                        }
+
+                        .grand-total-amount {
+                            color: var(--primary-color);
+                            font-size: 18px;
+                        }
+                    }
+                }
+            }
+
+            .button-group {
+                @include form_mixin.btn_group;
+
+                button {
+                    @include form_mixin.btn;
+                }
+            }
+
+            .submit-btn {
+                @include form_mixin.save_btn;
+            }
+
+            .cancelbtn {
+                @include form_mixin.cancel_btn;
+            }
+        }
+    }
+}

@@ -1,0 +1,132 @@
+@use "../../Customize/var.scss" as var;
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.RegisterShiftReport-container {
+    @include mixin.main_page;
+
+    .RegisterShiftreport-container {
+        @include mixin.page;
+
+        .RegisterShiftreport-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .RegisterShiftreport-form-container {
+            @include mixin.page_size;
+
+            .RegisterShiftreport-header {
+                @include mixin.page_header;
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}
+
+.report-filter-bar {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 0;
+    position: relative;
+    z-index: 20;
+
+    .filter-dropdown-wrapper {
+        min-width: 175px;
+        position: relative;
+        margin: 0 !important;
+        margin-bottom: 0 !important;
+
+        .dropdown-wrapper {
+            margin: 0 !important;
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+            width: 100%;
+        }
+
+        .dropdown {
+            margin: 0;
+            position: relative;
+        }
+
+        .dropdownbtn {
+            margin-bottom: 0 !important;
+            height: 42px;
+            min-width: 175px;
+            font-size: 13px;
+            padding: 8px 14px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            box-sizing: border-box;
+            background-color: var(--page-color) !important;
+            border: var.$form_input_border_color !important;
+            border-radius: var(--radius-sm);
+            color: var(--text-color);
+        }
+
+        .dropdownul {
+            position: absolute;
+            top: 100% !important;
+            left: 0 !important;
+            z-index: 1000;
+            margin-top: 4px !important;
+            min-width: 100% !important;
+            width: max-content !important;
+            max-width: 300px !important;
+        }
+    }
+}
+
+.filter-dropdown-wrapper {
+    min-width: 175px;
+    position: relative;
+    margin: 0 !important;
+    margin-bottom: 0 !important;
+
+    .dropdown-wrapper {
+        margin: 0 !important;
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+        width: 100%;
+    }
+
+    .dropdown {
+        margin: 0;
+        position: relative;
+    }
+
+    .dropdownbtn {
+        margin-bottom: 0 !important;
+        height: 42px;
+        min-width: 175px;
+        font-size: 13px;
+        padding: 8px 14px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        box-sizing: border-box;
+        background-color: var(--page-color) !important;
+        border: var.$form_input_border_color !important;
+        border-radius: var(--radius-sm);
+        color: var(--text-color);
+    }
+
+    .dropdownul {
+        position: absolute;
+        top: 100% !important;
+        left: 0 !important;
+        z-index: 1000;
+        margin-top: 4px !important;
+        min-width: 100% !important;
+        width: max-content !important;
+        max-width: 300px !important;
+    }
+}

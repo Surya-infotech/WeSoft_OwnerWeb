@@ -1,0 +1,259 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.tablediv {
+  @include table_mixin.main_table;
+
+  .assettable,
+  .assetmaintenancetable {
+    @include table_mixin.table;
+
+    thead {
+      th {
+        @include table_mixin.table_thead;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    tbody {
+      tr {
+        @include table_mixin.table_tr;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    .tdclick {
+      @include table_mixin.table_tdclick;
+    }
+
+    .edit-icon {
+      @include table_mixin.edit_icon;
+    }
+
+    .delete-icon {
+      @include table_mixin.delete_icon;
+    }
+
+    .action-buttons-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 20px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      text-transform: capitalize;
+
+      &.scheduled {
+        background-color: #eff6ff;
+        color: #1d4ed8;
+        border-color: #bfdbfe;
+      }
+      &.completed {
+        background-color: #ecfdf5;
+        color: #047857;
+        border-color: #a7f3d0;
+      }
+      &.in_use {
+        background-color: #ecfdf5;
+        color: #047857;
+        border-color: #a7f3d0;
+      }
+      &.in_storage {
+        background-color: #eff6ff;
+        color: #1d4ed8;
+        border-color: #bfdbfe;
+      }
+      &.under_maintenance,
+      &.under_repair {
+        background-color: #fffbeb;
+        color: #b45309;
+        border-color: #fde68a;
+      }
+      &.in_transit {
+        background-color: #f5f3ff;
+        color: #6d28d9;
+        border-color: #ddd6fe;
+      }
+      &.damaged {
+        background-color: #fee2e2;
+        color: #991b1b;
+        border-color: #fecaca;
+      }
+      &.disposed {
+        background-color: #f3f4f6;
+        color: #4b5563;
+        border-color: #e5e7eb;
+      }
+    }
+  }
+}
+
+.maintenance-detail-modal {
+  .modal-dialog {
+    max-width: 650px;
+  }
+
+  .maintenance-detail-body {
+    max-height: 75vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 24px;
+  }
+
+  .detail-hero-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: var(--hover-color, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 12px;
+    gap: 16px;
+
+    .detail-hero-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+
+      .detail-asset-name {
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0;
+        color: var(--text-color, #1e293b);
+      }
+    }
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 24px;
+
+    @media (max-width: 576px) {
+      grid-template-columns: 1fr;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      .detail-label {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-secondary, #64748b);
+        letter-spacing: 0.2px;
+      }
+
+      .detail-value {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-color, #1e293b);
+        word-break: break-word;
+
+        &.cost-value {
+          color: #047857;
+          font-size: 15px;
+        }
+
+        &.overdue-text {
+          color: #dc2626;
+        }
+      }
+    }
+  }
+
+  .detail-description-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    background: var(--hover-color, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 10px;
+
+    .detail-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary, #64748b);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .detail-description-text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-color, #334155);
+      white-space: pre-wrap;
+    }
+  }
+
+  .badge-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 20px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    text-transform: capitalize;
+
+    &.scheduled {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+    &.completed,
+    &.in_use {
+      background-color: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+    &.in_storage {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+    &.under_maintenance,
+    &.under_repair {
+      background-color: #fffbeb;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+    &.in_transit {
+      background-color: #f5f3ff;
+      color: #6d28d9;
+      border-color: #ddd6fe;
+    }
+    &.damaged {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+    &.disposed {
+      background-color: #f3f4f6;
+      color: #4b5563;
+      border-color: #e5e7eb;
+    }
+  }
+}

@@ -1,0 +1,371 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+@use "../../Customize/var.scss" as var;
+
+.AddEmployee-container {
+  @include mixin.main_page;
+
+  .Addemployee-container {
+    @include mixin.page;
+
+    .Addemployee-headingname {
+      @include mixin.heading_name_text;
+
+      &::before {
+        @include mixin.heading_name;
+      }
+    }
+
+    .Addemployee-form-container {
+      @include mixin.page_size;
+
+      .mode-toggle-group {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 24px;
+        background: #f3f4f6;
+        padding: 6px;
+        border-radius: 12px;
+        width: fit-content;
+        max-width: 100%;
+        flex-wrap: wrap;
+
+        .mode-btn {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding: 8px 18px;
+          border: none;
+          background: transparent;
+          color: #4b5563;
+          font-weight: 500;
+          font-size: 14px;
+          border-radius: 8px;
+          cursor: pointer;
+          transition: all 0.2s ease;
+
+          svg {
+            font-size: 18px;
+          }
+
+          &:hover {
+            color: #111827;
+          }
+
+          &.active {
+            background: #ffffff;
+            color: var(--primary-color, #ff6b00);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            font-weight: 600;
+          }
+        }
+      }
+
+      .employee-info-card {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 18px 22px;
+        margin-bottom: 26px;
+        border-radius: var(--radius-md, 10px);
+        background: color-mix(in srgb, var(--secondary-color) 12%, var(--page-color));
+        border: 1px solid var(--border-color);
+        box-shadow: var(--shadow-sm);
+
+        .employee-avatar {
+          width: 68px;
+          height: 68px;
+          border-radius: var(--radius-md, 8px);
+          object-fit: fill;
+          border: 2px solid var(--border-color);
+          flex-shrink: 0;
+        }
+
+        .employee-details {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          flex: 1;
+          min-width: 0;
+
+          .employee-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+
+            h4 {
+              margin: 0;
+              font-weight: 700;
+              font-size: 1.25rem;
+              color: var(--text-color);
+            }
+
+            .employee-id-badge {
+              font-size: 0.8rem;
+              font-weight: 700;
+              color: var(--muted-text);
+              background: var(--page-color);
+              padding: 4px 10px;
+              border-radius: 6px;
+              border: 1px solid var(--border-color);
+              letter-spacing: 0.04em;
+            }
+          }
+
+          .employee-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: var(--muted-text);
+
+            .meta-item {
+              display: inline-flex;
+              align-items: center;
+              gap: 6px;
+
+              svg {
+                font-size: 1.1rem;
+                color: var(--primary-color);
+              }
+            }
+          }
+        }
+      }
+
+      .form-row {
+        @include form_mixin.form-row;
+      }
+
+      .form-group {
+        label {
+          @include form_mixin.form_label;
+        }
+
+        input {
+          @include form_mixin.form_input;
+        }
+
+        .react-datepicker-wrapper {
+          width: 100%;
+        }
+
+        .getemployee {
+          margin-top: 25px;
+        }
+
+        .phone-input-wrapper {
+          width: 100% !important;
+          margin-bottom: 0px !important;
+          position: relative;
+          z-index: 1;
+
+          .phone-error-message {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 4px;
+            display: block;
+          }
+
+          .PhoneInput {
+            display: flex;
+            width: 100% !important;
+            border: var.$form_input_border_color !important;
+            border-radius: 5px;
+            background-color: var(--form-input-color);
+            transition: all 0.3s ease;
+            overflow: visible !important;
+            position: relative;
+
+            &:hover {
+              box-shadow: var.$box-shadow !important;
+            }
+
+            &:focus-within {
+              box-shadow: var.$box-shadow !important;
+            }
+
+            .PhoneInputCountry {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              padding: 4px 8px;
+              border-right: none !important;
+              background-color: transparent !important;
+              cursor: pointer;
+              min-width: 50px;
+              max-width: 60px;
+              gap: 6px;
+              position: relative;
+              z-index: 2;
+
+              .PhoneInputCountryIcon {
+                display: block !important;
+                width: 20px;
+                height: 15px;
+                flex-shrink: 0;
+                margin: 0;
+              }
+
+              .PhoneInputCountrySelect {
+                position: absolute !important;
+                width: 100% !important;
+                height: 100% !important;
+                top: 0 !important;
+                left: 0 !important;
+                opacity: 0 !important;
+                cursor: pointer !important;
+                z-index: 3 !important;
+                background: transparent !important;
+                border: none !important;
+              }
+
+              .PhoneInputCountrySelectArrow {
+                display: inline-block !important;
+                color: var(--text-color);
+                font-size: 10px;
+                opacity: 0.6;
+                transition: opacity 0.2s ease;
+                flex-shrink: 0;
+                margin: 0;
+                pointer-events: none;
+              }
+
+              &:hover {
+                background-color: transparent !important;
+
+                .PhoneInputCountrySelectArrow {
+                  opacity: 1;
+                }
+              }
+            }
+
+            .PhoneInputInput {
+              border: none !important;
+              background-color: transparent !important;
+              outline: none !important;
+              box-shadow: none !important;
+              padding: 8px 12px !important;
+              margin-bottom: 0 !important;
+              font-size: 14px;
+              color: var(--text-color);
+              flex: 1;
+
+              &:focus {
+                border: none !important;
+                box-shadow: none !important;
+                outline: none !important;
+              }
+            }
+          }
+        }
+      }
+
+      .employee-details {
+        margin-top: 25px;
+
+        .employee-info-section {
+          display: flex;
+          gap: 20px;
+          align-items: center;
+          flex-wrap: wrap;
+          margin-bottom: 25px !important;
+
+          .employee-profile-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 96px;
+
+            .employee-profile-image {
+              width: 88px;
+              height: 88px;
+              border-radius: 50%;
+              overflow: hidden;
+              background-color: #f3f4f6;
+              border: 1px solid #e5e7eb;
+
+              img {
+                width: 100%;
+                height: 100%;
+                object-fit: fill;
+              }
+            }
+          }
+
+          .employee-basic-details {
+            flex: 1 1 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+
+            .detail-item {
+              display: flex;
+              align-items: center;
+
+              &.detail-inline {
+                justify-content: flex-start;
+                gap: 16px;
+
+                .detail-inline-item {
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  min-width: 0;
+
+                  .detail-value {
+                    flex: 1;
+                    min-width: 0;
+                    word-break: break-word;
+                  }
+                }
+
+                .detail-value {
+                  flex: 1;
+                }
+              }
+            }
+
+            .detail-value {
+              color: #111827;
+              word-break: break-word;
+              font-weight: 600;
+            }
+
+            .detail-value-inline {
+              white-space: nowrap;
+              font-weight: normal !important;
+            }
+
+            .detail-icon {
+              font-size: 18px;
+              color: var(--primary-color);
+            }
+          }
+        }
+      }
+
+      .button-group {
+        @include form_mixin.btn_group;
+
+        button {
+          @include form_mixin.btn;
+        }
+      }
+
+      .submit-btn {
+        @include form_mixin.save_btn;
+      }
+
+      .cancelbtn {
+        @include form_mixin.cancel_btn;
+      }
+    }
+  }
+}
+
+.alert {
+  @include mixin.alert;
+}

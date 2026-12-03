@@ -1,0 +1,210 @@
+/* Branch Inactive Screen Styling */
+
+.branch-inactive-wrapper {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 50% 20%, rgba(239, 68, 68, 0.05) 0%, transparent 60%),
+              var(--background-color, #f8fafc);
+  color: var(--text-color, #1e293b);
+  box-sizing: border-box;
+  padding: 1.5rem;
+}
+
+.branch-inactive-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+  padding: 0.75rem 1.25rem;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+
+  .branch-inactive-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .brand-logo-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary-color, #10b981);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-context-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  }
+
+  .branch-inactive-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.branch-inactive-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0 3rem;
+}
+
+.branch-inactive-card {
+  width: 100%;
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08),
+              0 0 0 1px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeInInactiveCard 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  .branch-inactive-icon-wrapper {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: #fef2f2;
+    border: 8px solid #fff1f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ef4444;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 16px -4px rgba(239, 68, 68, 0.15);
+
+    svg {
+      font-size: 40px;
+    }
+  }
+
+  .branch-inactive-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ef4444;
+    }
+  }
+
+  .branch-inactive-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 0.5rem;
+    line-height: 1.25;
+  }
+
+  .branch-inactive-subtitle {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #475569;
+    margin: 0 0 1rem;
+  }
+
+  .branch-inactive-description {
+    font-size: 0.95rem;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0 0 2rem;
+    max-width: 420px;
+  }
+
+  .branch-inactive-actions {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+
+    .retry-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 0.75rem 1.5rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      background: var(--primary-color, #10b981);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: #059669;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+
+      svg {
+        font-size: 20px;
+      }
+    }
+  }
+}
+
+@keyframes fadeInInactiveCard {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .branch-inactive-wrapper {
+    padding: 1rem;
+  }
+
+  .branch-inactive-card {
+    padding: 2rem 1.25rem;
+    border-radius: 16px;
+
+    .branch-inactive-title {
+      font-size: 1.35rem;
+    }
+  }
+}

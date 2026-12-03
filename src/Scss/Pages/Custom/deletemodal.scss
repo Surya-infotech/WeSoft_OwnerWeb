@@ -1,0 +1,221 @@
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+
+.modal {
+
+    [dir="rtl"] &,
+    body.rtl-mode & {
+        direction: rtl;
+    }
+}
+
+.modal-content {
+    overflow: hidden;
+    word-wrap: break-word;
+    max-width: 100%;
+    color: var(--text-color) !important;
+    background-color: var(--page-color) !important;
+    border-radius: var(--radius-lg) !important;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: var(--shadow-lg) !important;
+
+    [dir="rtl"] &,
+    body.rtl-mode & {
+        direction: rtl;
+        text-align: right;
+
+        &,
+        * {
+            font-family: "Noto Sans Arabic", "Poppins", sans-serif;
+        }
+    }
+}
+
+.modal-body {
+    overflow-y: auto;
+    max-height: 400px;
+    word-break: break-word;
+    padding: 1.25rem;
+    color: var(--text-color) !important;
+
+    p {
+        margin-bottom: 0;
+    }
+
+    .currency-note {
+        font-size: 0.8rem;
+        color: #6c757d;
+        margin-left: 6px;
+        font-weight: normal;
+    }
+
+    [dir="rtl"] &,
+    body.rtl-mode & {
+        text-align: right;
+    }
+}
+
+.delete-modal-loader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem 0;
+    min-height: 60px;
+}
+
+.modal-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-color) !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0 !important;
+
+    .modal-title {
+        font-weight: 600;
+        letter-spacing: 0.2px;
+        margin: 0;
+
+        [dir="rtl"] &,
+        body.rtl-mode & {
+            text-align: right;
+        }
+    }
+
+    .btn-close,
+    .closebtn {
+        opacity: 0.7;
+        transition: opacity 0.2s ease;
+
+        &:hover {
+            opacity: 1;
+        }
+
+        [dir="rtl"] &,
+        body.rtl-mode & {
+            margin-top: -0.5rem !important;
+            margin-bottom: -0.5rem !important;
+            margin-right: auto !important;
+            margin-left: -0.625rem !important;
+        }
+    }
+}
+
+.modal-footer {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--border-color) !important;
+    gap: 10px;
+
+    .btn {
+        border-radius: 10px !important;
+        font-weight: 600 !important;
+        text-transform: none !important;
+        padding: 0.45rem 1.25rem !important;
+        min-width: 85px;
+        transition: all 0.2s ease;
+    }
+}
+
+.delete-modal {
+    display: block !important;
+    z-index: 99999 !important;
+
+    .modal-header {
+        margin-bottom: 0 !important;
+    }
+
+    .modal-body {
+        padding: 1.15rem 1.25rem;
+
+        .form-group {
+            width: 100%;
+            margin-top: 15px;
+            text-align: left;
+
+            [dir="rtl"] &,
+            body.rtl-mode & {
+                text-align: right;
+            }
+
+            label {
+                @include form_mixin.form_label;
+            }
+
+            input {
+                @include form_mixin.form_input;
+                width: 100%;
+                margin-bottom: 0 !important;
+
+                &.is-invalid {
+                    border-color: #dc3545 !important;
+                    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25) !important;
+                }
+            }
+
+            .error-message,
+            .invalid-feedback {
+                display: block;
+                margin-top: 5px;
+                font-size: 0.85rem;
+                color: #dc3545 !important;
+                font-weight: 500;
+            }
+        }
+    }
+
+    .delete-spinner {
+        color: var(--primary-color, #e53935) !important;
+    }
+}
+
+.delete-modal-backdrop,
+.modal-backdrop-top {
+    z-index: 99998 !important;
+}
+
+.maintenance-detail-modal,
+.transfer-detail-modal,
+.cancellation-reason-modal,
+.stock-ledger-modal,
+.coupon-detail-modal {
+    display: block !important;
+    z-index: 99999 !important;
+}
+
+.warning-modal {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 100005 !important;
+
+    .modal-dialog {
+        max-width: 460px !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    .modal-header {
+        flex-direction: column !important;
+        align-items: center !important;
+
+        .warning-icon {
+            font-size: 48px !important;
+            color: #dc3545 !important;
+            margin-bottom: 4px !important;
+        }
+
+        .modal-title {
+            color: #dc3545 !important;
+            margin: 0 !important;
+        }
+    }
+
+    .modal-body {
+        p {
+            margin-bottom: 0 !important;
+        }
+    }
+}
+
+.warning-modal-backdrop {
+    z-index: 100004 !important;
+}

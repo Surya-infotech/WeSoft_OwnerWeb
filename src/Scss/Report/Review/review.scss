@@ -1,0 +1,41 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.Review-container {
+    @include mixin.main_page;
+
+    .review-container {
+        @include mixin.page;
+
+        .review-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .review-form-container {
+            @include mixin.page_size;
+
+            .review-header {
+                @include mixin.page_header;
+
+                .dropdowns-wrapper {
+                    display: flex;
+                    gap: 15px;
+                    flex-wrap: wrap;
+
+                    .branch-dropdown-container,
+                    .fiscal-year-dropdown-container {
+                        min-width: 200px;
+                    }
+                }
+
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

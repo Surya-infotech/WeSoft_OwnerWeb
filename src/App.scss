@@ -1,0 +1,173 @@
+@use "Scss/Customize/var.scss" as var;
+@use "Scss/Pages/Custom/searchinput.scss";
+
+.export-icon-btn {
+    color: var(--primary-color) !important;
+    background-color: transparent !important;
+
+    &:hover {
+        background-color: color-mix(in srgb, var(--primary-color) 8%, transparent) !important;
+    }
+}
+
+* {
+    margin: 0;
+    font-family: "Poppins", sans-serif !important;
+}
+
+[dir="rtl"],
+body.rtl-mode {
+    direction: rtl;
+    text-align: right;
+
+    &, * {
+        font-family: "Noto Sans Arabic", "Poppins", sans-serif !important;
+    }
+}
+
+body {
+    background-color: var(--body-background-color) !important; 
+    color: var(--text-color) !important;
+    padding-bottom: 25px !important;
+}
+
+body:has(.customer-display-wrapper) {
+    padding-bottom: 0 !important;
+    overflow: hidden !important;
+    background-color: #0f172a !important;
+}
+
+/* Premium default text smoothing (matches AdminPanel App.scss) */
+body, button, input, textarea {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+    width: 6px !important;
+    height: 6px !important;
+    background-color: transparent !important;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+    background-color: transparent !important;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+    background-color: var.$hover_color !important;
+    border-radius: 10px !important;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+    background-color: var.$hover_color !important;
+}
+
+/* Global standard for Add New buttons across the application (matching Areas reference) */
+.add-new-btn {
+    padding: var.$add_btn_padding !important;
+    background-color: var.$add_btn_bgcolor !important;
+    color: var.$add_btn_text_color !important;
+    border: none !important;
+    border-radius: var(--radius-sm) !important;
+    cursor: pointer !important;
+    font-size: var.$add_btn_font_size !important;
+    font-weight: 500 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.4;
+    transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+    &:hover {
+        background-color: var.$add_btn_hover_bgcolor !important;
+    }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.35);
+    }
+}
+
+/* Global standard for page header layout (Search on left, actions on right) */
+[class$="-header"]:not([class*="cfd-"]):not(.rejection-reason-header):not(.notification-header):not(.plan-addons-header):not(.plan-comparison-header):not(.purchaseplan-addons-header):not(.purchaseplan-addon-card-header):not(.days-header):not(.ordertype-header):not(.modal-header):not(.receipt-modal-header):not(.receipt-table-header):not([class*="receipt-"]):not(.kds-modal-header):not(.alerts-section-header):not(.alerts-section-head):not(.modal-tabs-header):not(.modal-tabs-head):not(.addon-detail-card-header):not(.addon-detail-card-head):not(.card-editor-header):not(.preview-header):not(.websitesettings-header):not(.aboutus-card-header):not(.pillar-editor-header):not(.showcase-card-header):not(.stations-top-header):not(.station-card-header):not(.movements-header):not(.slip-header):not(.pos-shift-movements-header):not(.pos-coupon-header):not(.slip-section-header):not([class*="slip-"]):not(.zreport-modal-header):not([class*="zreport-"]),
+[class*="-header "]:not([class*="cfd-"]):not(.rejection-reason-header):not(.notification-header):not(.plan-addons-header):not(.plan-comparison-header):not(.purchaseplan-addons-header):not(.purchaseplan-addon-card-header):not(.days-header):not(.ordertype-header):not(.modal-header):not(.receipt-modal-header):not(.receipt-table-header):not([class*="receipt-"]):not(.kds-modal-header):not(.alerts-section-header):not(.alerts-section-head):not(.modal-tabs-header):not(.modal-tabs-head):not(.addon-detail-card-header):not(.addon-detail-card-head):not(.card-editor-header):not(.preview-header):not(.websitesettings-header):not(.aboutus-card-header):not(.pillar-editor-header):not(.showcase-card-header):not(.stations-top-header):not(.station-card-header):not(.movements-header):not(.slip-header):not(.pos-shift-movements-header):not(.pos-coupon-header):not(.slip-section-header):not([class*="slip-"]):not(.zreport-modal-header):not([class*="zreport-"]) {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    margin-bottom: 20px !important;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    .search-input-container {
+        margin-right: auto !important;
+        margin-left: 0 !important;
+    }
+
+    .export-button-wrapper {
+        margin-left: 0 !important;
+    }
+
+    [dir="rtl"] &,
+    body.rtl-mode & {
+        justify-content: flex-start !important;
+
+        .search-input-container {
+            margin-right: 0 !important;
+            margin-left: auto !important;
+        }
+    }
+}
+
+/* Global standard for page heading with bullet */
+[class$="-headingname"],
+[class*="-headingname "] {
+    color: var.$page_heading_font_color !important;
+    font-size: var.$page_heading_font_size !important;
+    margin-left: 20px !important;
+    font-weight: 500;
+    margin-bottom: 12px;
+
+    &::before {
+        content: "\2022" !important;
+        font-size: var.$page_heading_font_size !important;
+        margin-right: 10px !important;
+        color: var.$page_heading_font_color !important;
+    }
+
+    [dir="rtl"] &,
+    body.rtl-mode & {
+        margin-left: 0 !important;
+        margin-right: 20px !important;
+
+        &::before {
+            margin-right: 0 !important;
+            margin-left: 10px !important;
+        }
+    }
+}
+
+/* Global standard for white page form card container */
+[class$="-form-container"],
+[class*="-form-container "] {
+    background-color: var(--page-color) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var.$page_box_shadow_color !important;
+    padding: 25px !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+/* Global standard for empty table message row (matching Areas page) */
+.tablediv table tbody tr td[colspan],
+table tbody tr:not(.comparison-category-row) td[colspan] {
+    text-align: center !important;
+    vertical-align: middle !important;
+    height: 55px !important;
+    padding: 14px !important;
+    color: var.$table_td_font_color !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    border-bottom: 0.1px solid var(--border-color) !important;
+}

@@ -1,0 +1,17 @@
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+
+.Miscsetting-Setting {
+    .form-row {
+        @include form_mixin.form-row;
+
+        .form-group {
+            label {
+                @include form_mixin.form_label;
+            }
+
+            input {
+                @include form_mixin.form_input;
+            }
+        }
+    }
+}

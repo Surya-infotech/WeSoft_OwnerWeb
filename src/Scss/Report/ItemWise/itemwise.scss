@@ -1,0 +1,40 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.ItemWise-container {
+    @include mixin.main_page;
+
+    .itemwise-container {
+        @include mixin.page;
+
+        .itemwise-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .itemwise-form-container {
+            @include mixin.page_size;
+
+            .itemwise-header {
+                @include mixin.page_header;
+
+                .dropdowns-wrapper {
+                    display: flex;
+                    gap: 15px;
+                    flex-wrap: wrap;
+
+                    .branch-dropdown-container,
+                    .fiscal-year-dropdown-container {
+                        min-width: 200px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

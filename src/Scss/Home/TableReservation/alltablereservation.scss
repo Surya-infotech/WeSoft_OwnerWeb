@@ -1,0 +1,101 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.tablediv {
+  @include table_mixin.main_table;
+
+  .reservationtable {
+    @include table_mixin.table;
+
+    thead {
+      th {
+        @include table_mixin.table_thead;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    tbody {
+      tr {
+        @include table_mixin.table_tr;
+        height: 45px !important;
+      }
+
+      td {
+        @include table_mixin.table_td;
+        padding: 8px 15px !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    .tdclick {
+      @include table_mixin.table_tdclick;
+    }
+
+    .edit-icon {
+      @include table_mixin.edit_icon;
+    }
+
+    .delete-icon {
+      @include table_mixin.delete_icon;
+    }
+
+    .status {
+      padding: 5px 8px;
+      border-radius: 10px;
+      color: white;
+      display: inline-block;
+      width: 100px;
+      text-align: center;
+
+      &.pending {
+        background-color: #FF9800;
+      }
+
+      &.confirmed {
+        background-color: #2196F3;
+      }
+
+      &.rejected {
+        background-color: #F44336;
+      }
+
+      &.cancelled {
+        background-color: #F44336;
+      }
+
+      &.no-show {
+        background-color: #607D8B;
+      }
+
+      &.seated {
+        background-color: #9C27B0;
+      }
+
+      &.completed {
+        background-color: #4CAF50;
+      }
+    }
+
+    .reservation-type {
+      padding: 5px 8px;
+      border-radius: 10px;
+      color: white;
+      display: inline-block;
+      width: 100px;
+      text-align: center;
+      font-size: 0.85em;
+
+      &.quickseat {
+        background-color: #9C27B0;
+      }
+
+      &.pickspot {
+        background-color: #2196F3;
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.CustomerFrequencyReport-container {
+    @include mixin.main_page;
+
+    .CustomerFrequencyreport-container {
+        @include mixin.page;
+
+        .CustomerFrequencyreport-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .CustomerFrequencyreport-form-container {
+            @include mixin.page_size;
+
+            .CustomerFrequencyreport-header {
+                @include mixin.page_header;
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

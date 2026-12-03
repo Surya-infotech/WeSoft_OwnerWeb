@@ -1,0 +1,158 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.OrderCancellationReport-container {
+    @include mixin.main_page;
+
+    .ordercancellationreport-container {
+        @include mixin.page;
+
+        .ordercancellationreport-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .ordercancellationreport-form-container {
+            @include mixin.page_size;
+
+            .ordercancellationreport-header {
+                @include mixin.page_header;
+            }
+        }
+    }
+}
+
+.kpi-summary-cards {
+    @include table_mixin.kpi_grid;
+}
+
+.tablediv {
+    @include table_mixin.main_table;
+
+    .ordercancellationtable {
+        @include table_mixin.table;
+
+        thead {
+            th {
+                @include table_mixin.table_thead;
+                cursor: pointer;
+                user-select: none;
+                white-space: nowrap;
+
+                svg {
+                    vertical-align: middle;
+                    margin-left: 4px;
+                }
+            }
+        }
+
+        tbody {
+            tr {
+                @include table_mixin.table_tr;
+            }
+
+            td {
+                @include table_mixin.table_td;
+                white-space: nowrap;
+            }
+        }
+
+        .edit-icon {
+            @include table_mixin.edit_icon;
+        }
+
+        .action-buttons-cell {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 8px;
+        border-radius: 16px;
+        font-size: 12px;
+        font-weight: 600;
+
+        &.Refunded {
+            background-color: rgba(59, 130, 246, 0.12);
+            color: #1d4ed8;
+        }
+
+        &.Void {
+            background-color: rgba(239, 68, 68, 0.12);
+            color: #b91c1c;
+        }
+    }
+}
+
+.cancellation-reason-modal {
+    .cancellation-reason-modal-body {
+        padding: 1.25rem;
+
+        .order-summary-box {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 14px;
+            background-color: var(--background-color, #f8fafc);
+            border: 1px solid var(--border-color, #e2e8f0);
+            border-radius: 8px;
+            margin-bottom: 16px;
+
+            .order-summary-item {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+
+                .summary-label {
+                    font-size: 11px;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    color: var(--text-secondary-color, #64748b);
+                    font-weight: 600;
+                }
+
+                .summary-value {
+                    font-size: 13px;
+                    color: var(--text-color, #1e293b);
+                    word-break: break-word;
+                }
+            }
+        }
+
+        .cancellation-reason-box {
+            background-color: rgba(239, 68, 68, 0.06);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 8px;
+            padding: 14px 16px;
+
+            .reason-label-row {
+                display: flex;
+                align-items: center;
+                margin-bottom: 8px;
+
+                .reason-title {
+                    font-size: 12px;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    color: #dc2626;
+                }
+            }
+
+            .reason-text-content {
+                font-size: 14px;
+                line-height: 1.5;
+                color: var(--text-color, #1f2937);
+                word-break: break-word;
+                white-space: pre-wrap;
+            }
+        }
+    }
+}

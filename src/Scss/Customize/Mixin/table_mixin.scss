@@ -1,0 +1,646 @@
+@use "../var.scss" as var;
+
+@mixin main_table {
+    max-height: 715px !important;
+    overflow-y: auto;
+    border-radius: var(--radius-md);
+    width: auto !important;
+    overflow-x: auto;
+    max-width: 100% !important;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    background-color: #ffffff;
+
+    &::-webkit-scrollbar {
+        height: 8px !important;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: var.$hover_color !important;
+        border-radius: 10px !important;
+    }
+
+    &::-webkit-scrollbar-track {
+        border-radius: 10px !important;
+    }
+
+    [dir="rtl"] &,
+    body.rtl-mode & {
+        direction: rtl;
+    }
+}
+
+@mixin table {
+    border-radius: var(--radius-md);
+    font-family: var.$font-family !important;
+    text-align: center;
+    vertical-align: middle;
+    table-layout: auto;
+    width: 100% !important;
+    min-width: 100% !important;
+    background-color: #ffffff;
+    border-collapse: separate;
+    border-spacing: 0;
+
+    [dir="rtl"] &,
+    body.rtl-mode & {
+        direction: rtl;
+    }
+
+    th {
+        width: auto;
+        min-width: fit-content;
+    }
+
+    td {
+        width: auto;
+        min-width: fit-content;
+
+        &[colspan] {
+            text-align: center !important;
+            vertical-align: middle !important;
+            height: 55px !important;
+            padding: 14px !important;
+            color: var.$table_td_font_color !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+            border-bottom: 0.1px solid var(--border-color) !important;
+        }
+    }
+
+    tr {
+        background-color: var(--table-tr-color) !important;
+
+        &:hover {
+            background-color: color-mix(in srgb, var(--secondary-color) 38%, transparent) !important;
+        }
+    }
+}
+
+@mixin table_thead {
+    white-space: nowrap;
+    position: sticky;
+    padding: 12px 14px !important;
+    font-weight: var.$table_heading_font_weight !important;
+    top: 0;
+    background-color: var(--primary-color) !important;
+    z-index: 2;
+    color: white !important;
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.10);
+
+    &:first-child {
+        border-top-left-radius: 11px;
+    }
+
+    &:last-child {
+        border-top-right-radius: 11px;
+    }
+
+    &:has(svg) {
+        cursor: pointer !important;
+        user-select: none;
+    }
+
+    svg {
+        cursor: pointer !important;
+        vertical-align: middle;
+        font-size: 16px;
+        margin-left: 4px;
+    }
+
+    [dir="rtl"] &,
+    body.rtl-mode & {
+        &:first-child {
+            border-top-left-radius: 0;
+            border-top-right-radius: 11px;
+        }
+
+        &:last-child {
+            border-top-right-radius: 0;
+            border-top-left-radius: 11px;
+        }
+
+        svg {
+            margin-left: 0 !important;
+            margin-right: 5px !important;
+        }
+    }
+}
+
+@mixin table_td {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: var.$font-family !important;
+    font-weight: var.$table_td_font_weight !important;
+    padding: 14px !important;
+    color: var.$table_td_font_color !important;
+    border-bottom: 0.1px solid var(--border-color);
+    width: auto;
+    min-width: fit-content;
+    max-width: none;
+}
+
+@mixin table_tr {
+    height: 55px !important;
+    color: black;
+
+    .container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .container img {
+        width: 45px;
+        height: 45px;
+        margin-left: 15px !important;
+        border-radius: 50%;
+        object-fit: fill !important;
+    }
+}
+
+@mixin table_tdclick {
+    cursor: pointer !important;
+    color: var.$table_td_tdclick !important;
+}
+
+@mixin edit_icon {
+    color: var.$table_edit_icon_color !important;
+    padding: 3px;
+
+    &:hover {
+        background-color: var.$table_edit_icon_bgcolor !important;
+        color: var.$table_edit_icon_hovercolor !important;
+    }
+}
+
+@mixin delete_icon {
+    color: var.$table_delete_icon_color !important;
+    padding: 3px;
+
+    &:hover {
+        background-color: var.$table_delete_icon_color !important;
+        color: var.$table_delte_icon_hovercolor !important;
+    }
+}
+
+@mixin timeslots_icon {
+    color: var.$table_edit_icon_color !important;
+    padding: 3px;
+
+    &:hover {
+        background-color: var.$table_edit_icon_bgcolor !important;
+        color: var.$table_edit_icon_hovercolor !important;
+    }
+}
+
+@mixin kpi_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+
+    .kpi-card,
+    .staff-kpi-card {
+        background: var(--card-bg, #ffffff);
+        border: 1px solid var(--border-color, #e2e8f0);
+        border-radius: var(--radius-md, 10px);
+        padding: 14px 18px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.05));
+        transition: transform 0.18s ease;
+        position: relative;
+        user-select: none;
+
+        &:hover {
+            transform: translateY(-2px);
+        }
+
+        // Green borders
+        &.income,
+        &.primary,
+        &.revenue,
+        &.positive,
+        &.success,
+        &.ontime {
+            border-left: 4px solid #10b981;
+            [dir="rtl"] &,
+            body.rtl-mode & {
+                border-left: 1px solid var(--border-color, #e2e8f0);
+                border-right: 4px solid #10b981;
+            }
+            .kpi-value,
+            .staff-kpi-value {
+                color: #10b981;
+            }
+        }
+
+        // Red borders
+        &.expense,
+        &.expenses,
+        &.danger,
+        &.negative,
+        &.delayed {
+            border-left: 4px solid #ef4444;
+            [dir="rtl"] &,
+            body.rtl-mode & {
+                border-left: 1px solid var(--border-color, #e2e8f0);
+                border-right: 4px solid #ef4444;
+            }
+            .kpi-value,
+            .staff-kpi-value {
+                color: #ef4444;
+            }
+        }
+
+        // Blue borders
+        &.balance,
+        &.info,
+        &.highlight {
+            border-left: 4px solid #0284c7;
+            [dir="rtl"] &,
+            body.rtl-mode & {
+                border-left: 1px solid var(--border-color, #e2e8f0);
+                border-right: 4px solid #0284c7;
+            }
+            .kpi-value,
+            .staff-kpi-value {
+                color: #0284c7;
+            }
+        }
+
+        // Amber/Orange borders
+        &.cash,
+        &.warning {
+            border-left: 4px solid #f59e0b;
+            [dir="rtl"] &,
+            body.rtl-mode & {
+                border-left: 1px solid var(--border-color, #e2e8f0);
+                border-right: 4px solid #f59e0b;
+            }
+            .kpi-value,
+            .staff-kpi-value {
+                color: #d97706;
+            }
+        }
+
+        // Default striped borders when no semantic color class is applied
+        &:not(.income):not(.primary):not(.revenue):not(.positive):not(.success):not(.ontime):not(.expense):not(.expenses):not(.danger):not(.negative):not(.delayed):not(.balance):not(.info):not(.highlight):not(.cash):not(.warning) {
+            &:nth-child(4n + 1) {
+                border-left: 4px solid #0284c7;
+                [dir="rtl"] &,
+                body.rtl-mode & {
+                    border-left: 1px solid var(--border-color, #e2e8f0);
+                    border-right: 4px solid #0284c7;
+                }
+                .kpi-icon-box {
+                    background: color-mix(in srgb, #0284c7 12%, transparent);
+                    color: #0284c7;
+                }
+                .kpi-value,
+                .staff-kpi-value {
+                    color: #0284c7;
+                }
+            }
+            &:nth-child(4n + 2) {
+                border-left: 4px solid #10b981;
+                [dir="rtl"] &,
+                body.rtl-mode & {
+                    border-left: 1px solid var(--border-color, #e2e8f0);
+                    border-right: 4px solid #10b981;
+                }
+                .kpi-icon-box {
+                    background: color-mix(in srgb, #10b981 12%, transparent);
+                    color: #059669;
+                }
+                .kpi-value,
+                .staff-kpi-value {
+                    color: #10b981;
+                }
+            }
+            &:nth-child(4n + 3) {
+                border-left: 4px solid #ef4444;
+                [dir="rtl"] &,
+                body.rtl-mode & {
+                    border-left: 1px solid var(--border-color, #e2e8f0);
+                    border-right: 4px solid #ef4444;
+                }
+                .kpi-icon-box {
+                    background: color-mix(in srgb, #ef4444 12%, transparent);
+                    color: #dc2626;
+                }
+                .kpi-value,
+                .staff-kpi-value {
+                    color: #ef4444;
+                }
+            }
+            &:nth-child(4n + 4) {
+                border-left: 4px solid #f59e0b;
+                [dir="rtl"] &,
+                body.rtl-mode & {
+                    border-left: 1px solid var(--border-color, #e2e8f0);
+                    border-right: 4px solid #f59e0b;
+                }
+                .kpi-icon-box {
+                    background: color-mix(in srgb, #f59e0b 12%, transparent);
+                    color: #d97706;
+                }
+                .kpi-value,
+                .staff-kpi-value {
+                    color: #d97706;
+                }
+            }
+        }
+
+        .kpi-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .kpi-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted-text, #64748b);
+            text-transform: none;
+            letter-spacing: normal;
+        }
+
+        .kpi-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-color, #1e293b);
+            margin: 0;
+            line-height: 1.2;
+
+            &.negative {
+                color: #ef4444;
+            }
+
+            &.positive {
+                color: #10b981;
+            }
+
+            &.warning,
+            &.amber,
+            &.orange,
+            &.cash {
+                color: #d97706;
+            }
+
+            &.info,
+            &.balance,
+            &.blue {
+                color: #0284c7;
+            }
+        }
+
+        .kpi-icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: color-mix(in srgb, var(--text-primary, #0f172a) 8%, transparent);
+            color: var(--text-primary, #0f172a);
+
+            svg {
+                font-size: 20px;
+            }
+
+            &.income,
+            &.primary,
+            &.revenue,
+            &.positive,
+            &.success,
+            &.ontime {
+                background: color-mix(in srgb, #10b981 12%, transparent);
+                color: #059669;
+            }
+
+            &.expense,
+            &.expenses,
+            &.danger,
+            &.negative,
+            &.delayed {
+                background: color-mix(in srgb, #ef4444 12%, transparent);
+                color: #dc2626;
+            }
+
+            &.balance,
+            &.info,
+            &.highlight {
+                background: color-mix(in srgb, #0284c7 12%, transparent);
+                color: #0284c7;
+            }
+
+            &.cash,
+            &.warning {
+                background: color-mix(in srgb, #f59e0b 12%, transparent);
+                color: #d97706;
+            }
+        }
+
+        &.income .kpi-icon-box,
+        &.primary .kpi-icon-box,
+        &.revenue .kpi-icon-box,
+        &.positive .kpi-icon-box,
+        &.success .kpi-icon-box,
+        &.ontime .kpi-icon-box {
+            background: color-mix(in srgb, #10b981 12%, transparent);
+            color: #059669;
+        }
+        &.income .kpi-value,
+        &.primary .kpi-value,
+        &.revenue .kpi-value,
+        &.positive .kpi-value,
+        &.success .kpi-value,
+        &.ontime .kpi-value,
+        &.income .staff-kpi-value,
+        &.primary .staff-kpi-value,
+        &.revenue .staff-kpi-value,
+        &.positive .staff-kpi-value,
+        &.success .staff-kpi-value,
+        &.ontime .staff-kpi-value {
+            color: #10b981;
+        }
+
+        &.expense .kpi-icon-box,
+        &.expenses .kpi-icon-box,
+        &.danger .kpi-icon-box,
+        &.negative .kpi-icon-box,
+        &.delayed .kpi-icon-box {
+            background: color-mix(in srgb, #ef4444 12%, transparent);
+            color: #dc2626;
+        }
+        &.expense .kpi-value,
+        &.expenses .kpi-value,
+        &.danger .kpi-value,
+        &.negative .kpi-value,
+        &.delayed .kpi-value,
+        &.expense .staff-kpi-value,
+        &.expenses .staff-kpi-value,
+        &.danger .staff-kpi-value,
+        &.negative .staff-kpi-value,
+        &.delayed .staff-kpi-value {
+            color: #ef4444;
+        }
+
+        &.balance .kpi-icon-box,
+        &.info .kpi-icon-box,
+        &.highlight .kpi-icon-box {
+            background: color-mix(in srgb, #0284c7 12%, transparent);
+            color: #0284c7;
+        }
+        &.balance .kpi-value,
+        &.info .kpi-value,
+        &.highlight .kpi-value,
+        &.balance .staff-kpi-value,
+        &.info .staff-kpi-value,
+        &.highlight .staff-kpi-value {
+            color: #0284c7;
+        }
+
+        &.cash .kpi-icon-box,
+        &.warning .kpi-icon-box {
+            background: color-mix(in srgb, #f59e0b 12%, transparent);
+            color: #d97706;
+        }
+        &.cash .kpi-value,
+        &.warning .kpi-value,
+        &.cash .staff-kpi-value,
+        &.warning .staff-kpi-value {
+            color: #d97706;
+        }
+    }
+}
+
+// Universal tablediv rules: guarantees ANY table inside .tablediv project-wide gets standard Areas styling
+.tablediv {
+    @include main_table;
+
+    table,
+    .table {
+        @include table;
+
+        thead {
+            th {
+                @include table_thead;
+            }
+
+            td {
+                @include table_td;
+            }
+        }
+
+        tbody {
+            tr {
+                @include table_tr;
+            }
+
+            td {
+                @include table_td;
+            }
+        }
+
+        .tdclick {
+            @include table_tdclick;
+        }
+
+        .edit-icon {
+            @include edit_icon;
+        }
+
+        .delete-icon {
+            @include delete_icon;
+        }
+
+        .action-buttons-cell {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .font-semibold {
+            font-weight: 600 !important;
+        }
+
+        .font-bold {
+            font-weight: 700 !important;
+        }
+
+        .text-primary-color {
+            color: var(--primary-color) !important;
+        }
+
+        .text-success-color {
+            color: #16a34a !important;
+        }
+
+        .text-danger-color {
+            color: #dc2626 !important;
+        }
+
+        .text-warning-color {
+            color: #d97706 !important;
+        }
+
+        .text-info-color {
+            color: #2563eb !important;
+        }
+
+        .text-end {
+            text-align: right !important;
+        }
+
+        .text-center {
+            text-align: center !important;
+        }
+
+        .badge-status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 20px;
+            border: 1px solid transparent;
+            white-space: nowrap;
+
+            &.positive,
+            &.received,
+            &.completed,
+            &.in_use {
+                background-color: #ecfdf5;
+                color: #047857;
+                border-color: #a7f3d0;
+            }
+
+            &.negative,
+            &.cancelled,
+            &.damaged {
+                background-color: #fee2e2;
+                color: #991b1b;
+                border-color: #fecaca;
+            }
+
+            &.warning,
+            &.dispatched,
+            &.under_maintenance {
+                background-color: #fffbeb;
+                color: #b45309;
+                border-color: #fde68a;
+            }
+        }
+    }
+}

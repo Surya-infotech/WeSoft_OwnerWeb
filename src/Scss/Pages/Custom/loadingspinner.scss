@@ -1,0 +1,44 @@
+.loading-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    width: 100%;
+    min-height: 180px;
+}
+
+.table-skeleton-wrapper {
+    table thead th {
+        background-color: var(--primary-color) !important;
+        color: #ffffff !important;
+        vertical-align: middle;
+
+        .MuiSkeleton-root {
+            background-color: rgba(255, 255, 255, 0.45) !important;
+        }
+    }
+
+    table tbody tr {
+        cursor: default !important;
+
+        &:hover {
+            background-color: transparent !important;
+        }
+    }
+}
+
+.page-skeleton-container {
+    [dir="rtl"] &,
+    body.rtl-mode & {
+        direction: rtl;
+        text-align: right;
+    }
+}
+
+.dashboard-skeleton {
+    cursor: default;
+
+    .MuiSkeleton-root {
+        cursor: default;
+    }
+}

@@ -1,0 +1,244 @@
+@use "../../Customize/var.scss" as var;
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.GatewayTransactions-container {
+    @include mixin.main_page;
+
+    .gateway-transactions-container {
+        @include mixin.page;
+
+        .gateway-transactions-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .gateway-transactions-form-container {
+            @include mixin.page_size;
+
+            .gateway-kpi-grid {
+                @include table_mixin.kpi_grid;
+                margin-bottom: 1.5rem;
+            }
+
+            .gateway-transactions-header {
+                @include mixin.page_header;
+
+                .search-filter-wrapper {
+                    display: flex !important;
+                    align-items: center !important;
+                    flex-wrap: wrap !important;
+                    gap: 12px !important;
+                    margin-right: auto !important;
+                    margin-left: 0 !important;
+
+                    .search-input-container {
+                        margin-right: 0 !important;
+                        margin-left: 0 !important;
+                    }
+                }
+
+                .report-filter-bar {
+                    display: inline-flex;
+                    align-items: center;
+                    flex-wrap: wrap;
+                    gap: 12px;
+                    margin-bottom: 0;
+                    position: relative;
+                    z-index: 20;
+
+                    .filter-dropdown-wrapper {
+                        min-width: 175px;
+                        position: relative;
+                        margin: 0 !important;
+                        margin-bottom: 0 !important;
+
+                        .dropdown-wrapper {
+                            margin: 0 !important;
+                            margin-bottom: 0 !important;
+                            padding-bottom: 0 !important;
+                            width: 100%;
+                        }
+
+                        .dropdown {
+                            margin: 0;
+                            position: relative;
+                        }
+
+                        .dropdownbtn {
+                            margin-bottom: 0 !important;
+                            height: 42px;
+                            min-width: 175px;
+                            font-size: 13px;
+                            padding: 8px 14px !important;
+                            display: flex !important;
+                            align-items: center !important;
+                            justify-content: space-between !important;
+                            box-sizing: border-box;
+                            background-color: var(--page-color) !important;
+                            border: var.$form_input_border_color !important;
+                            border-radius: var(--radius-sm);
+                            color: var(--text-color);
+                        }
+
+                        .dropdownul {
+                            position: absolute;
+                            top: 100% !important;
+                            left: 0 !important;
+                            z-index: 1000;
+                            margin-top: 4px !important;
+                            min-width: 100% !important;
+                            width: max-content !important;
+                            max-width: 300px !important;
+                        }
+                    }
+                }
+            }
+
+            .tablediv {
+                @include table_mixin.main_table;
+
+                .gatewaytransactionstable {
+                    @include table_mixin.table;
+
+                    thead th {
+                        @include table_mixin.table_thead;
+                        padding: 12px 8px !important;
+                        white-space: nowrap;
+                    }
+
+                    tbody {
+                        tr {
+                            @include table_mixin.table_tr;
+                        }
+
+                        td {
+                            @include table_mixin.table_td;
+                            padding: 10px 8px !important;
+                        }
+                    }
+
+                    .txn-ref-cell {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 0.15rem;
+
+                        .txn-ref-code {
+                            font-weight: 700;
+                            font-size: 0.85rem;
+                            color: var(--text-color, #0f172a);
+                        }
+
+                        .txn-provider-id {
+                            font-size: 0.74rem;
+                            color: var(--text-muted, #64748b);
+                        }
+                    }
+
+                    .provider-pill,
+                    .txn-status-pill {
+                        display: inline-block;
+                        padding: 0.22rem 0.6rem;
+                        border-radius: 999px;
+                        font-size: 0.76rem;
+                        font-weight: 700;
+                        text-transform: capitalize;
+                    }
+
+                    .provider-pill {
+                        background: #e2e8f0;
+                        color: #334155;
+
+                        &.razorpay {
+                            background: #dbeafe;
+                            color: #1d4ed8;
+                        }
+
+                        &.stripe {
+                            background: #ede9fe;
+                            color: #6d28d9;
+                        }
+
+                        &.paypal {
+                            background: #e0f2fe;
+                            color: #0369a1;
+                        }
+                    }
+
+                    .txn-status-pill {
+                        background: #f1f5f9;
+                        color: #475569;
+
+                        &.paid {
+                            background: #dcfce7;
+                            color: #15803d;
+                        }
+
+                        &.created,
+                        &.authorized {
+                            background: #fef3c7;
+                            color: #b45309;
+                        }
+
+                        &.failed,
+                        &.expired {
+                            background: #fee2e2;
+                            color: #b91c1c;
+                        }
+
+                        &.refunded,
+                        &.partially_refunded {
+                            background: #e0e7ff;
+                            color: #4338ca;
+                        }
+                    }
+
+                    .text-danger-color {
+                        color: #dc2626;
+                    }
+
+                    .refund-action-btn {
+                        padding: 4px 10px;
+                        border-radius: 6px;
+                        border: 1px solid rgba(220, 38, 38, 0.35);
+                        background: rgba(220, 38, 38, 0.08);
+                        color: #dc2626;
+                        font-size: 12px;
+                        font-weight: 600;
+                        cursor: pointer;
+                        transition: all 0.15s ease;
+
+                        &:hover {
+                            background: #dc2626;
+                            color: #ffffff;
+                        }
+                    }
+
+                    .refund-action-btn {
+                        padding: 4px 10px;
+                        border-radius: 6px;
+                        border: 1px solid rgba(220, 38, 38, 0.35);
+                        background: rgba(220, 38, 38, 0.08);
+                        color: #dc2626;
+                        font-size: 12px;
+                        font-weight: 600;
+                        cursor: pointer;
+                        transition: all 0.15s ease;
+
+                        &:hover {
+                            background: #dc2626;
+                            color: #ffffff;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}
