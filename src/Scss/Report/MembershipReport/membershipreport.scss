@@ -177,7 +177,7 @@
             background: none;
             border: none;
             padding: 0;
-            color: var(--primary-color, #2563eb);
+            color: var(--primary-color, #6200EA);
             font-weight: 600;
             cursor: pointer;
             text-decoration: none;
@@ -188,8 +188,8 @@
             align-items: center;
             padding: 3px 10px;
             border-radius: 6px;
-            background-color: color-mix(in srgb, var(--primary-color, #16a34a) 12%, transparent);
-            color: var(--primary-color, #16a34a);
+            background-color: color-mix(in srgb, var(--primary-color, #6200EA) 12%, transparent);
+            color: var(--primary-color, #6200EA);
             font-weight: 700;
             font-size: 12px;
             letter-spacing: 0.4px;

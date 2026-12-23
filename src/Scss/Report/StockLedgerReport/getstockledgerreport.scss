@@ -176,9 +176,9 @@
     }
 
     &.badge-primary {
-        background: color-mix(in srgb, var(--primary-color, #10b981) 12%, transparent);
-        color: var(--primary-color, #10b981);
-        border: 1px solid color-mix(in srgb, var(--primary-color, #10b981) 30%, transparent);
+        background: color-mix(in srgb, var(--primary-color, #6200EA) 12%, transparent);
+        color: var(--primary-color, #6200EA);
+        border: 1px solid color-mix(in srgb, var(--primary-color, #6200EA) 30%, transparent);
     }
 
     &.badge-warning {

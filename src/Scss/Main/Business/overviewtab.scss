@@ -82,12 +82,12 @@
 
             &.branch-card {
                 .card-content h4 {
-                    color: var(--primary-color, #10b981) !important;
+                    color: var(--primary-color, #6200EA) !important;
                 }
 
                 .card-icon-wrap {
-                    background: color-mix(in srgb, var(--primary-color, #10b981) 12%, transparent);
-                    color: var(--primary-color, #10b981);
+                    background: color-mix(in srgb, var(--primary-color, #6200EA) 12%, transparent);
+                    color: var(--primary-color, #6200EA);
                 }
             }
 
@@ -104,12 +104,12 @@
 
             &.order-card {
                 .card-content h4 {
-                    color: var(--primary-color, #10b981) !important;
+                    color: var(--primary-color, #6200EA) !important;
                 }
 
                 .card-icon-wrap {
-                    background: color-mix(in srgb, var(--primary-color, #10b981) 12%, transparent);
-                    color: var(--primary-color, #10b981);
+                    background: color-mix(in srgb, var(--primary-color, #6200EA) 12%, transparent);
+                    color: var(--primary-color, #6200EA);
                 }
             }
         }

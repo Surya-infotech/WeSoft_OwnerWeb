@@ -522,7 +522,7 @@
                                     align-items: center;
 
                                     svg {
-                                        color: var(--primary-color, #43a047);
+                                        color: var(--primary-color, #6200EA);
                                     }
                                 }
                             }
@@ -2603,7 +2603,7 @@
                             gap: 0.5rem;
 
                             .section-header-icon {
-                                color: #028802;
+                                color: var(--primary-color, #6200EA);
                                 font-size: 1.25rem;
                             }
 
@@ -2912,15 +2912,15 @@
                             .bill-grand-total {
                                 margin-top: 0.35rem;
                                 padding: 0.85rem 1rem;
-                                background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
-                                border: 1px solid #bbf7d0;
+                                background: linear-gradient(135deg, #F5F6FA 0%, #EDE5FF 100%);
+                                border: 1px solid #C8B6FF;
                                 border-radius: 12px;
                                 display: flex;
                                 align-items: center;
                                 justify-content: space-between;
                                 width: 100%;
                                 box-sizing: border-box;
-                                box-shadow: 0 1px 3px rgba(2, 136, 2, 0.05);
+                                box-shadow: 0 1px 3px rgba(98, 0, 234, 0.06);
 
                                 .grand-label {
                                     display: flex;
@@ -2932,8 +2932,8 @@
                                         width: 32px;
                                         height: 32px;
                                         border-radius: 8px;
-                                        background: #dcfce7;
-                                        color: #028802;
+                                        background: #EDE5FF;
+                                        color: #6200EA;
                                         display: flex;
                                         align-items: center;
                                         justify-content: center;
@@ -2955,7 +2955,7 @@
                                 .grand-value {
                                     font-size: 1.35rem;
                                     font-weight: 800;
-                                    color: #028802;
+                                    color: #6200EA;
                                     letter-spacing: -0.01em;
                                     font-variant-numeric: tabular-nums;
                                     text-align: end;

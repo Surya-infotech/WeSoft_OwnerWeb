@@ -194,7 +194,7 @@
                     .view-all-link {
                         font-size: 13px;
                         font-weight: 600;
-                        color: var(--primary-color, #10b981);
+                        color: var(--primary-color, #6200EA);
                         text-decoration: none;
                         display: inline-flex;
                         align-items: center;
@@ -227,13 +227,13 @@
                             outline: none;
 
                             &:hover {
-                                border-color: var(--primary-color, #10b981);
-                                color: var(--primary-color, #10b981);
+                                border-color: var(--primary-color, #6200EA);
+                                color: var(--primary-color, #6200EA);
                             }
 
                             &.active {
-                                background: var(--primary-color, #10b981);
-                                border-color: var(--primary-color, #10b981);
+                                background: var(--primary-color, #6200EA);
+                                border-color: var(--primary-color, #6200EA);
                                 color: #ffffff;
                             }
 

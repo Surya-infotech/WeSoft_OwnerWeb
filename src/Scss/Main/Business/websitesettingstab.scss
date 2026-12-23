@@ -410,8 +410,8 @@
 
                     &:hover {
                         transform: translateY(-2px);
-                        box-shadow: 0 8px 20px -3px rgba(2, 136, 2, 0.12);
-                        border-color: rgba(2, 136, 2, 0.25);
+                        box-shadow: 0 8px 20px -3px rgba(98, 0, 234, 0.12);
+                        border-color: rgba(98, 0, 234, 0.25);
                     }
 
                     .preview-icon-wrapper {
@@ -1215,7 +1215,7 @@ body.rtl-mode {
             color: #ffffff;
             border: none;
             cursor: pointer;
-            box-shadow: 0 2px 8px rgba(2, 136, 2, 0.25);
+            box-shadow: 0 2px 8px rgba(98, 0, 234, 0.25);
             transition: all 0.2s ease;
 
             &:hover {

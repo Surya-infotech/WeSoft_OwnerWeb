@@ -52,7 +52,7 @@ body:has(.public-pos-standalone) {
 
     .public-pos-branch {
       font-weight: 600;
-      color: var(--primary-color, #10b981);
+      color: var(--primary-color, #6200EA);
     }
   }
 
@@ -154,7 +154,7 @@ body:has(.public-pos-standalone) {
     color: #64748b;
     background: transparent;
     border: none;
-    border-left: 2px solid var(--primary-color, #10b981);
+    border-left: 2px solid var(--primary-color, #6200EA);
     text-align: center;
     max-width: 100%;
     overflow: hidden;

@@ -203,7 +203,7 @@
 
         &::before {
           height: 5px;
-          background: linear-gradient(90deg, var(--primary-color), var(--secondary-color, #16a34a));
+          background: linear-gradient(90deg, var(--primary-color), var(--secondary-color, #A78BFA));
         }
 
         .select-plan-btn {
@@ -307,7 +307,7 @@
       gap: 4px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color, #16a34a) 100%);
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color, #A78BFA) 100%);
       color: #ffffff;
       font-size: 0.72rem;
       font-weight: 700;
@@ -967,7 +967,7 @@
       letter-spacing: 0.03em;
       text-transform: uppercase;
       color: #ffffff;
-      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color, #16a34a) 100%);
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color, #A78BFA) 100%);
       box-shadow: 0 3px 10px color-mix(in srgb, var(--primary-color) 26%, transparent);
       white-space: nowrap;
 

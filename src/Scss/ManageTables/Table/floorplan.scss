@@ -29,12 +29,12 @@
     transition: all 0.16s ease;
 
     &:hover {
-        border-color: var(--primary-color, #0d9488);
+        border-color: var(--primary-color, #6200EA);
     }
 
     &.active {
-        background: var(--primary-color, #0d9488);
-        border-color: var(--primary-color, #0d9488);
+        background: var(--primary-color, #6200EA);
+        border-color: var(--primary-color, #6200EA);
         color: #fff;
     }
 
@@ -131,8 +131,8 @@
         gap: 6px;
 
         &.primary {
-            background: var(--primary-color, #0d9488);
-            border-color: var(--primary-color, #0d9488);
+            background: var(--primary-color, #6200EA);
+            border-color: var(--primary-color, #6200EA);
             color: #fff;
         }
 

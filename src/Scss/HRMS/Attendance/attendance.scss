@@ -125,7 +125,7 @@
                         width: 20px;
                         height: 20px;
                         cursor: pointer;
-                        accent-color: var(--primary-color, #2e7d32);
+                        accent-color: var(--primary-color, #6200EA);
                         border-radius: 4px;
                         vertical-align: middle;
                         display: inline-block;
@@ -159,7 +159,7 @@
                         @include table_mixin.table_tr;
 
                         &.attendance-row--selected {
-                            background-color: color-mix(in srgb, var(--primary-color, #2e7d32) 12%, transparent) !important;
+                            background-color: color-mix(in srgb, var(--primary-color, #6200EA) 12%, transparent) !important;
                         }
                     }
 
@@ -464,8 +464,8 @@
         }
 
         .submit-btn {
-            background-color: var(--primary-color, #007e33);
-            border-color: var(--primary-color, #007e33);
+            background-color: var(--primary-color, #6200EA);
+            border-color: var(--primary-color, #6200EA);
             color: #ffffff;
         }
     }

@@ -41,7 +41,7 @@
                     padding: 9px 16px;
                     border-radius: 8px;
                     border: none;
-                    background: var(--primary-color, #0d9488);
+                    background: var(--primary-color, #6200EA);
                     color: #ffffff;
                     font-size: 14px;
                     font-weight: 600;
@@ -249,12 +249,12 @@
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
         svg {
-            color: var(--primary-color, #0d9488);
+            color: var(--primary-color, #6200EA);
         }
 
         &:hover {
-            border-color: var(--primary-color, #0d9488);
-            box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color, #0d9488) 15%, transparent);
+            border-color: var(--primary-color, #6200EA);
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color, #6200EA) 15%, transparent);
         }
     }
 
@@ -283,7 +283,7 @@
                 input[type="checkbox"] {
                     width: 16px;
                     height: 16px;
-                    accent-color: var(--primary-color, #0d9488);
+                    accent-color: var(--primary-color, #6200EA);
                     cursor: pointer;
                     margin: 0;
                 }
@@ -369,7 +369,7 @@
 
             &.active {
                 background: var(--page-color, #ffffff);
-                color: var(--primary-color, #0d9488);
+                color: var(--primary-color, #6200EA);
                 border-color: color-mix(in srgb, var(--primary-color) 25%, var(--border-color));
                 box-shadow: var(--shadow-sm);
             }
@@ -416,9 +416,9 @@
             color: var(--text-color, #334155);
 
             &.active {
-                background: var(--primary-color, #0d9488);
+                background: var(--primary-color, #6200EA);
                 color: #ffffff;
-                border-color: var(--primary-color, #0d9488);
+                border-color: var(--primary-color, #6200EA);
             }
         }
 

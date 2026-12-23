@@ -24,9 +24,9 @@
             border-color 0.2s ease;
 
         &:hover {
-            border-color: var(--primary-color, #0d6efd);
+            border-color: var(--primary-color, #6200EA);
             box-shadow: 0 0 0 0.2rem
-                color-mix(in srgb, var(--primary-color, #0d6efd) 25%, transparent);
+                color-mix(in srgb, var(--primary-color, #6200EA) 25%, transparent);
         }
 
         .language-dropdown__name {
@@ -80,7 +80,7 @@
                 &:hover {
                     background-color: color-mix(
                         in srgb,
-                        var(--primary-color, #0d6efd) 12%,
+                        var(--primary-color, #6200EA) 12%,
                         var(--page-color, #fff)
                     );
                 }
@@ -88,12 +88,12 @@
                 &.selected {
                     background-color: color-mix(
                         in srgb,
-                        var(--primary-color, #0d6efd) 16%,
+                        var(--primary-color, #6200EA) 16%,
                         var(--page-color, #fff)
                     );
                     font-weight: 600;
                     border: 1px solid
-                        color-mix(in srgb, var(--primary-color, #0d6efd) 28%, transparent);
+                        color-mix(in srgb, var(--primary-color, #6200EA) 28%, transparent);
                 }
 
                 .language-dropdown__name {

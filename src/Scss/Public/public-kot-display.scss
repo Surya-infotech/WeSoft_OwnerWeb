@@ -831,7 +831,7 @@ body:has(.public-kot-page) {
   }
 
   &--active {
-    border-color: var(--primary-color, #10b981) !important;
+    border-color: var(--primary-color, #6200EA) !important;
     background: #ecfdf5 !important;
     color: #065f46 !important;
 
@@ -1514,7 +1514,7 @@ body:has(.public-kot-page) {
     padding: 0.4rem 0.85rem;
     border-radius: 6px;
     border: none;
-    background: var(--primary-color, #16a34a);
+    background: var(--primary-color, #6200EA);
     color: #fff;
     font-size: 0.8rem;
     font-weight: 600;
