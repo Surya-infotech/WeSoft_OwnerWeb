@@ -1,0 +1,29 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.HourlyReport-container {
+    @include mixin.main_page;
+
+    .Hourlyreport-container {
+        @include mixin.page;
+
+        .Hourlyreport-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .Hourlyreport-form-container {
+            @include mixin.page_size;
+
+            .Hourlyreport-header {
+                @include mixin.page_header;
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

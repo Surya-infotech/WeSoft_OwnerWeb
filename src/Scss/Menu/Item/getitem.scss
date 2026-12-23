@@ -1,0 +1,112 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.tablediv {
+  @include table_mixin.main_table;
+
+  .itemtable {
+    @include table_mixin.table;
+
+    thead {
+      th {
+        @include table_mixin.table_thead;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    tbody {
+      tr {
+        @include table_mixin.table_tr;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    .tdclick {
+      @include table_mixin.table_tdclick;
+    }
+
+    .branch-count {
+      cursor: pointer;
+      color: var(--primary-color);
+    }
+
+    .th-check,
+    .td-check {
+      width: 44px;
+      text-align: center !important;
+      cursor: default !important;
+    }
+
+    .table-select-checkbox {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: var(--primary-color, #2e7d32);
+      border-radius: 4px;
+      vertical-align: middle;
+      display: inline-block;
+      margin: 0;
+    }
+
+    .action-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .edit-icon {
+      @include table_mixin.edit_icon;
+    }
+
+    .delete-icon {
+      @include table_mixin.delete_icon;
+    }
+
+    .item-name-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      text-align: start;
+    }
+
+    .item-code-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .item-barcode-badge,
+    .item-sku-badge,
+    .item-pack-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+      border: 1px solid var(--border-color);
+      background: color-mix(in srgb, var(--secondary-color) 10%, var(--page-color));
+      color: var(--muted-text);
+    }
+
+    .item-barcode-badge {
+      color: var(--primary-color);
+      border-color: color-mix(in srgb, var(--primary-color) 25%, var(--border-color));
+      background: color-mix(in srgb, var(--primary-color) 8%, var(--page-color));
+    }
+
+    .item-barcode-badge-icon {
+      font-size: 13px !important;
+      margin: 0 !important;
+    }
+  }
+}

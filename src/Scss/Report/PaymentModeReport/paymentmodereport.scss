@@ -1,0 +1,29 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.PaymentModeReport-container {
+    @include mixin.main_page;
+
+    .PaymentModereport-container {
+        @include mixin.page;
+
+        .PaymentModereport-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .PaymentModereport-form-container {
+            @include mixin.page_size;
+
+            .PaymentModereport-header {
+                @include mixin.page_header;
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

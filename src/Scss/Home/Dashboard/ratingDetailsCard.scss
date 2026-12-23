@@ -1,0 +1,373 @@
+@use "../../Customize/var.scss" as var;
+
+.rating-details-card {
+    flex: 1;
+    width: 100% !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: transparent !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    height: 100%;
+
+    .ratings-header-flex {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var.$primary_text_color;
+            margin: 0 !important;
+            line-height: 1.3;
+        }
+
+        .rating-pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            background: rgba(245, 158, 11, 0.12);
+            color: #d97706;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 999px;
+            border: 1px solid rgba(245, 158, 11, 0.25);
+
+            .pill-star {
+                font-size: 15px;
+                color: #f59e0b;
+            }
+        }
+    }
+
+    .ratings-stacked-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        width: 100%;
+        flex: 1;
+        justify-content: space-between;
+    }
+
+    /* Top Hero Score Banner */
+    .average-rating-hero-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(245, 158, 11, 0.02) 100%);
+        border-radius: 12px;
+        border: 1px solid rgba(245, 158, 11, 0.22);
+        gap: 14px;
+        box-shadow: 0 2px 6px rgba(245, 158, 11, 0.04);
+
+        @media (max-width: 480px) {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .hero-score-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            .score-number-row {
+                display: flex;
+                align-items: baseline;
+                gap: 4px;
+
+                .average-rating-number {
+                    font-size: 34px;
+                    font-weight: 800;
+                    line-height: 1;
+                    color: #b45309;
+                    letter-spacing: -0.5px;
+                }
+
+                .hero-score-max {
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: color-mix(in srgb, var(--text-color) 45%, transparent);
+                }
+            }
+
+            .hero-sentiment-badge {
+                font-size: 11px;
+                font-weight: 700;
+                padding: 3px 8px;
+                border-radius: 6px;
+                letter-spacing: 0.3px;
+                display: inline-block;
+                white-space: nowrap;
+
+                &.excellent {
+                    color: #059669;
+                    background-color: rgba(16, 185, 129, 0.12);
+                }
+
+                &.verygood {
+                    color: #16a34a;
+                    background-color: rgba(22, 163, 74, 0.12);
+                }
+
+                &.good {
+                    color: #d97706;
+                    background-color: rgba(245, 158, 11, 0.12);
+                }
+
+                &.fair {
+                    color: #ea580c;
+                    background-color: rgba(234, 88, 12, 0.12);
+                }
+
+                &.needsattention {
+                    color: #dc2626;
+                    background-color: rgba(220, 38, 38, 0.12);
+                }
+            }
+        }
+
+        .hero-stars-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 3px;
+
+            @media (max-width: 480px) {
+                align-items: flex-start;
+            }
+
+            .hero-stars {
+                font-size: 1.35rem;
+
+                .star-filled {
+                    color: #f59e0b !important;
+                }
+
+                .star-empty {
+                    color: color-mix(in srgb, var(--border-color) 65%, transparent) !important;
+                }
+            }
+
+            .hero-reviews-count {
+                font-size: 12px;
+                font-weight: 600;
+                color: color-mix(in srgb, var(--text-color) 60%, transparent);
+                margin: 0;
+            }
+        }
+    }
+
+    /* Rating Distribution 5-bar Breakdown */
+    .rating-distribution {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+
+        .rating-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 3px 6px;
+            border-radius: 8px;
+            transition: background 0.15s ease;
+
+            &:hover {
+                background: color-mix(in srgb, var(--text-color) 3%, transparent);
+            }
+
+            .star-label {
+                display: inline-flex;
+                align-items: center;
+                gap: 2px;
+                min-width: 26px;
+                font-size: 13px;
+                font-weight: 700;
+                color: color-mix(in srgb, var(--text-color) 80%, transparent);
+
+                .star-num {
+                    line-height: 1;
+                }
+
+                .star-icon {
+                    font-size: 15px;
+                    color: #f59e0b;
+                }
+            }
+
+            .progress-bar-wrapper {
+                flex: 1;
+                position: relative;
+
+                .progress-bar {
+                    height: 10px !important;
+                    border-radius: 999px !important;
+                    background-color: color-mix(in srgb, var(--text-color) 7%, transparent) !important;
+
+                    .MuiLinearProgress-bar {
+                        border-radius: 999px !important;
+                    }
+                }
+            }
+
+            .rating-count-wrap {
+                display: inline-flex;
+                align-items: baseline;
+                gap: 5px;
+                min-width: 60px;
+                justify-content: flex-end;
+
+                .rating-count-num {
+                    font-size: 13px;
+                    font-weight: 700;
+                    color: var(--text-color, #111827);
+                }
+
+                .rating-count-pct {
+                    font-size: 11px;
+                    font-weight: 600;
+                    color: color-mix(in srgb, var(--text-color) 50%, transparent);
+                }
+            }
+        }
+    }
+
+    /* Bottom Insights Grid to balance card height */
+    .rating-insights-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        width: 100%;
+        margin-top: 2px;
+
+        @media (max-width: 480px) {
+            grid-template-columns: 1fr;
+        }
+
+        .insight-chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+            &:hover {
+                transform: translateY(-1px);
+            }
+
+            &.positive-chip {
+                background: rgba(16, 185, 129, 0.08);
+                border: 1px solid rgba(16, 185, 129, 0.22);
+            }
+
+            &.top-chip {
+                background: rgba(245, 158, 11, 0.08);
+                border: 1px solid rgba(245, 158, 11, 0.22);
+            }
+
+            .insight-icon-circle {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+
+                &.positive {
+                    background: rgba(16, 185, 129, 0.16);
+                    color: #059669;
+                }
+
+                &.top {
+                    background: rgba(245, 158, 11, 0.16);
+                    color: #d97706;
+                }
+
+                .insight-icon {
+                    font-size: 17px;
+                }
+            }
+
+            .insight-text-group {
+                display: flex;
+                flex-direction: column;
+                min-width: 0;
+
+                .insight-value {
+                    font-size: 15px;
+                    font-weight: 800;
+                    line-height: 1.1;
+                    color: var(--highlight-color, #111827);
+                }
+
+                .insight-label {
+                    font-size: 11px;
+                    font-weight: 600;
+                    color: color-mix(in srgb, var(--text-color) 65%, transparent);
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+            }
+        }
+    }
+
+    /* RTL Support */
+    [dir="rtl"] &,
+    body.rtl-mode & {
+        direction: rtl;
+        text-align: right;
+
+        .ratings-header-flex {
+            .card-title {
+                text-align: right;
+            }
+        }
+
+        .average-rating-hero-banner {
+            flex-direction: row-reverse;
+
+            @media (max-width: 480px) {
+                flex-direction: column;
+            }
+
+            .hero-score-group {
+                flex-direction: row-reverse;
+            }
+
+            .hero-stars-group {
+                align-items: flex-start;
+            }
+        }
+
+        .rating-distribution {
+            .rating-bar-row {
+                .star-label {
+                    direction: ltr;
+                    justify-content: flex-end;
+                }
+
+                .rating-count-wrap {
+                    justify-content: flex-start;
+                }
+            }
+        }
+
+        .rating-insights-grid {
+            .insight-chip {
+                text-align: right;
+            }
+        }
+    }
+}

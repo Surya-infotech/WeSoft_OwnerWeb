@@ -1,0 +1,43 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.StaffPerformance-container {
+    @include mixin.main_page;
+
+    .staffperformance-container {
+        @include mixin.page;
+
+        .staffperformance-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .staffperformance-form-container {
+            @include mixin.page_size;
+
+            .staffperformance-header {
+                @include mixin.page_header;
+
+                .search-filter-wrapper {
+                    display: flex !important;
+                    align-items: center !important;
+                    flex-wrap: wrap !important;
+                    gap: 12px !important;
+                    margin-right: auto !important;
+                    margin-left: 0 !important;
+
+                    .search-input-container {
+                        margin-right: 0 !important;
+                        margin-left: 0 !important;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

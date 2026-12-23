@@ -1,0 +1,46 @@
+.pos-cashback-wallet-box {
+    border: 1px solid color-mix(in srgb, var(--primary-color) 22%, var(--border-color));
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    background: color-mix(in srgb, var(--primary-color) 4%, var(--page-color));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+
+    .pos-cb-header {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 6px !important;
+        margin-bottom: 0 !important;
+        flex-wrap: wrap;
+
+        strong {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text-color);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+
+            svg {
+                font-size: 1.05rem;
+                color: var(--primary-color);
+                flex-shrink: 0;
+            }
+        }
+    }
+
+    .pos-cb-section {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .pos-cb-eligible {
+        font-size: 12px;
+        color: #15803d;
+        font-weight: 600;
+    }
+}

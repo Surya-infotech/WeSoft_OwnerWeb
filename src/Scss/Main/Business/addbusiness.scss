@@ -1,0 +1,266 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+
+.AddBusiness-container {
+    @include mixin.main_page;
+
+    .Addbusiness-container {
+        @include mixin.page;
+
+        .Addbusiness-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .Addbusiness-form-container {
+            @include mixin.page_size;
+
+            .form-row {
+                @include form_mixin.form-row;
+            }
+
+            .imageflex {
+                @include form_mixin.imageflex;
+            }
+
+            .form-group {
+                label {
+                    @include form_mixin.form_label;
+                }
+
+                input,
+                textarea {
+                    @include form_mixin.form_input;
+                }
+
+                .subdomain-field-wrapper {
+                    position: relative;
+                    width: 100%;
+                    margin-bottom: 15px !important;
+
+                    &.has-preview {
+                        margin-bottom: 8px !important;
+                    }
+
+                    input.form-control {
+                        width: 100%;
+                        margin-bottom: 0 !important;
+                        padding-right: 155px !important;
+                    }
+
+                    .subdomain-suffix-inline {
+                        position: absolute;
+                        right: 14px;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        font-size: 14px;
+                        font-weight: 500;
+                        color: var(--muted-text, rgba(17, 24, 39, 0.6));
+                        pointer-events: none;
+                        user-select: none;
+                        white-space: nowrap;
+                        transition: color 0.2s ease;
+                    }
+
+                    &:focus-within {
+                        .subdomain-suffix-inline {
+                            color: var(--primary-color);
+                        }
+                    }
+                }
+
+                .subdomain-preview-container {
+                    display: flex;
+                    align-items: center;
+                    margin-bottom: 16px;
+                    width: 100%;
+
+                    .subdomain-preview-badge {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 8px;
+                        padding: 6px 14px;
+                        border-radius: 8px;
+                        background-color: color-mix(in srgb, var(--primary-color) 8%, var(--form-input-color, #ffffff));
+                        border: 1px solid color-mix(in srgb, var(--primary-color) 25%, var(--border-color, rgba(0, 0, 0, 0.12)));
+                        text-decoration: none;
+                        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+                        cursor: pointer;
+                        max-width: 100%;
+
+                        .preview-globe-icon {
+                            font-size: 17px !important;
+                            color: var(--primary-color);
+                            flex-shrink: 0;
+                            transition: transform 0.2s ease;
+                        }
+
+                        .preview-url-text {
+                            display: inline-flex;
+                            align-items: center;
+                            font-size: 13.5px;
+                            line-height: 1.4;
+                            direction: ltr;
+                            unicode-bidi: isolate;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                            white-space: nowrap;
+
+                            .preview-protocol {
+                                color: var(--muted-text, rgba(17, 24, 39, 0.55));
+                                font-weight: 500;
+                            }
+
+                            .preview-hostname {
+                                color: var(--primary-color);
+                                font-weight: 600;
+                                letter-spacing: 0.15px;
+                            }
+                        }
+
+                        .preview-open-icon {
+                            font-size: 15px !important;
+                            color: var(--primary-color);
+                            opacity: 0.7;
+                            flex-shrink: 0;
+                            transition: opacity 0.2s ease, transform 0.2s ease;
+                        }
+
+                        &:hover {
+                            background-color: color-mix(in srgb, var(--primary-color) 14%, var(--form-input-color, #ffffff));
+                            border-color: var(--primary-color);
+                            box-shadow: 0 2px 8px color-mix(in srgb, var(--primary-color) 20%, transparent);
+
+                            .preview-globe-icon {
+                                transform: rotate(15deg);
+                            }
+
+                            .preview-open-icon {
+                                opacity: 1;
+                                transform: translate(2px, -2px);
+                            }
+
+                            .preview-hostname {
+                                text-decoration: underline;
+                                text-underline-offset: 3px;
+                            }
+                        }
+                    }
+                }
+
+                .imgpreview {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    width: 100%;
+                }
+            }
+
+            [dir="rtl"] &,
+            body.rtl-mode & {
+                .subdomain-field-wrapper {
+                    input.form-control {
+                        padding-right: 12px !important;
+                        padding-left: 155px !important;
+                        text-align: right;
+                    }
+
+                    .subdomain-suffix-inline {
+                        right: auto;
+                        left: 14px;
+                    }
+                }
+
+                .subdomain-preview-container {
+                    justify-content: flex-start;
+
+                    .subdomain-preview-badge {
+                        .preview-url-text {
+                            direction: ltr;
+                        }
+                    }
+                }
+            }
+
+            .social-media-group {
+                margin-bottom: 20px;
+                display: flex;
+                flex-direction: column;
+
+                .social-media-row {
+                    display: flex;
+                    gap: 10px;
+                    margin-bottom: 15px;
+                    align-items: flex-end;
+                    flex-wrap: wrap;
+
+                    .social-media-platform {
+                        flex: 1;
+                        min-width: 200px;
+                    }
+
+                    .social-media-url {
+                        flex: 2;
+                        min-width: 250px;
+
+                        label {
+                            @include form_mixin.form_label;
+                        }
+
+                        input {
+                            @include form_mixin.form_input;
+                        }
+                    }
+
+                    .social-media-delete-btn {
+                        height: 38px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        min-width: 38px;
+                        padding: 0;
+                        margin-bottom: 15px;
+                    }
+                }
+
+                .social-media-add-btn {
+                    margin-top: 10px;
+                    margin-left: auto;
+                    align-self: flex-end;
+                    background-color: #007bff !important;
+                    color: white !important;
+                    border-color: #007bff !important;
+
+                    &:hover {
+                        background-color: #0056b3 !important;
+                        border-color: #0056b3 !important;
+                    }
+                }
+            }
+
+            .button-group {
+                @include form_mixin.btn_group;
+
+                button {
+                    @include form_mixin.btn;
+                }
+            }
+
+            .submit-btn {
+                @include form_mixin.save_btn;
+            }
+
+            .cancelbtn {
+                @include form_mixin.cancel_btn;
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

@@ -1,0 +1,98 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+
+.AddShiftTemplate-container {
+    @include mixin.main_page;
+
+    .Addshifttemplate-container {
+        @include mixin.page;
+
+        .Addshifttemplate-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .Addshifttemplate-form-container {
+            @include mixin.page_size;
+
+            .form-row {
+                @include form_mixin.form_row;
+
+                @media (max-width: 600px) {
+                    flex-direction: column;
+
+                    .form-group {
+                        width: 100%;
+                    }
+                }
+            }
+
+            .form-group {
+                margin-bottom: 15px;
+
+                label {
+                    @include form_mixin.form_label;
+                }
+
+                input,
+                select {
+                    @include form_mixin.form_input;
+                    width: 100%;
+                }
+
+                .dropdownbtn {
+                    padding: 10px 12px !important;
+                }
+
+                .switch-wrapper {
+                    padding-top: 6px;
+                }
+
+                .color-swatches {
+                    display: flex;
+                    gap: 10px;
+                    flex-wrap: wrap;
+                    min-height: 42px;
+                    align-items: center;
+
+                    .color-swatch {
+                        width: 28px;
+                        height: 28px;
+                        border-radius: 50%;
+                        border: 2px solid transparent;
+                        cursor: pointer;
+                        transition: transform 0.15s ease, border-color 0.15s ease;
+
+                        &.active {
+                            border-color: var(--text-color);
+                            transform: scale(1.12);
+                        }
+                    }
+                }
+            }
+
+            .button-group {
+                @include form_mixin.btn_group;
+
+                button {
+                    @include form_mixin.btn;
+                }
+            }
+
+            .submit-btn {
+                @include form_mixin.save_btn;
+            }
+
+            .cancelbtn {
+                @include form_mixin.cancel_btn;
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

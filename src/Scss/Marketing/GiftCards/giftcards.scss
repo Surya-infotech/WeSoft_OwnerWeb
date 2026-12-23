@@ -1,0 +1,137 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+@use "../marketing_shared" as shared;
+
+.GiftCards-container {
+    @include mixin.main_page;
+
+    .giftcards-container {
+        @include mixin.page;
+
+        .giftcards-header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+
+            .giftcards-headingname {
+                margin: 0 !important;
+            }
+
+            .giftcards-back {
+                flex-shrink: 0;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 8px 14px;
+                border-radius: var(--radius-md, 8px);
+                border: 1px solid var(--border-color);
+                background: color-mix(in srgb, var(--page-color) 96%, var(--border-color));
+                color: var(--text-color);
+                font-size: 0.9rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition:
+                    background 0.15s ease,
+                    border-color 0.15s ease;
+
+                &:hover {
+                    border-color: color-mix(in srgb, var(--primary-color) 40%, var(--border-color));
+                    background: color-mix(in srgb, var(--primary-color) 8%, var(--page-color));
+                }
+
+                .giftcards-back-icon {
+                    font-size: 1.15rem;
+                }
+            }
+        }
+
+        .giftcards-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .giftcards-form-container {
+            @include mixin.page_size;
+
+            .giftcards-locked-card {
+                @include shared.locked_card;
+            }
+        }
+
+        @include shared.page_tabs;
+
+        .giftcards-header {
+            @include shared.list_header;
+
+            &.gc-ledger-header {
+                align-items: stretch !important;
+                gap: 14px;
+            }
+
+            .gc-ledger-meta-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 12px;
+                flex: 1 1 320px;
+                min-width: 0;
+
+                .gc-meta-item {
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: flex-start;
+                    gap: 4px;
+                    padding: 10px 14px;
+                    background: color-mix(in srgb, var(--secondary-color) 10%, var(--page-color));
+                    border: 1px solid var(--border-color);
+                    border-radius: var(--radius-sm);
+                    min-width: 0;
+
+                    .gc-meta-label {
+                        font-size: 11px;
+                        font-weight: 600;
+                        color: var(--muted-text);
+                        text-transform: uppercase;
+                        letter-spacing: 0.05em;
+                        line-height: 1.2;
+                    }
+
+                    .gc-meta-value {
+                        font-size: 14px;
+                        font-weight: 600;
+                        color: var(--text-color);
+                        word-break: break-word;
+                        line-height: 1.3;
+                    }
+                }
+            }
+        }
+
+        .kpi-summary-cards {
+            @include table_mixin.kpi_grid;
+            margin-bottom: 20px;
+
+            .kpi-card .kpi-info .kpi-sub {
+                font-size: 12px;
+                color: var(--muted-text);
+                margin-top: 2px;
+            }
+        }
+
+        @include shared.settings_blocks;
+        @include shared.shared_fields;
+        @include shared.status_badges;
+    }
+}
+
+@include shared.shared_modal;
+
+.alert {
+    @include mixin.alert;
+}

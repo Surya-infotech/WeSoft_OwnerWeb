@@ -1,0 +1,172 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+/* Shell aligned with `businessoverview.scss` */
+.BranchOverview-container {
+    @include mixin.main_page;
+
+    .branchoverview-container {
+        @include mixin.page;
+
+        .branchoverview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            width: 100%;
+            margin-bottom: 8px;
+
+            .branchoverview-header__titles {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+                flex: 1;
+                min-width: 0;
+            }
+
+            .branchoverview-headingname {
+                @include mixin.heading_name_text;
+                margin: 0 !important;
+
+                &::before {
+                    @include mixin.heading_name;
+                }
+            }
+
+            .branchoverview-back {
+                flex-shrink: 0;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 8px 14px;
+                border-radius: var(--radius-md, 8px);
+                border: 1px solid var(--border-color);
+                background: color-mix(in srgb, var(--page-color) 96%, var(--border-color));
+                color: var(--text-color);
+                font-size: 0.9rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition:
+                    background 0.15s ease,
+                    border-color 0.15s ease;
+
+                &:hover {
+                    border-color: color-mix(in srgb, var(--primary-color) 40%, var(--border-color));
+                    background: color-mix(in srgb, var(--primary-color) 8%, var(--page-color));
+                }
+
+                .branchoverview-back-icon {
+                    font-size: 1.15rem;
+                }
+            }
+        }
+
+        .tabs-container {
+            margin-bottom: -30px !important;
+
+            .horizontal-tabs {
+                display: flex;
+                align-items: center;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                scrollbar-width: thin;
+                gap: 6px;
+                padding: 6px;
+                margin-bottom: 20px;
+                border-radius: var(--radius-md);
+                border: 1px solid var(--border-color);
+                background: color-mix(in srgb, var(--secondary-color) 22%, var(--background-color));
+                box-shadow: var(--shadow-sm);
+
+                &::-webkit-scrollbar {
+                    height: 4px;
+                }
+                &::-webkit-scrollbar-thumb {
+                    background: #cbd5e1;
+                    border-radius: 4px;
+                }
+
+                .tab-button {
+                    flex: 1 1 0;
+                    white-space: nowrap;
+                    min-width: fit-content;
+                    min-height: 40px;
+                    padding: 8px 14px;
+                    border: none;
+                    border-radius: var(--radius-sm);
+                    background: transparent;
+                    color: var(--muted-text);
+                    font-size: 13.5px;
+                    font-weight: 600;
+                    letter-spacing: 0.01em;
+                    cursor: pointer;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+
+                    &:hover:not(.active) {
+                        color: var(--text-color);
+                        background: color-mix(in srgb, var(--primary-color) 10%, transparent);
+                    }
+
+                    &:focus-visible {
+                        outline: 2px solid color-mix(in srgb, var(--primary-color) 45%, transparent);
+                        outline-offset: 2px;
+                    }
+
+                    &.active {
+                        background: var(--page-color);
+                        color: var(--primary-color);
+                        box-shadow: var(--shadow-sm);
+                        border: 1px solid color-mix(in srgb, var(--primary-color) 18%, var(--border-color));
+                    }
+                }
+            }
+
+            .tab-content {
+                background-color: var(--page-color) !important;
+                border-radius: var(--radius-lg) !important;
+                border: 1px solid var(--border-color);
+                box-shadow: var(--shadow-md);
+                overflow: visible;
+            }
+
+            .tab-content-body {
+                padding: 22px 24px;
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .BranchOverview-container {
+        .branchoverview-container {
+            .branchoverview-header {
+                flex-direction: column;
+                align-items: stretch;
+
+                .header-actions {
+                    width: 100%;
+                    justify-content: flex-start;
+                }
+            }
+
+            .tabs-container {
+                .horizontal-tabs {
+                    flex-direction: column;
+
+                    .tab-button {
+                        width: 100%;
+                        min-width: 0;
+                    }
+                }
+
+                .tab-content-body {
+                    padding: 18px 16px;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,22 @@
+@use "../../Customize/Mixin/page_mixin.scss" as page_mixin;
+
+.fiscal-year-container {
+    display: flex; 
+    flex-direction: column; 
+    padding: 20px; 
+}
+
+.add-new-button-section {
+    display: flex; 
+    justify-content: space-between;
+    align-items: center; 
+    margin-bottom: 20px; 
+
+    &--end {
+        justify-content: flex-end;
+    }
+}
+
+.add-new-btn {
+    @include page_mixin.add_new_btn;
+}

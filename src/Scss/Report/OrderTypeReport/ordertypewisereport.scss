@@ -1,0 +1,29 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.OrderTypeWiseReport-container {
+    @include mixin.main_page;
+
+    .OrderTypeWisereport-container {
+        @include mixin.page;
+
+        .OrderTypeWisereport-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .OrderTypeWisereport-form-container {
+            @include mixin.page_size;
+
+            .OrderTypeWisereport-header {
+                @include mixin.page_header;
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

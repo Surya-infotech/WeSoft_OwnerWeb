@@ -1,0 +1,77 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.tablediv {
+  @include table_mixin.main_table;
+
+  .dealsbundlestable {
+    @include table_mixin.table;
+
+    thead {
+      th {
+        @include table_mixin.table_thead;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    tbody {
+      tr {
+        @include table_mixin.table_tr;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      img {
+        width: 40px;
+        height: 40px;
+        object-fit: fill !important;
+        border-radius: 6px;
+      }
+
+      span {
+        font-weight: 500;
+      }
+    }
+
+    .branch-count,
+    .item-count {
+      cursor: pointer;
+      color: var(--primary-color);
+    }
+
+    .action-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .edit-icon {
+      @include table_mixin.edit_icon;
+    }
+
+    .delete-icon {
+      @include table_mixin.delete_icon;
+    }
+
+    .branch-count,
+    .item-count {
+      cursor: pointer;
+      color: var(--primary-color);
+    }
+  }
+}
+
+.deal-items-tooltip {
+  font-size: 12px;
+  line-height: 1.6;
+}

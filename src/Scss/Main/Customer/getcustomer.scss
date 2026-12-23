@@ -1,0 +1,60 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.tablediv {
+  @include table_mixin.main_table;
+
+  .customertable {
+    @include table_mixin.table;
+
+    thead {
+      th {
+        @include table_mixin.table_thead;
+      }
+    }
+
+    tbody {
+      tr {
+        @include table_mixin.table_tr;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+
+      .container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        img {
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          object-fit: fill !important;
+        }
+      }
+
+      .customer-tags-cell {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        flex-wrap: wrap;
+
+        .mini-tag {
+          padding: 2px 8px;
+          border-radius: 999px;
+          font-size: 11px;
+          font-weight: 600;
+          background: color-mix(in srgb, var(--primary-color) 11%, #ffffff);
+          color: var(--primary-color);
+          white-space: nowrap;
+        }
+
+        .muted-dash {
+          color: #9ca3af;
+        }
+      }
+    }
+  }
+}

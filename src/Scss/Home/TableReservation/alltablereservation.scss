@@ -1,0 +1,195 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.tablediv {
+  @include table_mixin.main_table;
+
+  .reservationtable {
+    @include table_mixin.table;
+
+    thead {
+      th {
+        @include table_mixin.table_thead;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    tbody {
+      tr {
+        @include table_mixin.table_tr;
+        height: auto !important;
+        min-height: 52px;
+      }
+
+      td {
+        @include table_mixin.table_td;
+        padding: 10px 14px !important;
+        white-space: nowrap;
+        vertical-align: middle;
+      }
+    }
+
+    .tdclick {
+      @include table_mixin.table_tdclick;
+    }
+
+    .edit-icon {
+      @include table_mixin.edit_icon;
+    }
+
+    .delete-icon {
+      @include table_mixin.delete_icon;
+    }
+
+    .status-cell-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .status-sub-badges {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .status {
+      padding: 5px 12px;
+      border-radius: 10px;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 105px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.25;
+      text-align: center;
+
+      &.pending {
+        background-color: #FF9800;
+      }
+
+      &.pending-payment {
+        background-color: #D97706;
+      }
+
+      &.expired {
+        background-color: #64748B;
+      }
+
+      &.confirmed {
+        background-color: #2196F3;
+      }
+
+      &.rejected {
+        background-color: #F44336;
+      }
+
+      &.cancelled {
+        background-color: #F44336;
+      }
+
+      &.no-show {
+        background-color: #607D8B;
+      }
+
+      &.seated {
+        background-color: #9C27B0;
+      }
+
+      &.completed {
+        background-color: #4CAF50;
+      }
+    }
+
+    .reservation-type {
+      padding: 5px 12px;
+      border-radius: 10px;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 105px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.25;
+
+      &.quickseat {
+        background-color: #9C27B0;
+      }
+
+      &.pickspot {
+        background-color: #2196F3;
+      }
+    }
+
+    .res-vip-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .res-guest360-btn {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary-color);
+      background-color: color-mix(in srgb, var(--primary-color) 10%, #ffffff);
+      border: 1px solid color-mix(in srgb, var(--primary-color) 35%, transparent);
+      cursor: pointer;
+    }
+
+    .res-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+
+      &.is-amber {
+        background-color: #FEF3C7;
+        color: #B45309;
+      }
+
+      &.is-green {
+        background-color: #DCFCE7;
+        color: #15803D;
+      }
+
+      &.is-indigo {
+        background-color: #E0E7FF;
+        color: #4338CA;
+      }
+
+      &.is-red {
+        background-color: #FEE2E2;
+        color: #B91C1C;
+      }
+
+      &.is-sky {
+        background-color: #E0F2FE;
+        color: #0369A1;
+      }
+
+      &.is-teal {
+        background-color: #CCFBF1;
+        color: #0F766E;
+      }
+    }
+  }
+}

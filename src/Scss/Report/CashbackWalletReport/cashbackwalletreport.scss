@@ -1,0 +1,10 @@
+@use "../marketingreport" as report;
+
+@include report.marketing_report_page(
+    "CashbackWalletReport-container",
+    "cashbackwalletreport-container",
+    "cashbackwalletreport-headingname",
+    "cashbackwalletreport-form-container",
+    "cashbackwalletreport-header",
+    "cashbackwalletreporttable"
+);

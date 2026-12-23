@@ -1,0 +1,109 @@
+.language-dropdown {
+    position: relative;
+    flex-shrink: 0;
+
+    img,
+    svg,
+    .flag-icon {
+        width: 20px !important;
+        height: auto;
+    }
+
+    button {
+        padding: 6px 10px;
+        cursor: pointer;
+        background-color: transparent;
+        border: 1px solid var(--border-color, #dee2e6);
+        color: var(--text-color, #212529);
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition:
+            box-shadow 0.2s ease,
+            border-color 0.2s ease;
+
+        &:hover {
+            border-color: var(--primary-color, #0d6efd);
+            box-shadow: 0 0 0 0.2rem
+                color-mix(in srgb, var(--primary-color, #0d6efd) 25%, transparent);
+        }
+
+        .language-dropdown__name {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+    }
+
+    .language-dropdown-menu {
+        display: block;
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 0;
+
+        [dir="rtl"] &,
+        body.rtl-mode & {
+            right: auto;
+            left: 0;
+        }
+        background-color: var(--page-color, #fff);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        border-radius: 10px;
+        border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));
+        max-height: 250px;
+        overflow-y: auto;
+        width: 200px;
+        z-index: 20;
+        padding: 0.5rem 0;
+
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+
+            li {
+                margin: 2px 10px;
+                padding: 6px 10px;
+                border-radius: 10px;
+                cursor: pointer;
+                font-size: 14px;
+                font-weight: 500;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                min-height: 36px;
+                color: var(--text-color, #212529);
+                transition:
+                    background-color 0.2s ease,
+                    color 0.2s ease;
+
+                &:hover {
+                    background-color: color-mix(
+                        in srgb,
+                        var(--primary-color, #0d6efd) 12%,
+                        var(--page-color, #fff)
+                    );
+                }
+
+                &.selected {
+                    background-color: color-mix(
+                        in srgb,
+                        var(--primary-color, #0d6efd) 16%,
+                        var(--page-color, #fff)
+                    );
+                    font-weight: 600;
+                    border: 1px solid
+                        color-mix(in srgb, var(--primary-color, #0d6efd) 28%, transparent);
+                }
+
+                .language-dropdown__name {
+                    flex: 1;
+                    min-width: 0;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+            }
+        }
+    }
+}

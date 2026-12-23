@@ -1,0 +1,29 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.WastageLossReport-container {
+    @include mixin.main_page;
+
+    .WastageLossreport-container {
+        @include mixin.page;
+
+        .WastageLossreport-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .WastageLossreport-form-container {
+            @include mixin.page_size;
+
+            .WastageLossreport-header {
+                @include mixin.page_header;
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

@@ -1,0 +1,61 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.tablediv {
+    @include table_mixin.main_table;
+
+    .stockcounttable {
+        @include table_mixin.table;
+
+        thead {
+            th {
+                @include table_mixin.table_thead;
+            }
+
+            td {
+                @include table_mixin.table_td;
+            }
+        }
+
+        tbody {
+            tr {
+                @include table_mixin.table_tr;
+
+                &.sc-row-just-scanned {
+                    background-color: color-mix(in srgb, var(--primary-color) 11%, var(--page-color)) !important;
+
+                    td:first-child {
+                        border-left: 3px solid var(--primary-color);
+                    }
+                }
+
+                &.sc-row-shortage {
+                    background-color: rgba(239, 68, 68, 0.03);
+                }
+
+                &.sc-row-surplus {
+                    background-color: rgba(16, 185, 129, 0.03);
+                }
+            }
+
+            td {
+                @include table_mixin.table_td;
+            }
+        }
+
+        .tdclick {
+            @include table_mixin.table_tdclick;
+        }
+
+        .edit-icon {
+            @include table_mixin.edit_icon;
+        }
+
+        .delete-icon {
+            @include table_mixin.delete_icon;
+        }
+    }
+}
+
+.sc-muted-text {
+    color: var(--muted-text);
+}

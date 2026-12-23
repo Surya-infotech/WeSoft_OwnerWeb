@@ -1,0 +1,56 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.kpi-summary-cards {
+  @include table_mixin.kpi_grid;
+}
+
+.tablediv {
+  @include table_mixin.main_table;
+
+  .chargesreporttable {
+    @include table_mixin.table;
+
+    thead {
+      th {
+        @include table_mixin.table_thead;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    tbody {
+      tr {
+        @include table_mixin.table_tr;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+  }
+
+  .charge-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+
+    &.fixed {
+      background-color: rgba(100, 116, 139, 0.12);
+      color: #475569;
+    }
+
+    &.percentage {
+      background-color: rgba(168, 85, 247, 0.12);
+      color: #9333ea;
+    }
+
+    &.special {
+      background-color: rgba(245, 158, 11, 0.12);
+      color: #d97706;
+    }
+  }
+}

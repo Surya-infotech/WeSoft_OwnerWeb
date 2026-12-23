@@ -1,0 +1,250 @@
+/* Branch Overview tab — theme-aligned detail card */
+.branchoverview-card {
+    .branch-header-section {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        margin-bottom: 24px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid var(--border-color);
+        position: relative;
+
+        .branch-image-container {
+            flex-shrink: 0;
+
+            .branch-overview-image {
+                width: 96px;
+                height: 96px;
+                border-radius: var(--radius-md);
+                object-fit: fill !important;
+                border: 2px solid var(--border-color);
+                box-shadow: var(--shadow-sm);
+            }
+        }
+
+        .branch-title-section {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+
+            .branch-name-title {
+                margin: 0;
+                font-size: 1.35rem;
+                font-weight: 700;
+                color: var(--text-color);
+                line-height: 1.25;
+            }
+
+            .branch-business-title {
+                margin: 0;
+                font-size: 14px;
+                color: var(--muted-text);
+                margin-top: -6px;
+                font-weight: 500;
+            }
+
+            .branch-contact-info {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+
+                .branch-mobile {
+                    margin: 0;
+                    font-size: 14px;
+                    color: var(--muted-text);
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+
+                    .contact-icon {
+                        font-size: 20px;
+                        color: var(--primary-color);
+                        flex-shrink: 0;
+                    }
+                }
+            }
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+
+            [dir="rtl"] &,
+            body.rtl-mode & {
+                right: auto !important;
+                left: 0 !important;
+            }
+
+            &.active {
+                background: color-mix(in srgb, var(--primary-color) 18%, var(--background-color));
+                color: var(--primary-color);
+                border: 1px solid color-mix(in srgb, var(--primary-color) 35%, var(--border-color));
+            }
+
+            &.inactive {
+                background: color-mix(in srgb, #f44336 12%, var(--background-color));
+                color: #c62828;
+                border: 1px solid color-mix(in srgb, #f44336 35%, var(--border-color));
+            }
+        }
+    }
+
+    .branch-details-section {
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+
+            .detail-item {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                padding: 14px 16px;
+                background: color-mix(in srgb, var(--secondary-color) 10%, var(--page-color));
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-sm);
+                box-shadow: var(--shadow-sm);
+
+                .detail-label {
+                    font-weight: 600;
+                    color: var(--muted-text);
+                    font-size: 12px;
+                    text-transform: uppercase;
+                    letter-spacing: 0.06em;
+                }
+
+                .detail-value {
+                    font-size: 15px;
+                    color: var(--text-color);
+                    font-weight: 600;
+                    word-break: break-word;
+
+                    &.active {
+                        color: var(--primary-color);
+                    }
+
+                    &.inactive {
+                        color: #c62828;
+                    }
+                }
+            }
+        }
+
+        .detail-sections-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 32px;
+            margin-top: 8px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border-color);
+
+            .detail-section {
+                flex: 1 1 0;
+                min-width: 0;
+                margin-top: 0;
+                padding-top: 0;
+                border-top: none;
+            }
+        }
+
+        .detail-section {
+            margin-top: 8px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border-color);
+
+            .section-title {
+                margin: 0 0 14px 0;
+                font-size: 1rem;
+                font-weight: 700;
+                color: var(--primary-color);
+            }
+
+            .tax-list,
+            .order-types-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+
+                .tax-badge,
+                .order-type-badge {
+                    display: inline-block;
+                    padding: 8px 14px;
+                    border-radius: 999px;
+                    font-size: 13px;
+                    font-weight: 600;
+                    border: 1px solid var(--border-color);
+                    background: var(--page-color);
+                    color: var(--text-color);
+                    transition: box-shadow 0.18s ease, border-color 0.18s ease;
+
+                    &:hover {
+                        border-color: color-mix(in srgb, var(--primary-color) 35%, var(--border-color));
+                        box-shadow: var(--shadow-sm);
+                    }
+                }
+
+                .order-type-badge {
+                    background: color-mix(in srgb, var(--primary-color) 10%, var(--page-color));
+                    color: var(--primary-color);
+                    border-color: color-mix(in srgb, var(--primary-color) 25%, var(--border-color));
+                }
+            }
+        }
+    }
+}
+
+.no-data-message {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--muted-text);
+    font-size: 15px;
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--secondary-color) 12%, var(--background-color));
+}
+
+@media (max-width: 768px) {
+    .branchoverview-card {
+        .branch-header-section {
+            flex-direction: column;
+            text-align: center;
+            padding-top: 48px;
+
+            .branch-title-section {
+                align-items: center;
+            }
+
+            .status-badge {
+                position: static;
+                margin-top: 8px;
+            }
+        }
+
+        .branch-details-section {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-sections-row {
+                flex-direction: column;
+                gap: 20px;
+
+                .detail-section+.detail-section {
+                    padding-top: 20px;
+                    border-top: 1px solid var(--border-color);
+                }
+            }
+        }
+    }
+}

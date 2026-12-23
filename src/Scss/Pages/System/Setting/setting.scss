@@ -1,0 +1,159 @@
+@use "../../../Customize/Mixin/page_mixin.scss" as mixin;
+
+/* Parity with SavoryOpsAdminPanel `src/Scss/System/Setting/setting.scss` */
+.Setting-container {
+    @include mixin.main_page;
+
+    .setting-container {
+        @include mixin.page;
+
+        .setting-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .setting-form-container {
+            @include mixin.page_size;
+            background-color: transparent !important;
+            box-shadow: none !important;
+            border: none !important;
+            padding: 10px 0 0 !important;
+            height: auto !important;
+            min-height: auto !important;
+
+            .tabs-container {
+                display: flex;
+                gap: 22px;
+                align-items: flex-start;
+
+                .vertical-tabs {
+                    margin: 0 !important;
+                    width: 260px !important;
+                    flex-shrink: 0;
+                    position: sticky;
+                    top: 12px;
+                    align-self: flex-start;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 4px;
+                    padding: 10px;
+                    background-color: var(--page-color);
+                    border-radius: var(--radius-lg);
+                    border: 1px solid var(--border-color);
+                    box-shadow: var(--shadow-md);
+                    max-height: calc(100vh - 150px);
+                    overflow-y: auto;
+                    scrollbar-width: thin;
+
+                    [dir="rtl"] &,
+                    body.rtl-mode & {
+                        margin-right: 0 !important;
+                        margin-left: 0 !important;
+                    }
+
+                    .tab-item {
+                        padding: 8px 11px;
+                        margin: 0 !important;
+                        cursor: pointer;
+                        color: var(--text-color) !important;
+                        display: flex;
+                        align-items: center;
+                        background-color: transparent !important;
+                        border-radius: var(--radius-md) !important;
+                        font-weight: 600;
+                        gap: 10px;
+                        border: 1px solid transparent;
+                        box-shadow: none;
+                        transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+
+                        &:hover:not(.active) {
+                            background: color-mix(in srgb, var(--primary-color) 6%, transparent) !important;
+                            border-color: color-mix(in srgb, var(--primary-color) 16%, transparent) !important;
+                        }
+
+                        &.active {
+                            background: color-mix(in srgb, var(--secondary-color) 32%, transparent) !important;
+                            border-color: color-mix(in srgb, var(--primary-color) 42%, transparent) !important;
+                            color: var(--primary-color) !important;
+                            font-weight: 700;
+
+                            .tab-icon {
+                                background: var(--primary-color);
+                                color: #ffffff !important;
+                            }
+                        }
+
+                        .tab-icon {
+                            font-size: 1.25rem !important;
+                            color: var(--primary-color) !important;
+                            display: inline-flex;
+                            align-items: center;
+                            justify-content: center;
+                            width: 30px;
+                            height: 30px;
+                            flex-shrink: 0;
+                            border-radius: 10px;
+                            background: color-mix(in srgb, var(--primary-color) 11%, transparent);
+                            transition: background-color 0.16s ease, color 0.16s ease;
+
+                            svg {
+                                font-size: 1.15rem;
+                            }
+                        }
+
+                        .tab-title {
+                            font-size: 13.5px;
+                            line-height: 1.25;
+                            letter-spacing: 0.1px;
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                        }
+                    }
+                }
+
+                .tab-content {
+                    background-color: var(--page-color) !important;
+                    flex: 1;
+                    min-width: 0;
+                    overflow: visible !important;
+                    padding: 18px;
+                    border-radius: var(--radius-lg) !important;
+                    border: 1px solid var(--border-color);
+                    box-shadow: var(--shadow-md);
+                    align-self: flex-start;
+                }
+
+                @media (max-width: 992px) {
+                    flex-direction: column;
+                    gap: 16px;
+
+                    .vertical-tabs {
+                        width: 100% !important;
+                        position: static;
+                        flex-direction: row;
+                        flex-wrap: nowrap;
+                        overflow-x: auto;
+                        max-height: none;
+                        gap: 6px;
+
+                        .tab-item {
+                            flex-shrink: 0;
+                        }
+                    }
+
+                    .tab-content {
+                        width: 100%;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

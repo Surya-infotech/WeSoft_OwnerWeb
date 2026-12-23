@@ -1,0 +1,130 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+@use "../../Customize/var.scss" as var;
+
+.DriverPerformanceReport-container {
+    @include mixin.main_page;
+
+    .driverperformancereport-container {
+        @include mixin.page;
+
+        .driverperformancereport-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .driverperformancereport-form-container {
+            @include mixin.page_size;
+
+            .driverperformancereport-header {
+                @include mixin.page_header;
+            }
+        }
+    }
+}
+
+.kpi-summary-cards {
+    @include table_mixin.kpi_grid;
+}
+
+.driver-tabs-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+
+    .driver-tab-btn {
+        padding: 7px 18px;
+        border-radius: 20px;
+        border: 1px solid var(--border-color, #e2e8f0);
+        background: #f8fafc;
+        color: #475569;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+
+        &:hover {
+            background: #f1f5f9;
+            color: var.$primary_text_color;
+        }
+
+        &.active {
+            background: var.$table_heading_color;
+            color: #ffffff;
+            border-color: var.$table_heading_color;
+            box-shadow: 0 2px 6px color-mix(in srgb, var(--primary-color) 30%, transparent);
+        }
+    }
+}
+
+.tablediv {
+    @include table_mixin.main_table;
+
+    .driverperformancetable {
+        @include table_mixin.table;
+
+        thead {
+            th {
+                @include table_mixin.table_thead;
+                cursor: pointer;
+                user-select: none;
+                white-space: nowrap;
+
+                svg {
+                    vertical-align: middle;
+                    margin-left: 4px;
+                }
+            }
+        }
+
+        tbody {
+            tr {
+                @include table_mixin.table_tr;
+            }
+
+            td {
+                @include table_mixin.table_td;
+                white-space: nowrap;
+            }
+        }
+    }
+}
+
+.rate-pill {
+    display: inline-flex;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+
+    &.high {
+        background: rgba(16, 185, 129, 0.12);
+        color: #059669;
+    }
+    &.mid {
+        background: rgba(245, 158, 11, 0.12);
+        color: #d97706;
+    }
+    &.low {
+        background: rgba(239, 68, 68, 0.12);
+        color: #dc2626;
+    }
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-color, #1e293b);
+    margin: 24px 0 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}

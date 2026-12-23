@@ -1,0 +1,33 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.HelpCenter-container {
+  @include mixin.main_page;
+
+  .helpcenter-container {
+    @include mixin.page;
+
+    .helpcenter-headingname {
+      @include mixin.heading_name_text;
+
+      &::before {
+        @include mixin.heading_name;
+      }
+    }
+
+    .helpcenter-form-container {
+      @include mixin.page_size;
+
+      .helpcenter-header {
+        @include mixin.page_header;
+
+        .add-new-btn {
+          @include mixin.add_new_btn;
+        }
+      }
+    }
+  }
+}
+
+.alert {
+  @include mixin.alert;
+}

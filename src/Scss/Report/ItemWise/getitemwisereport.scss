@@ -1,0 +1,70 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.kpi-summary-cards {
+  @include table_mixin.kpi_grid;
+}
+
+.tablediv {
+  @include table_mixin.main_table;
+
+  .itemwisereporttable {
+    @include table_mixin.table;
+
+    thead {
+      th {
+        @include table_mixin.table_thead;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    tbody {
+      tr {
+        @include table_mixin.table_tr;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+  }
+}
+
+.margin-pct-tag {
+  font-weight: 600;
+
+  &.high {
+    color: #15803d;
+  }
+
+  &.low {
+    color: #d97706;
+  }
+}
+
+.no-recipe-cost {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.text-dash-muted {
+  color: #94a3b8;
+}
+
+.addons-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+
+  .addon-pill {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #334155;
+  }
+}

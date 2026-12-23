@@ -1,0 +1,59 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.tablediv {
+    @include table_mixin.main_table;
+
+    .cashbacktable {
+        @include table_mixin.table;
+
+        thead {
+            th {
+                @include table_mixin.table_thead;
+                white-space: nowrap;
+            }
+
+            td {
+                @include table_mixin.table_td;
+            }
+        }
+
+        tbody {
+            tr {
+                @include table_mixin.table_tr;
+            }
+
+            td {
+                @include table_mixin.table_td;
+                white-space: nowrap;
+            }
+        }
+
+        .edit-icon {
+            @include table_mixin.edit_icon;
+        }
+
+        .delete-icon {
+            @include table_mixin.delete_icon;
+        }
+
+        .mw-rule-sub {
+            font-size: 11.5px;
+            color: var(--secondary-text);
+
+            &.is-primary {
+                color: var(--primary-color);
+            }
+        }
+
+        .mw-table-empty-cell {
+            text-align: center;
+        }
+
+        .table-action-btns {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+    }
+}

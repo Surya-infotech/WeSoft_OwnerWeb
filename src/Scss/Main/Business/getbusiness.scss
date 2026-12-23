@@ -1,0 +1,128 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.tablediv {
+  @include table_mixin.main_table;
+
+  .businesstable {
+    @include table_mixin.table;
+
+    thead {
+      th {
+        @include table_mixin.table_thead;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    tbody {
+      tr {
+        @include table_mixin.table_tr;
+      }
+
+      td {
+        @include table_mixin.table_td;
+
+        .container {
+          cursor: pointer;
+
+          img {
+            object-fit: fill !important;
+          }
+
+          span {
+            color: var(--primary-color);
+          }
+        }
+
+        .branch-count-cell {
+          cursor: default;
+          color: var(--text-color, #1e293b);
+
+          &.active {
+            cursor: pointer;
+            color: var(--primary-color);
+          }
+        }
+
+        .business-website-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 5px 12px;
+          border-radius: 20px;
+          background-color: color-mix(in srgb, var(--primary-color) 8%, var(--form-input-color, #ffffff));
+          border: 1px solid color-mix(in srgb, var(--primary-color) 22%, var(--border-color, rgba(0, 0, 0, 0.12)));
+          color: var(--primary-color);
+          text-decoration: none;
+          font-size: 13px;
+          font-weight: 500;
+          line-height: 1.4;
+          transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+          direction: ltr;
+          unicode-bidi: isolate;
+          max-width: 260px;
+          cursor: pointer;
+
+          .website-icon {
+            font-size: 16px !important;
+            flex-shrink: 0;
+            color: var(--primary-color);
+            transition: color 0.2s ease;
+          }
+
+          .website-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+
+          .open-icon {
+            font-size: 14px !important;
+            flex-shrink: 0;
+            opacity: 0.75;
+            color: var(--primary-color);
+            transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+          }
+
+          &:hover {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+            box-shadow: 0 3px 10px color-mix(in srgb, var(--primary-color) 35%, transparent);
+
+            .website-icon {
+              color: #ffffff;
+            }
+
+            .open-icon {
+              opacity: 1;
+              color: #ffffff;
+              transform: translate(2px, -2px);
+            }
+          }
+        }
+
+        .no-website-text {
+          color: var(--muted-text, #94a3b8);
+          font-weight: 500;
+          display: inline-block;
+          text-align: center;
+        }
+      }
+    }
+
+    .tdclick {
+      @include table_mixin.table_tdclick;
+    }
+
+    .edit-icon {
+      @include table_mixin.edit_icon;
+    }
+
+    .delete-icon {
+      @include table_mixin.delete_icon;
+    }
+  }
+}

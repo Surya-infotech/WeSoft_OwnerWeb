@@ -1,0 +1,36 @@
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+
+.Miscsetting-Setting {
+    .form-row {
+        @include form_mixin.form-row;
+
+        @media (max-width: 768px) {
+            flex-direction: column;
+
+            .form-group {
+                width: 100%;
+            }
+        }
+
+        .form-group {
+            label {
+                @include form_mixin.form_label;
+            }
+
+            input {
+                @include form_mixin.form_input;
+            }
+        }
+    }
+
+    .button-group {
+        display: flex;
+        justify-content: flex-end;
+        gap: 15px;
+        margin-top: 20px;
+
+        .submit-btn {
+            @include form_mixin.save_btn;
+        }
+    }
+}

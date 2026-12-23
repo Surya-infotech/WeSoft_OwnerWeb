@@ -1,0 +1,534 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+
+.Attendance-container {
+    @include mixin.main_page;
+
+    .attendance-container {
+        @include mixin.page;
+
+        .attendance-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .attendance-card {
+            @include mixin.page_size;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+
+            .attendance-toolbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+
+                .attendance-filters {
+                    display: flex;
+                    align-items: center;
+                    flex-wrap: wrap;
+                    gap: 8px;
+                    flex: 1 1 auto;
+                    min-width: 0;
+
+                    .search-input-container {
+                        margin-right: 0;
+
+                        .search-input {
+                            min-width: 165px;
+                            width: 165px;
+                            height: 42px;
+                        }
+                    }
+
+                    .report-filter-bar {
+                        gap: 8px;
+                    }
+
+                    .filter-date-group {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 6px;
+
+                        .date-picker-input {
+                            @include form_mixin.form_input;
+                            width: 106px;
+                            height: 42px;
+                            margin-bottom: 0 !important;
+                            padding: 6px 8px;
+                            font-size: 13px;
+                        }
+
+                        .date-sep {
+                            color: var(--muted-text);
+                            font-weight: 600;
+                        }
+                    }
+                }
+
+                .attendance-actions {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    flex-shrink: 0;
+
+                    .bulk-approve-btn {
+                        @include form_mixin.save_btn;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 6px;
+                        height: 42px;
+                        padding: 8px 14px;
+                        font-size: 13px;
+                        font-weight: 600;
+                        white-space: nowrap;
+
+                        &:disabled {
+                            opacity: 0.5;
+                            cursor: not-allowed;
+                        }
+                    }
+                }
+            }
+
+            .kpi-summary-cards {
+                @include table_mixin.kpi_grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                margin-bottom: 0;
+
+                @media (max-width: 1100px) {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+
+                @media (max-width: 600px) {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .paginationdiv {
+                margin-top: 0 !important;
+            }
+
+            .tablediv {
+                @include table_mixin.main_table;
+
+                .attendancetable {
+                    @include table_mixin.table;
+
+                    .attendance-checkbox {
+                        width: 20px;
+                        height: 20px;
+                        cursor: pointer;
+                        accent-color: var(--primary-color, #2e7d32);
+                        border-radius: 4px;
+                        vertical-align: middle;
+                        display: inline-block;
+                        margin: 0;
+                        transition: transform 0.15s ease;
+
+                        &:hover:not(:disabled) {
+                            transform: scale(1.08);
+                        }
+
+                        &:disabled {
+                            cursor: not-allowed;
+                            opacity: 0.6;
+                        }
+                    }
+
+                    thead th {
+                        @include table_mixin.table_thead;
+
+                        &.th-check {
+                            width: 52px;
+                            min-width: 52px;
+                            max-width: 52px;
+                            text-align: center;
+                            vertical-align: middle;
+                            padding: 10px 8px !important;
+                        }
+                    }
+
+                    tbody tr {
+                        @include table_mixin.table_tr;
+
+                        &.attendance-row--selected {
+                            background-color: color-mix(in srgb, var(--primary-color, #2e7d32) 12%, transparent) !important;
+                        }
+                    }
+
+                    tbody td {
+                        @include table_mixin.table_td;
+                        vertical-align: middle;
+
+                        &.td-check {
+                            width: 52px;
+                            min-width: 52px;
+                            max-width: 52px;
+                            text-align: center;
+                            vertical-align: middle;
+                            padding: 12px 8px !important;
+                        }
+
+                        .emp-cell {
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                            text-align: left;
+
+                            .emp-thumb {
+                                width: 36px;
+                                height: 36px;
+                                border-radius: 8px;
+                                object-fit: cover;
+                                border: 1px solid var(--border-color);
+                                flex-shrink: 0;
+                            }
+
+                            .emp-meta {
+                                display: flex;
+                                flex-direction: column;
+                                gap: 2px;
+
+                                strong {
+                                    font-size: 13.5px;
+                                    color: var(--text-color);
+                                }
+
+                                span {
+                                    font-size: 12px;
+                                    color: var(--muted-text);
+                                }
+                            }
+                        }
+
+                        .shift-date-cell,
+                        .punch-times-cell,
+                        .breaks-cell {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 2px;
+
+                            small,
+                            .out-time {
+                                font-size: 12px;
+                                color: var(--muted-text);
+                            }
+
+                            &.breaks-cell small {
+                                white-space: nowrap;
+                            }
+
+                            .method-chip {
+                                font-size: 11px;
+                                font-weight: 600;
+                                color: var(--muted-text);
+                            }
+                        }
+
+                        .att-status-badge {
+                            display: inline-block;
+                            padding: 4px 10px;
+                            border-radius: 999px;
+                            font-size: 11px;
+                            font-weight: 700;
+                            text-transform: uppercase;
+                            white-space: nowrap;
+
+                            &.clocked_in {
+                                background: #dcfce7;
+                                color: #166534;
+                            }
+
+                            &.on_break {
+                                background: #fef3c7;
+                                color: #92400e;
+                            }
+
+                            &.clocked_out {
+                                background: #e0f2fe;
+                                color: #075985;
+                            }
+
+                            &.needs_review {
+                                background: #fee2e2;
+                                color: #991b1b;
+                            }
+
+                            &.approved {
+                                background: color-mix(in srgb, var(--primary-color) 16%, var(--page-color));
+                                color: var(--primary-color);
+                            }
+
+                            &.locked {
+                                background: #f3f4f6;
+                                color: #4b5563;
+                            }
+                        }
+
+                        .action-btns {
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 6px;
+
+                            .audit-count-chip {
+                                display: inline-flex;
+                                align-items: center;
+                                gap: 3px;
+                                font-size: 11px;
+                                font-weight: 700;
+                                color: var(--muted-text);
+                                padding: 2px 6px;
+                                border-radius: 999px;
+                                border: 1px solid var(--border-color);
+                                cursor: pointer;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.attendance-adjust-modal {
+    display: block !important;
+    z-index: 99999 !important;
+    background: transparent;
+
+    .modal-dialog {
+        --bs-modal-width: 800px;
+        max-width: 800px;
+    }
+
+    .modal-content {
+        background: var(--page-color);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
+        overflow: visible !important;
+    }
+
+    .modal-header {
+        .modal-title {
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .btn-close.closebtn {
+            filter: var(--btn-close-filter, none);
+        }
+    }
+
+    .modal-body {
+        padding: 20px 24px;
+        overflow: visible !important;
+    }
+
+    .adjust-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 16px;
+
+        @media (max-width: 600px) {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            label {
+                @include form_mixin.form_label;
+                color: var(--text-color);
+                margin-bottom: 6px;
+            }
+
+            input {
+                @include form_mixin.form_input;
+                width: 100%;
+                height: 42px;
+                box-sizing: border-box;
+                margin-bottom: 0 !important;
+            }
+
+            .react-datepicker-wrapper {
+                width: 100%;
+                margin-bottom: 0 !important;
+
+                .react-datepicker__input-container {
+                    width: 100%;
+                }
+
+                .react-datepicker__close-icon::after {
+                    background-color: var(--muted-text);
+                }
+            }
+
+            .dropdown-wrapper {
+                margin-bottom: 0 !important;
+
+                .dropdown {
+                    position: relative;
+                }
+
+                .dropdownbtn {
+                    height: 42px;
+                    margin-bottom: 0 !important;
+                    padding: 8px 12px !important;
+                    box-sizing: border-box;
+                }
+
+                .dropdownul {
+                    margin-top: 4px !important;
+                    z-index: 10000 !important;
+                }
+            }
+        }
+    }
+
+    .audit-history-section {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border-color);
+
+        &.is-standalone {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+
+            .audit-list {
+                max-height: 360px;
+            }
+        }
+
+        h6 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .audit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 160px;
+            overflow-y: auto;
+
+            .audit-row {
+                padding: 8px 12px;
+                border-radius: 8px;
+                border: 1px solid var(--border-color);
+                background: color-mix(in srgb, var(--secondary-color) 6%, var(--page-color));
+
+                .audit-meta {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    font-size: 12px;
+                    margin-bottom: 2px;
+
+                    small {
+                        margin-left: auto;
+                        color: var(--muted-text);
+                    }
+                }
+
+                p {
+                    margin: 0;
+                    font-size: 12.5px;
+                    color: var(--muted-text);
+                }
+            }
+        }
+    }
+
+    .modal-footer {
+        border-top: 1px solid var(--border-color);
+        padding: 14px 20px;
+
+        .btn {
+            border-radius: 10px !important;
+            font-weight: 600 !important;
+            padding: 0.45rem 1.25rem !important;
+            min-width: 85px;
+        }
+
+        .cancelbtn {
+            background-color: var(--cancel-btn-color);
+            border-color: var(--cancel-btn-color);
+            color: #ffffff;
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color, #007e33);
+            border-color: var(--primary-color, #007e33);
+            color: #ffffff;
+        }
+    }
+}
+
+.attendance-adjust-backdrop {
+    z-index: 99998 !important;
+}
+
+.react-datepicker-popper.attendance-datepicker-popper {
+    z-index: 100001 !important;
+
+    .react-datepicker {
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-md);
+        background-color: var(--page-color);
+        color: var(--text-color);
+        font-family: inherit;
+        overflow: hidden;
+    }
+
+    .react-datepicker__header {
+        background-color: color-mix(in srgb, var(--primary-color) 10%, var(--page-color));
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .react-datepicker__current-month,
+    .react-datepicker-time__header,
+    .react-datepicker__day-name {
+        color: var(--text-color);
+        font-weight: 600;
+    }
+
+    .react-datepicker__day,
+    .react-datepicker__time-list-item {
+        color: var(--text-color);
+    }
+
+    .react-datepicker__day--selected,
+    .react-datepicker__day--keyboard-selected,
+    .react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box ul.react-datepicker__time-list li.react-datepicker__time-list-item--selected {
+        background-color: var(--primary-color) !important;
+        color: #ffffff !important;
+        font-weight: 600;
+    }
+
+    .react-datepicker__day:hover,
+    .react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box ul.react-datepicker__time-list li.react-datepicker__time-list-item:hover {
+        background-color: color-mix(in srgb, var(--primary-color) 14%, transparent) !important;
+        color: var(--text-color);
+    }
+
+    .react-datepicker__time-container {
+        border-left: 1px solid var(--border-color);
+        width: 108px;
+
+        .react-datepicker__time {
+            background-color: var(--page-color);
+
+            .react-datepicker__time-box {
+                width: 108px;
+            }
+        }
+    }
+}

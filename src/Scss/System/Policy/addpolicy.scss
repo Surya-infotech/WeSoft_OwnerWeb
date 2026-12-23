@@ -1,0 +1,282 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+
+.AddPolicy-container {
+    @include mixin.main_page;
+
+    .addpolicy-container {
+        @include mixin.page;
+
+        .addpolicy-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .addpolicy-form-container {
+            @include mixin.page_size;
+
+            .form-row {
+                @include form_mixin.form_row;
+                margin-bottom: 15px;
+            }
+
+            .form-group {
+                &.w-100 {
+                    width: 100% !important;
+                }
+
+                label {
+                    @include form_mixin.form_label;
+                }
+
+                input {
+                    @include form_mixin.form_input;
+                }
+
+                .radio-group {
+                    @include form_mixin.radio_group;
+                }
+            }
+
+            .button-group {
+                @include form_mixin.btn_group;
+
+                button {
+                    @include form_mixin.btn;
+                }
+            }
+
+            .submit-btn {
+                @include form_mixin.save_btn;
+            }
+
+            .cancelbtn {
+                @include form_mixin.cancel_btn;
+            }
+        }
+    }
+}
+
+.policy-editor-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+
+    .quill-container {
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        background: var(--page-color);
+        position: relative;
+        overflow: visible;
+
+        &.disabled {
+            opacity: 0.65;
+            pointer-events: none;
+        }
+
+        .ql-toolbar.ql-snow {
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            background: color-mix(in srgb, var(--page-color) 96%, var(--text-color) 4%);
+            padding: 8px 12px;
+            position: relative;
+            z-index: 5;
+            overflow: visible;
+
+            // Align active/hover states with theme
+            button:hover,
+            button:focus,
+            button.ql-active,
+            .ql-picker-label:hover,
+            .ql-picker-label.ql-active,
+            .ql-picker-item:hover,
+            .ql-picker-item.ql-selected {
+                color: var(--primary-color) !important;
+
+                .ql-stroke,
+                &.ql-stroke {
+                    stroke: var(--primary-color) !important;
+                }
+
+                .ql-fill,
+                &.ql-fill {
+                    fill: var(--primary-color) !important;
+                }
+            }
+
+            .ql-stroke {
+                stroke: var(--text-color);
+            }
+
+            .ql-fill {
+                fill: var(--text-color);
+            }
+
+            // Fix dropdown pickers (Heading, Align, Color)
+            .ql-picker {
+                position: relative;
+                color: var(--text-color);
+
+                &.ql-header {
+                    width: 130px !important;
+
+                    .ql-picker-label {
+                        width: 100%;
+                    }
+
+                    .ql-picker-item[data-value="1"]::before {
+                        font-size: 16px !important;
+                        font-weight: 700 !important;
+                    }
+
+                    .ql-picker-item[data-value="2"]::before {
+                        font-size: 15px !important;
+                        font-weight: 600 !important;
+                    }
+
+                    .ql-picker-item[data-value="3"]::before {
+                        font-size: 14px !important;
+                        font-weight: 600 !important;
+                    }
+
+                    .ql-picker-item::before {
+                        font-size: 13px !important;
+                        font-weight: 400 !important;
+                    }
+                }
+
+                .ql-picker-label {
+                    border: 1px solid transparent;
+                    border-radius: 4px;
+                    padding: 2px 8px;
+                    color: var(--text-color);
+
+                    svg {
+                        right: 4px;
+                    }
+
+                    &:hover,
+                    &.ql-active {
+                        border-color: color-mix(in srgb, var(--primary-color) 35%, transparent);
+                    }
+                }
+
+                // Crucial fix: explicitly anchor options at left: 0 so they don't shift or collapse
+                .ql-picker-options {
+                    position: absolute !important;
+                    top: 100% !important;
+                    left: 0 !important;
+                    right: auto !important;
+                    min-width: 100% !important;
+                    width: max-content !important;
+                    max-width: 240px !important;
+                    background-color: var(--page-color, #ffffff) !important;
+                    border: 1px solid var(--border-color, #dee2e6) !important;
+                    border-radius: 6px !important;
+                    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12) !important;
+                    padding: 6px 0 !important;
+                    z-index: 1050 !important;
+                    overflow: visible !important;
+
+                    .ql-picker-item {
+                        padding: 6px 14px !important;
+                        color: var(--text-color, #333333) !important;
+                        cursor: pointer;
+                        white-space: nowrap;
+                        text-align: left !important;
+                        line-height: 1.4 !important;
+                        transition: background-color 0.15s ease, color 0.15s ease;
+
+                        &:hover,
+                        &.ql-selected {
+                            background-color: color-mix(in srgb, var(--primary-color) 12%, var(--page-color, #fff)) !important;
+                            color: var(--primary-color) !important;
+                        }
+                    }
+                }
+
+                &.ql-color-picker {
+                    .ql-picker-options {
+                        width: 152px !important;
+                        padding: 4px !important;
+
+                        .ql-picker-item {
+                            width: 16px !important;
+                            height: 16px !important;
+                            padding: 0 !important;
+                            margin: 2px !important;
+                            float: left !important;
+                            border: 1px solid transparent;
+                            border-radius: 2px;
+
+                            &:hover,
+                            &.ql-selected {
+                                border-color: var(--primary-color) !important;
+                            }
+                        }
+                    }
+                }
+
+                &.ql-icon-picker {
+                    .ql-picker-options {
+                        min-width: 36px !important;
+                        padding: 4px !important;
+
+                        .ql-picker-item {
+                            padding: 2px 4px !important;
+                            text-align: center !important;
+                        }
+                    }
+                }
+            }
+        }
+
+        .ql-container.ql-snow {
+            border: none;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            min-height: 240px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text-color);
+
+            .ql-editor {
+                min-height: 240px;
+                padding: 14px 16px;
+                line-height: 1.6;
+
+                &.ql-blank::before {
+                    color: color-mix(in srgb, var(--text-color) 45%, transparent);
+                    font-style: normal;
+                }
+            }
+        }
+    }
+
+    [dir="rtl"] &,
+    body.rtl-mode & {
+        .ql-toolbar.ql-snow {
+            .ql-picker {
+                .ql-picker-options {
+                    left: auto !important;
+                    right: 0 !important;
+                    text-align: right !important;
+
+                    .ql-picker-item {
+                        text-align: right !important;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

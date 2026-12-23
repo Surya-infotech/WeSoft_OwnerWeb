@@ -1,0 +1,25 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.KOT-container {
+    @include mixin.main_page;
+
+    .kot-container {
+        @include mixin.page;
+
+        .kot-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .kot-form-container {
+            @include mixin.page_size;
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

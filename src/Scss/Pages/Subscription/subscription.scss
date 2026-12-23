@@ -1,0 +1,25 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.Subscription-container {
+    @include mixin.main_page;
+
+    .subscription-container {
+        @include mixin.page;
+
+        .subscription-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .subscription-form-container {
+            @include mixin.page_size;
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

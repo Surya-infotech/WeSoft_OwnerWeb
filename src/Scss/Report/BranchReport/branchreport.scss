@@ -1,0 +1,33 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.BranchReport-container {
+    @include mixin.main_page;
+
+    .Branchreport-container {
+        @include mixin.page;
+
+        .Branchreport-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .Branchreport-form-container {
+            @include mixin.page_size;
+
+            .Branchreport-header {
+                @include mixin.page_header;
+
+                .fiscal-year-dropdown-container {
+                    min-width: 200px;
+                }
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

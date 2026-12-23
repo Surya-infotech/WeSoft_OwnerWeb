@@ -1,0 +1,33 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.ShiftTemplates-container {
+    @include mixin.main_page;
+
+    .shifttemplates-container {
+        @include mixin.page;
+
+        .shifttemplates-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .shifttemplates-form-container {
+            @include mixin.page_size;
+
+            .shifttemplates-header {
+                @include mixin.page_header;
+
+                .add-new-btn {
+                    @include mixin.add_new_btn;
+                }
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

@@ -1,0 +1,29 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.TableUtilizationReport-container {
+    @include mixin.main_page;
+
+    .TableUtilizationreport-container {
+        @include mixin.page;
+
+        .TableUtilizationreport-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .TableUtilizationreport-form-container {
+            @include mixin.page_size;
+
+            .TableUtilizationreport-header {
+                @include mixin.page_header;
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

@@ -1,0 +1,53 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.Item-container {
+    @include mixin.main_page;
+
+    .item-container {
+        @include mixin.page;
+
+        .item-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .item-form-container {
+            @include mixin.page_size;
+
+            .item-header {
+                @include mixin.page_header;
+
+                .add-new-btn {
+                    @include mixin.add_new_btn;
+                }
+
+                .print-labels-btn {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    padding: 9px 16px;
+                    border-radius: var(--radius-sm, 10px);
+                    border: 1px solid var(--primary-color);
+                    background: color-mix(in srgb, var(--primary-color) 8%, var(--page-color));
+                    color: var(--primary-color);
+                    font-size: 14px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    white-space: nowrap;
+                    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+
+                    &:hover {
+                        background: color-mix(in srgb, var(--primary-color) 16%, var(--page-color));
+                    }
+                }
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

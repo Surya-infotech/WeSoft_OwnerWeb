@@ -1,0 +1,34 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.Order-container {
+    @include mixin.main_page;
+
+    .order-container {
+        @include mixin.page;
+
+        .order-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .order-form-container {
+            @include mixin.page_size;
+
+            .order-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

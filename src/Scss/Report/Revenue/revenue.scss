@@ -1,0 +1,29 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.Revenue-container {
+    @include mixin.main_page;
+
+    .revenue-container {
+        @include mixin.page;
+
+        .revenue-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .revenue-form-container {
+            @include mixin.page_size;
+
+            .revenue-header {
+                @include mixin.page_header;
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}

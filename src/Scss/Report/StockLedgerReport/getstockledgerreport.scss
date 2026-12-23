@@ -1,0 +1,281 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+@use "../../Customize/var.scss" as var;
+
+.kpi-summary-cards {
+    @include table_mixin.kpi_grid;
+}
+
+.report-filter-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 20;
+
+    .filter-dropdown-wrapper {
+        min-width: 175px;
+        position: relative;
+
+        .dropdown {
+            margin: 0;
+            position: relative;
+        }
+
+        .dropdownbtn {
+            margin-bottom: 0 !important;
+            height: 42px;
+            min-width: 175px;
+            font-size: 13px;
+            padding: 8px 14px !important;
+            display: flex !important;
+            align-items: center !important;
+            box-sizing: border-box;
+            background-color: var(--page-color) !important;
+            border: var.$form_input_border_color !important;
+            border-radius: var(--radius-sm);
+            color: var(--text-color);
+        }
+
+        .dropdownul {
+            position: absolute;
+            top: 100% !important;
+            left: 0 !important;
+            z-index: 1000;
+            margin-top: 4px !important;
+            min-width: 100% !important;
+            width: max-content !important;
+            max-width: 300px !important;
+        }
+    }
+
+    .filter-date-range {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .filter-date-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+
+            .react-datepicker-wrapper {
+                width: 145px;
+            }
+
+            .filter-date-input {
+                height: 42px;
+                width: 145px;
+                padding: 6px 32px 6px 12px;
+                font-size: 13px;
+                color: var(--text-color);
+                background-color: var(--page-color);
+                border: var.$form_input_border_color;
+                border-radius: var(--radius-sm);
+                outline: none;
+                box-sizing: border-box;
+                cursor: pointer;
+
+                &:focus {
+                    box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--primary-color) 30%, transparent);
+                }
+            }
+
+            .react-datepicker__close-icon {
+                display: none !important;
+            }
+
+            .calendar-icon {
+                position: absolute;
+                right: 10px;
+                top: 50%;
+                transform: translateY(-50%);
+                pointer-events: none;
+                font-size: 16px;
+                color: color-mix(in srgb, var(--text-color) 45%, transparent);
+            }
+
+            .date-clear-btn {
+                position: absolute;
+                right: 8px;
+                top: 50%;
+                transform: translateY(-50%);
+                background: transparent;
+                border: none;
+                outline: none;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 22px;
+                height: 22px;
+                border-radius: 50%;
+                color: color-mix(in srgb, var(--text-color) 50%, transparent);
+                padding: 0;
+                margin: 0;
+                transition: all 0.2s ease;
+                z-index: 2;
+
+                &:hover {
+                    background-color: color-mix(in srgb, var(--text-color) 12%, transparent);
+                    color: #ef4444;
+                }
+            }
+        }
+    }
+}
+
+.tablediv {
+    @include table_mixin.main_table;
+
+    .stockledgertable {
+        @include table_mixin.table;
+
+        thead {
+            th {
+                @include table_mixin.table_thead;
+            }
+
+            td {
+                @include table_mixin.table_td;
+            }
+        }
+
+        tbody {
+            tr {
+                @include table_mixin.table_tr;
+            }
+
+            td {
+                @include table_mixin.table_td;
+            }
+        }
+    }
+}
+
+.inv-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+
+    &.badge-success {
+        background: #ecfdf5;
+        color: #059669;
+        border: 1px solid #a7f3d0;
+    }
+
+    &.badge-info {
+        background: #eff6ff;
+        color: #2563eb;
+        border: 1px solid #bfdbfe;
+    }
+
+    &.badge-primary {
+        background: color-mix(in srgb, var(--primary-color, #10b981) 12%, transparent);
+        color: var(--primary-color, #10b981);
+        border: 1px solid color-mix(in srgb, var(--primary-color, #10b981) 30%, transparent);
+    }
+
+    &.badge-warning {
+        background: #fffbeb;
+        color: #d97706;
+        border: 1px solid #fde68a;
+    }
+
+    &.badge-danger {
+        background: #fef2f2;
+        color: #dc2626;
+        border: 1px solid #fecaca;
+    }
+
+    &.badge-secondary {
+        background: #f1f5f9;
+        color: #475569;
+        border: 1px solid #cbd5e1;
+    }
+}
+
+.action-buttons-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.stock-ledger-modal {
+    display: block !important;
+    z-index: 99999 !important;
+
+    .stock-ledger-modal-body {
+        padding: 1.25rem;
+
+        .ledger-summary-box {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 14px;
+            background-color: var(--background-color, #f8fafc);
+            border: 1px solid var(--border-color, #e2e8f0);
+            border-radius: 8px;
+            margin-bottom: 16px;
+
+            @media (max-width: 576px) {
+                grid-template-columns: 1fr;
+            }
+
+            .ledger-summary-item {
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+
+                .summary-label {
+                    font-size: 11px;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    color: var(--text-secondary-color, #64748b);
+                    font-weight: 600;
+                }
+
+                .summary-value {
+                    font-size: 13px;
+                    color: var(--text-color, #1e293b);
+                    word-break: break-word;
+                }
+            }
+        }
+
+        .ledger-detail-box {
+            background-color: var(--background-color, #f8fafc);
+            border: 1px solid var(--border-color, #e2e8f0);
+            border-radius: 8px;
+            padding: 12px 14px;
+
+            .detail-label-row {
+                display: flex;
+                align-items: center;
+                margin-bottom: 6px;
+
+                .detail-title {
+                    font-size: 11px;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    color: var(--text-secondary-color, #64748b);
+                }
+            }
+
+            .detail-text-content {
+                font-size: 13px;
+                line-height: 1.5;
+                color: var(--text-color, #1f2937);
+                word-break: break-word;
+                white-space: pre-wrap;
+            }
+        }
+    }
+}

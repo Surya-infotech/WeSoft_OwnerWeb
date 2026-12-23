@@ -1,0 +1,224 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.notification-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+
+    .notification-search-wrap {
+        flex: 1;
+        min-width: 240px;
+        max-width: 420px;
+    }
+
+    .notification-actions-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: auto;
+
+        .btn-clear-all {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm, 6px);
+            font-size: 13px;
+            font-weight: 500;
+            background-color: transparent;
+            color: #ef4444;
+            border: 1px solid color-mix(in srgb, #ef4444 30%, transparent);
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            &:hover:not(:disabled) {
+                background-color: #ef4444;
+                color: #ffffff;
+            }
+
+            &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+
+            svg {
+                font-size: 18px;
+            }
+        }
+    }
+
+    [dir="rtl"] &,
+    body.rtl-mode & {
+        .notification-actions-wrap {
+            margin-left: 0 !important;
+            margin-right: auto !important;
+        }
+    }
+}
+
+.tablediv {
+    @include table_mixin.main_table;
+
+    .notificationstable {
+        @include table_mixin.table;
+
+        thead {
+            th {
+                @include table_mixin.table_thead;
+
+                &.th-type {
+                    width: 130px;
+                }
+
+                &.th-created {
+                    width: 170px;
+                }
+
+                &.th-actions {
+                    width: 120px;
+                }
+            }
+
+            td {
+                @include table_mixin.table_td;
+            }
+        }
+
+        tbody {
+            tr {
+                @include table_mixin.table_tr;
+                transition: background-color 0.2s ease;
+
+                &.unread-row {
+                    background-color: color-mix(in srgb, var(--primary-color) 12%, #ffffff) !important;
+
+                    &:hover {
+                        background-color: color-mix(in srgb, var(--primary-color) 18%, #ffffff) !important;
+                    }
+
+                    .notification-type-badge {
+                        background-color: color-mix(in srgb, var(--primary-color) 14%, transparent);
+                        color: var(--primary-color);
+                        border-color: color-mix(in srgb, var(--primary-color) 28%, transparent);
+                    }
+
+                    .notification-title-cell {
+                        font-weight: 650;
+                    }
+                }
+
+                &.read-row {
+                    background-color: #f8fafc !important;
+
+                    &:hover {
+                        background-color: color-mix(in srgb, var(--primary-color) 6%, #f8fafc) !important;
+                    }
+
+                    .notification-type-badge {
+                        background-color: #ffffff;
+                        color: #64748b;
+                        border-color: #e2e8f0;
+                    }
+
+                    .notification-title-cell {
+                        font-weight: 500;
+                    }
+
+                    .notification-body-cell {
+                        opacity: 0.75;
+                    }
+                }
+            }
+
+            td {
+                @include table_mixin.table_td;
+            }
+
+            .notification-type-badge {
+                display: inline-block;
+                padding: 3px 8px;
+                border-radius: 6px;
+                font-size: 11px;
+                font-weight: 600;
+                background-color: #f8fafc;
+                color: #475569;
+                border: 1px solid #e2e8f0;
+                text-transform: uppercase;
+                transition: all 0.2s ease;
+            }
+
+            .notification-title-cell {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                color: var(--text-color);
+                max-width: 280px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                text-align: left;
+                cursor: pointer;
+                user-select: none;
+                transition: color 0.15s ease;
+
+                .notification-title-text {
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+
+                &:hover {
+                    color: var(--primary-color);
+                }
+
+                .notification-table-unread-dot {
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 50%;
+                    background-color: var(--primary-color);
+                    flex-shrink: 0;
+                    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 25%, transparent);
+                }
+
+                [dir="rtl"] &,
+                body.rtl-mode & {
+                    text-align: right;
+                }
+            }
+
+            .notification-body-cell {
+                color: var(--text-color);
+                max-width: 380px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                opacity: 0.85;
+                text-align: left;
+
+                [dir="rtl"] &,
+                body.rtl-mode & {
+                    text-align: right;
+                }
+            }
+
+            .notification-date-cell {
+                color: #64748b;
+                font-size: 12px;
+                white-space: nowrap;
+            }
+
+            .action-buttons-cell {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .delete-icon {
+                @include table_mixin.delete_icon;
+            }
+        }
+    }
+}

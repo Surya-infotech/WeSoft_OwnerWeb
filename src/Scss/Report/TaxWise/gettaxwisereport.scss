@@ -1,0 +1,51 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+@use "../../Customize/var.scss" as var;
+
+.tax-report-content {
+    width: 100%;
+
+    .tax-report-section-title {
+        color: var.$primary_text_color;
+        font-weight: bold;
+        margin-bottom: 12px;
+        margin-top: 4px;
+    }
+
+    .tax-wise-cards-container {
+        @include table_mixin.kpi_grid;
+    }
+}
+
+.tablediv {
+    @include table_mixin.main_table;
+
+    .taxreporttable {
+        @include table_mixin.table;
+
+        thead {
+            th {
+                @include table_mixin.table_thead;
+            }
+        }
+
+        tbody {
+            tr {
+                @include table_mixin.table_tr;
+            }
+
+            td {
+                @include table_mixin.table_td;
+            }
+
+            tr.month-tax-row {
+                .month-cell {
+                    font-weight: 600;
+                }
+
+                .total-tax-cell {
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,176 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+@use "../../Customize/var.scss" as var;
+
+.APAgingReport-container {
+    @include mixin.main_page;
+
+    .apagingreport-container {
+        @include mixin.page;
+
+        .apagingreport-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .apagingreport-form-container {
+            @include mixin.page_size;
+
+            .payables-header,
+            .finance-header {
+                @include mixin.page_header;
+
+                .add-new-btn {
+                    @include mixin.add_new_btn;
+                }
+            }
+        }
+    }
+}
+
+.kpi-summary-cards {
+    @include table_mixin.kpi_grid;
+}
+
+.report-filter-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 20;
+
+    .filter-dropdown-wrapper {
+        min-width: 175px;
+        position: relative;
+
+        .dropdown {
+            margin: 0;
+            position: relative;
+        }
+
+        .dropdownbtn {
+            margin-bottom: 0 !important;
+            height: 42px;
+            min-width: 175px;
+            font-size: 13px;
+            padding: 8px 14px !important;
+            display: flex !important;
+            align-items: center !important;
+            box-sizing: border-box;
+            background-color: var(--page-color) !important;
+            border: var.$form_input_border_color !important;
+            border-radius: var(--radius-sm);
+            color: var(--text-color);
+        }
+
+        .dropdownul {
+            position: absolute;
+            top: 100% !important;
+            left: 0 !important;
+            z-index: 1000;
+            margin-top: 4px !important;
+            min-width: 100% !important;
+            width: max-content !important;
+            max-width: 300px !important;
+        }
+    }
+}
+
+.tablediv {
+    @include table_mixin.main_table;
+
+    .assetreporttable,
+    .payablestable {
+        @include table_mixin.table;
+
+        thead {
+            th {
+                @include table_mixin.table_thead;
+            }
+
+            td {
+                @include table_mixin.table_td;
+            }
+        }
+
+        tbody {
+            tr {
+                @include table_mixin.table_tr;
+            }
+
+            td {
+                @include table_mixin.table_td;
+            }
+        }
+
+        .tdclick {
+            @include table_mixin.table_tdclick;
+        }
+
+        .edit-icon {
+            @include table_mixin.edit_icon;
+        }
+
+        .action-buttons-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+    }
+}
+
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 20px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    text-transform: capitalize;
+
+    &.completed,
+    &.in_use,
+    &.received {
+        background-color: #ecfdf5;
+        color: #047857;
+        border-color: #a7f3d0;
+    }
+
+    &.scheduled,
+    &.in_storage {
+        background-color: #eff6ff;
+        color: #1d4ed8;
+        border-color: #bfdbfe;
+    }
+
+    &.under_maintenance,
+    &.under_repair {
+        background-color: #fffbeb;
+        color: #b45309;
+        border-color: #fde68a;
+    }
+
+    &.in_transit,
+    &.dispatched {
+        background-color: #f5f3ff;
+        color: #6d28d9;
+        border-color: #ddd6fe;
+    }
+
+    &.cancelled,
+    &.damaged,
+    &.lost {
+        background-color: #fef2f2;
+        color: #b91c1c;
+        border-color: #fecaca;
+    }
+}

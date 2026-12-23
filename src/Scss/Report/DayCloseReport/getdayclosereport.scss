@@ -1,0 +1,56 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.kpi-summary-cards {
+  @include table_mixin.kpi_grid;
+}
+
+.tablediv {
+  @include table_mixin.main_table;
+
+  .dayclosereporttable {
+    @include table_mixin.table;
+
+    thead {
+      th {
+        @include table_mixin.table_thead;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+
+    tbody {
+      tr {
+        @include table_mixin.table_tr;
+      }
+
+      td {
+        @include table_mixin.table_td;
+      }
+    }
+  }
+
+  .badge-metric {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+
+    &.cash {
+      background-color: rgba(34, 197, 94, 0.12);
+      color: #16a34a;
+    }
+
+    &.online {
+      background-color: rgba(59, 130, 246, 0.12);
+      color: #2563eb;
+    }
+
+    &.warning {
+      background-color: rgba(239, 68, 68, 0.12);
+      color: #dc2626;
+    }
+  }
+}

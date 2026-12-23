@@ -1,0 +1,29 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.MenuEngineeringReport-container {
+    @include mixin.main_page;
+
+    .MenuEngineeringreport-container {
+        @include mixin.page;
+
+        .MenuEngineeringreport-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .MenuEngineeringreport-form-container {
+            @include mixin.page_size;
+
+            .MenuEngineeringreport-header {
+                @include mixin.page_header;
+            }
+        }
+    }
+}
+
+.alert {
+    @include mixin.alert;
+}
