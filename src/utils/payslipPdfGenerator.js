@@ -23,9 +23,9 @@ const resolveThemePrimaryRgb = () => {
         const m = raw.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
         if (m) return [Number(m[1]), Number(m[2]), Number(m[3])];
     } catch {
-        // Fallback to WeSoft brand green
+        // Fallback to WeSoft brand purple
     }
-    return [2, 136, 2];
+    return [98, 0, 234];
 };
 
 const safeText = (val, fallback = "-") => {
