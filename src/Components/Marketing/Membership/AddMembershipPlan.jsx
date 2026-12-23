@@ -40,7 +40,7 @@ const AddMembershipPlan = () => {
     const { translations } = useLanguage();
     const { token, ownerId, logoutUser } = useAuth();
     const backendUrl = import.meta.env.VITE_BACKEND_URL;
-    const softwareName = import.meta.env.VITE_SOFTWARE_NAME || "SavoryOps";
+    const softwareName = import.meta.env.VITE_SOFTWARE_NAME || "WeSoft";
     const { canAdd } = usePermissions();
     const navigate = useNavigate();
 

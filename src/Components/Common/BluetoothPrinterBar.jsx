@@ -13,7 +13,7 @@ const BluetoothPrinterBar = ({
     onConnect,
     onDisconnect,
     onTestPrint,
-    branchTitle = "SavoryOps",
+    branchTitle = "WeSoft",
 }) => {
     const { translations = {} } = useLanguage();
 

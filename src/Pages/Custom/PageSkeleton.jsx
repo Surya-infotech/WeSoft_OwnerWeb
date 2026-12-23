@@ -5,7 +5,7 @@ import DetailSkeleton from './DetailSkeleton';
 import '../../Scss/Pages/Custom/loadingspinner.scss';
 
 /**
- * Full page skeleton matching the standard SavoryOps page layout:
+ * Full page skeleton matching the standard WeSoft page layout:
  * - Outer page margins (margin: 15px 2% 80px 2%)
  * - Page heading bullet + title shimmer
  * - White rounded card container (border-radius: 16px, shadow, padding)

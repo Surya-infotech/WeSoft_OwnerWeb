@@ -1367,7 +1367,7 @@ const generateInvoiceBodyHTML = (
 
   const subtotalPriceVal = orderData.subtotalprice ?? orderData.subtotalPrice ?? 0;
   const totalPriceVal = orderData.totalprice ?? orderData.totalPrice ?? 0;
-  const businessNameVal = orderData.businessname || orderData.businessName || "SavoryOps Restaurant";
+  const businessNameVal = orderData.businessname || orderData.businessName || "WeSoft Restaurant";
   const branchNameVal = orderData.branchname || orderData.branchName || "";
   const customerNameVal = orderData.customername || orderData.customerName || "Customer";
   const customerPhoneVal =

@@ -13,7 +13,7 @@ const Notification = () => {
     const [alertMessage, setAlertMessage] = useState("");
     const [warningMessage, setWarningMessage] = useState("");
     const [searchValue, setSearchValue] = useState("");
-    const softwareName = import.meta.env.VITE_SOFTWARE_NAME || 'SavoryOps';
+    const softwareName = import.meta.env.VITE_SOFTWARE_NAME || 'WeSoft';
 
     useEffect(() => {
         const pageTitle = translations.Notification ? `${translations.Notification} | ${softwareName}` : softwareName;

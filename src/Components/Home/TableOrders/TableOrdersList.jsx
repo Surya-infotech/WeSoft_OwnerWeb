@@ -693,7 +693,7 @@ const TableOrdersList = ({
                     activeBranch?.branchname ||
                     branchData?.branchname ||
                     effectiveBranch?.branchname ||
-                    "SavoryOps",
+                    "WeSoft",
                 address:
                     formatFullBranchAddress(activeBranch) ||
                     formatFullBranchAddress(branchData) ||

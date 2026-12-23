@@ -20,7 +20,7 @@ const BranchInactiveView = ({ branchName = "", type = "POS", onRetry = null }) =
     <div className="branch-inactive-wrapper">
       <header className="branch-inactive-header">
         <div className="branch-inactive-brand">
-          <span className="brand-logo-text">SavoryOps</span>
+          <span className="brand-logo-text">WeSoft</span>
           <span className="brand-context-badge">{typeLabel}</span>
         </div>
         <div className="branch-inactive-header-actions">

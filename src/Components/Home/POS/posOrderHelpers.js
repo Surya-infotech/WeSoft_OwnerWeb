@@ -778,7 +778,7 @@ export const buildPosReceiptPrintArgs = ({
       activeBranch?.branchname ||
       posPayload?.branchDetails?.branchname ||
       posPayload?.branchname ||
-      "SavoryOps",
+      "WeSoft",
     address:
       formatFullBranchAddress(activeBranch) ||
       formatFullBranchAddress(posPayload?.branchDetails) ||

@@ -1,5 +1,5 @@
 /**
- * Secure token storage bootstrap for SavoryOps OwnerWeb.
+ * Secure token storage bootstrap for WeSoft OwnerWeb.
  * - Keeps auth tokens out of persistent localStorage by storing them in tab-scoped sessionStorage.
  * - Migrates any legacy localStorage token entries into sessionStorage and scrubs localStorage.
  * - Injects `credentials: "include"` on API requests and strips dummy cookie-session Bearer headers

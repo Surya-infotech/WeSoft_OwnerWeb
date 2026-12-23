@@ -956,7 +956,7 @@ const PurchasePlan = () => {
                     order_id: orderData.orderId,
                     amount: amountInPaise,
                     currency: currencyCode,
-                    name: 'SavoryOps',
+                    name: 'WeSoft',
                     description: plan.planname ? `${translations.subscription}: ${plan.planname}` : translations.subscriptionplan,
                     handler: async (response) => {
                         try {

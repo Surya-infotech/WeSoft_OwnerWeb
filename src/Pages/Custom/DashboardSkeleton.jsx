@@ -2,7 +2,7 @@ import Skeleton from '@mui/material/Skeleton';
 import '../../Scss/Home/Dashboard/dashboard.scss';
 
 /**
- * Dedicated Dashboard Skeleton loader matching SavoryOps Owner Panel:
+ * Dedicated Dashboard Skeleton loader matching WeSoft Owner Panel:
  * - Branch & Fiscal Year selector bar + Date filter pills
  * - 8 Executive KPI metric cards (Revenue, Today's Sales, Orders, AOV, Table Occupancy, Unsettled Bills, Kitchen Load, Low Stock)
  * - Quick Action Buttons row (POS, KOT, Tables, Expense, Inventory, Occupancy)

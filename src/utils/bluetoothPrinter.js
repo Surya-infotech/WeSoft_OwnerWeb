@@ -1,5 +1,5 @@
 /**
- * Bluetooth Thermal Printer Utility for SavoryOps
+ * Bluetooth Thermal Printer Utility for WeSoft
  * Supports:
  *  1. Mini "Cat" Thermal Printers (SC03h, C9, C15, Walkprint, Funprint, etc.) via 0x5178 raster protocol
  *  2. Standard POS Thermal Printers (Epson, TVS, Star, Xprinter, POS-58, POS-80) via ESC/POS
@@ -684,7 +684,7 @@ const renderKotCanvas = (kot, branchTitle = "", settings = {}, copyNum = 1, tota
 /**
  * Render Test Ticket onto Canvas
  */
-const renderTestCanvas = (branchTitle = "SavoryOps") => {
+const renderTestCanvas = (branchTitle = "WeSoft") => {
     const width = 384;
     const height = 260;
     const canvas = document.createElement("canvas");
@@ -1049,7 +1049,7 @@ const buildKotEscPos = (kot, branchTitle = "", settings = {}, copyNum = 1, total
     return builder.build();
 };
 
-const buildTestReceiptEscPos = (branchTitle = "SavoryOps") => {
+const buildTestReceiptEscPos = (branchTitle = "WeSoft") => {
     const builder = new EscPosBuilder();
     builder.init();
     builder.align(1);
@@ -1095,7 +1095,7 @@ export const printKotTicket = async (printerSession, kot, branchTitle = "", sett
 /**
  * Print a test receipt with automatic protocol selection
  */
-export const printTestSlip = async (printerSession, branchTitle = "SavoryOps") => {
+export const printTestSlip = async (printerSession, branchTitle = "WeSoft") => {
     if (!printerSession?.txCharacteristic) throw new Error("Printer is not connected.");
 
     if (printerSession.printerType === "CAT_PRINTER") {
@@ -1468,7 +1468,7 @@ const buildOrderReceiptHtml = (order, branchInfo = {}, settings = {}) => {
         order?.businessName ||
         s.businessName ||
         "";
-    const branchName = branchInfo?.branchname || order.branchName || "SavoryOps Kitchen";
+    const branchName = branchInfo?.branchname || order.branchName || "WeSoft Kitchen";
     const address = formatFullBranchAddress(branchInfo) || branchInfo?.address || order.branchAddress || "";
     const phone = branchInfo?.phone || order.branchPhone || "";
     const currConfig = getReceiptCurrencyConfig(order, branchInfo, s);
@@ -1845,7 +1845,7 @@ const buildOrderEscPos = (order, branchInfo = {}, settings = {}) => {
         order?.businessName ||
         s.businessName ||
         "";
-    const branchName = branchInfo?.branchname || order.branchName || "SavoryOps Kitchen";
+    const branchName = branchInfo?.branchname || order.branchName || "WeSoft Kitchen";
     const address = formatFullBranchAddress(branchInfo) || branchInfo?.address || order.branchAddress || "";
     const phone = branchInfo?.phone || order.branchPhone || "";
 
@@ -2073,7 +2073,7 @@ const renderOrderCanvas = async (order, branchInfo = {}, settings = {}) => {
         order?.businessName ||
         s.businessName ||
         "";
-    const branchName = branchInfo?.branchname || order?.branchName || "SavoryOps Kitchen";
+    const branchName = branchInfo?.branchname || order?.branchName || "WeSoft Kitchen";
     const address = formatFullBranchAddress(branchInfo) || branchInfo?.address || order?.branchAddress || "";
     const phone = branchInfo?.phone || order?.branchPhone || "";
     const currConfig = getReceiptCurrencyConfig(order, branchInfo, s);

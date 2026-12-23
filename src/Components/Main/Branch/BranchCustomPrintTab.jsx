@@ -180,7 +180,7 @@ const BranchCustomPrintTab = ({ branchData }) => {
     const [kotSettings, setKotSettings] = useState(DEFAULT_KOT_PRINT_SETTINGS);
     const [orderSettings, setOrderSettings] = useState(DEFAULT_ORDER_PRINT_SETTINGS);
 
-    const branchName = branchData?.branchname || "SavoryOps Kitchen";
+    const branchName = branchData?.branchname || "WeSoft Kitchen";
 
     const getFieldLabel = useCallback((fieldKey) => {
         const fieldLabels = {

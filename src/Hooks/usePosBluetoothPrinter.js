@@ -216,7 +216,7 @@ const usePosBluetoothPrinter = ({ translations, posPayload }) => {
       const branchTitle =
         posPayload?.branchDetails?.branchname ||
         posPayload?.branchname ||
-        "SavoryOps";
+        "WeSoft";
       await printTestSlip(session, branchTitle);
       setPrinterMessage(translations.testprintsent);
       setTimeout(() => setPrinterMessage(""), 3500);

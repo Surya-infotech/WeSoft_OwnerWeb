@@ -275,7 +275,7 @@ const OrderDetail = () => {
                 products: allKotItems.length > 0 ? allKotItems : (order.products || []),
                 orderno: order.orderno,
                 orderNo: order.orderno,
-                businessname: order.businessname || order.businessName || "SavoryOps Restaurant",
+                businessname: order.businessname || order.businessName || "WeSoft Restaurant",
                 branchname: order.branchname || order.branchName || "",
                 branchdetails: order.branchdetails || order.branchDetails || null,
                 logourl: order.logourl || order.logoUrl || null,

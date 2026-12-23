@@ -26,7 +26,7 @@ const TableOrders = () => {
     } = useBranchFiscal();
 
     const activeBranch = (branches || []).find(b => String(b.branchid) === String(selectedBranch) || String(b._id) === String(selectedBranch));
-    const btPrinter = useBluetoothPrinter(activeBranch?.branchname || "SavoryOps");
+    const btPrinter = useBluetoothPrinter(activeBranch?.branchname || "WeSoft");
 
     const [alertMessage, setAlertMessage] = useState('');
     const [warningMessage, setWarningMessage] = useState('');
@@ -116,7 +116,7 @@ const TableOrders = () => {
                             onConnect={btPrinter.handleConnectPrinter}
                             onDisconnect={btPrinter.handleDisconnectPrinter}
                             onTestPrint={btPrinter.handleTestPrint}
-                            branchTitle={activeBranch?.branchname || "SavoryOps"}
+                            branchTitle={activeBranch?.branchname || "WeSoft"}
                         />
                     </div>
 

@@ -299,7 +299,7 @@ const PublicCustomerDisplay = () => {
     const membershipDiscount = Number(totals.membershipDiscount || 0);
     const totalQuantity = cartLines.reduce((acc, l) => acc + (Number(l.quantity) || 1), 0);
 
-    const softwareName = import.meta.env.VITE_SOFTWARE_NAME || "SavoryOps";
+    const softwareName = import.meta.env.VITE_SOFTWARE_NAME || "WeSoft";
 
     if (isBranchInactive) {
         return <BranchInactiveView branchName={branchData?.branchname || ""} type="POS" />;
