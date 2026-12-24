@@ -283,9 +283,9 @@
                 text-transform: capitalize;
 
                 &.subscribed {
-                    background: rgba(2, 136, 2, 0.12);
-                    color: #028802;
-                    border: 1px solid rgba(2, 136, 2, 0.25);
+                    background: rgba(22, 121, 75, 0.12);
+                    color: #16794B;
+                    border: 1px solid rgba(22, 121, 75, 0.25);
                 }
 
                 &.unsubscribed {
@@ -315,8 +315,8 @@
                     transition: all 0.2s ease;
 
                     &:hover {
-                        color: #1b5e20;
-                        background-color: rgba(0, 0, 0, 0.05);
+                        color: #4B00B5;
+                        background-color: rgba(98, 0, 234, 0.08);
                         transform: scale(1.1);
                     }
                 }
@@ -700,8 +700,8 @@
             align-items: center;
 
             &:hover {
-                background-color: #1b5e20;
-                border-color: #1b5e20;
+                background-color: #4B00B5;
+                border-color: #4B00B5;
             }
         }
     }

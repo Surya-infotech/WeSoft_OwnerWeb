@@ -394,7 +394,7 @@ const EditMembershipPlan = () => {
                                             <input
                                                 id="membershipBadgeColor"
                                                 type="color"
-                                                value={/^#[0-9a-fA-F]{6}$/.test(formData.badgeColor) ? formData.badgeColor : "#0d9488"}
+                                                value={/^#[0-9a-fA-F]{6}$/.test(formData.badgeColor) ? formData.badgeColor : "#6200EA"}
                                                 onChange={(e) => updateField("badgeColor", e.target.value)}
                                             />
                                             <input
@@ -402,7 +402,7 @@ const EditMembershipPlan = () => {
                                                 className="color-hex-input"
                                                 value={formData.badgeColor}
                                                 onChange={(e) => updateField("badgeColor", e.target.value)}
-                                                placeholder="#0d9488"
+                                                placeholder="#6200EA"
                                             />
                                         </div>
                                     </div>

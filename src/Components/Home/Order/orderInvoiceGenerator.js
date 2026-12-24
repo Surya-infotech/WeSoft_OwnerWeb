@@ -120,7 +120,7 @@ const generateInvoiceStyles = () => `
   }
   .invoice-wrapper .header {
     text-align: center;
-    border-bottom: 2px solid #28a745;
+    border-bottom: 2px solid #6200EA;
     padding-bottom: 10px;
     margin-bottom: 15px;
     background-color: #ffffff;
@@ -155,7 +155,7 @@ const generateInvoiceStyles = () => `
     margin: 0 95px;
   }
   .invoice-wrapper .header h1 {
-    color: #28a745;
+    color: #6200EA;
     margin: 0 0 5px 0;
     font-size: 20px;
     font-weight: bold;
@@ -215,7 +215,7 @@ const generateInvoiceStyles = () => `
     box-sizing: border-box;
   }
   .invoice-wrapper .info-card h3 {
-    color: #28a745;
+    color: #6200EA;
     border-bottom: 1px solid #eeeeee;
     padding-bottom: 5px;
     margin: 0 0 10px 0;
@@ -293,7 +293,7 @@ const generateInvoiceStyles = () => `
     color: #ffffff;
   }
   .invoice-wrapper .items-section-title {
-    color: #28a745;
+    color: #6200EA;
     margin: 0 0 10px 0;
     font-size: 14px;
     font-weight: bold;
@@ -326,7 +326,7 @@ const generateInvoiceStyles = () => `
     white-space: nowrap;
   }
   .invoice-wrapper .items-table th {
-    background-color: #28a745;
+    background-color: #6200EA;
     color: #ffffff;
     font-weight: bold;
     font-size: 11px;
@@ -359,7 +359,7 @@ const generateInvoiceStyles = () => `
     box-sizing: border-box;
   }
   .invoice-wrapper .summary h3 {
-    color: #28a745;
+    color: #6200EA;
     border-bottom: 1px solid #eeeeee;
     padding-bottom: 5px;
     margin: 0 0 10px 0;
@@ -377,10 +377,10 @@ const generateInvoiceStyles = () => `
   .invoice-wrapper .total-row {
     font-weight: bold;
     font-size: 14px;
-    border-top: 2px solid #28a745;
+    border-top: 2px solid #6200EA;
     padding-top: 8px;
     margin-top: 8px;
-    color: #28a745;
+    color: #6200EA;
   }
   .invoice-wrapper .cancelled-section-title {
     color: #dc2626;
@@ -487,7 +487,7 @@ const generateInvoiceStyles = () => `
     font-weight: bold;
     font-size: 13px;
     color: #1e293b;
-    border-top: 2px solid #28a745;
+    border-top: 2px solid #6200EA;
     padding-top: 6px;
     margin-top: 6px;
   }
@@ -1431,7 +1431,7 @@ const generateInvoiceBodyHTML = (
             </div>
             ${tableDetailsHTML
       ? `<div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #eeeeee;">
-                  <div class="info-item" style="margin-bottom: 6px;"><span class="info-label" style="font-weight: bold; color: #28a745;">${escapeHtml(getTranslation("tabledetails"))}</span></div>
+                  <div class="info-item" style="margin-bottom: 6px;"><span class="info-label" style="font-weight: bold; color: #6200EA;">${escapeHtml(getTranslation("tabledetails"))}</span></div>
                   ${tableDetailsHTML}
                 </div>`
       : ""

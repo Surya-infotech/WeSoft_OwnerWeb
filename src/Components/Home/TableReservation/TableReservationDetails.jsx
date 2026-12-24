@@ -725,7 +725,7 @@ const TableReservationDetails = () => {
                                         {reservation.membership && (reservation.membership.planname || reservation.membership.badgeText || reservation.membership.priorityReservation) ? (
                                             <span
                                                 className="detail-vip-badge"
-                                                style={{ backgroundColor: reservation.membership.badgeColor || "#0d9488" }}
+                                                style={{ backgroundColor: reservation.membership.badgeColor || "#6200EA" }}
                                             >
                                                 {reservation.membership.badgeText || "VIP"}
                                                 {reservation.membership.planname ? ` · ${reservation.membership.planname}` : ""}

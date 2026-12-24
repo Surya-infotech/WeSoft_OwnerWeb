@@ -1998,8 +1998,8 @@
                         margin-top: 8px;
                         padding: 8px 11px;
                         border-radius: 9px;
-                        background: #f0fdfa;
-                        border: 1px solid #99f6e4;
+                        background: #EDE5FF;
+                        border: 1px solid #C8B6FF;
                         display: flex;
                         flex-direction: column;
                         gap: 5px;
@@ -2069,7 +2069,7 @@
                             align-items: center;
                             gap: 5px;
                             padding-top: 3px;
-                            border-top: 1px dashed #99f6e4;
+                            border-top: 1px dashed #C8B6FF;
 
                             .insight-dietary-pill {
                                 padding: 1px 7px;
@@ -2082,7 +2082,7 @@
 
                             .insight-staff-note {
                                 font-size: 11.5px;
-                                color: #0f766e;
+                                color: #4B00B5;
                                 font-weight: 600;
                                 word-break: break-word;
                             }
@@ -2126,9 +2126,9 @@
                         margin-top: 8px;
                         padding: 8px 10px;
                         border-radius: 8px;
-                        background: #f0fdfa;
-                        border: 1px solid #14b8a6;
-                        color: #0f766e;
+                        background: #EDE5FF;
+                        border: 1px solid #6200EA;
+                        color: #4B00B5;
                         font-size: 12px;
                         font-weight: 600;
                         display: flex;
@@ -2357,9 +2357,9 @@
                         }
 
                         &.is-active {
-                            border-color: #0d9488;
-                            background: rgba(13, 148, 136, 0.14);
-                            color: #0f766e;
+                            border-color: #6200EA;
+                            background: rgba(98, 0, 234, 0.14);
+                            color: #4B00B5;
                         }
                     }
                 }
@@ -2954,8 +2954,8 @@
                 flex-shrink: 0;
 
                 &.pos-member-modal-icon {
-                    color: #0d9488;
-                    background: rgba(13, 148, 136, 0.12);
+                    color: #6200EA;
+                    background: rgba(98, 0, 234, 0.12);
                 }
             }
 
@@ -3147,7 +3147,7 @@
                 .pos-coupon-ticket-stub {
                     background: linear-gradient(155deg,
                             var(--primary-color),
-                            color-mix(in srgb, var(--primary-color) 76%, #064e3b));
+                            color-mix(in srgb, var(--primary-color) 76%, #370088));
                     color: #ffffff;
                     border-inline-end-color: rgba(255, 255, 255, 0.45);
                 }
@@ -3503,8 +3503,8 @@
                         font-weight: 600;
                         padding: 2px 8px;
                         border-radius: 6px;
-                        color: #0d9488;
-                        background: rgba(13, 148, 136, 0.11);
+                        color: #6200EA;
+                        background: rgba(98, 0, 234, 0.11);
                     }
                 }
             }
@@ -3528,7 +3528,7 @@
     font-weight: 600;
 
     &.is-membership {
-        color: #0d9488 !important;
+        color: #6200EA !important;
     }
 }
 
@@ -3541,7 +3541,7 @@
 }
 
 .pos-coupon-compact-bar--membership {
-    background-color: color-mix(in srgb, #0d9488 8%, var(--page-color));
+    background-color: color-mix(in srgb, #6200EA 8%, var(--page-color));
 }
 
 .pos-icon-11 {

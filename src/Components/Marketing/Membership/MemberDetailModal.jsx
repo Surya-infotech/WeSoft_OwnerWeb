@@ -359,7 +359,7 @@ const MemberDetailModal = ({
                                             <span className="member-code-pill">{member.memberCode}</span>
                                             <span
                                                 className="plan-badge-pill"
-                                                style={{ backgroundColor: member.badgeColor || snap.badgeColor || "#0d9488" }}
+                                                style={{ backgroundColor: member.badgeColor || snap.badgeColor || "#6200EA" }}
                                             >
                                                 <MembershipPlanIcon icon={member.icon || snap.icon} fontSize="inherit" />
                                                 {member.badgeText || snap.badgeText || "VIP"}

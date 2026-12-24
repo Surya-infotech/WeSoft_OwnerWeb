@@ -23,7 +23,7 @@ import MultiDropdown from "../../Dropdown/MultiDropdown";
 import "../../../Scss/Main/Branch/branch-stations.scss";
 
 const COLOR_PRESETS = [
-    "#10b981", "#3b82f6", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899"
+    "#6200EA", "#3b82f6", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899"
 ];
 
 const BranchKotStationsTab = ({ branchData }) => {
@@ -50,7 +50,7 @@ const BranchKotStationsTab = ({ branchData }) => {
     const [formData, setFormData] = useState({
         stationname: "",
         stationcode: "",
-        color: "#10b981",
+        color: "#6200EA",
                 status: true,
         description: "",
                 selectedMenuIds: [],
@@ -136,7 +136,7 @@ const BranchKotStationsTab = ({ branchData }) => {
         setFormData({
             stationname: "",
             stationcode: "",
-            color: COLOR_PRESETS[stations.length % COLOR_PRESETS.length] || "#10b981",
+            color: COLOR_PRESETS[stations.length % COLOR_PRESETS.length] || "#6200EA",
                         status: true,
             description: "",
                         selectedMenuIds: [],
@@ -149,7 +149,7 @@ const BranchKotStationsTab = ({ branchData }) => {
         setFormData({
             stationname: st.stationname || "",
             stationcode: st.stationcode || "",
-            color: st.color || "#10b981",
+            color: st.color || "#6200EA",
                         status: st.status !== undefined ? Boolean(st.status) : true,
             description: st.description || "",
                         selectedMenuIds: (st.assignedMenus || []).map((m) => m.menuid),
@@ -381,7 +381,7 @@ const BranchKotStationsTab = ({ branchData }) => {
                             <div>
                                 <div className="station-card-header">
                                     <div className="station-title-group">
-                                        <div className="station-color-dot" style={{ backgroundColor: st.color || "#10b981" }} />
+                                        <div className="station-color-dot" style={{ backgroundColor: st.color || "#6200EA" }} />
                                         <h5 className="station-name">{st.stationname}</h5>
                                         {st.stationcode && <span className="station-code-badge">{st.stationcode}</span>}
                                     </div>

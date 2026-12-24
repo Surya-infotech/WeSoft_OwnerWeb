@@ -833,7 +833,7 @@
                     }
 
                     &.quick-order {
-                        background-color: #0d9488;
+                        background-color: #6200EA;
                         white-space: normal;
                         line-height: 1.25;
                     }
@@ -991,18 +991,18 @@
                     }
 
                     &.payment-info-card {
-                        border-color: rgba(13, 148, 136, 0.25);
-                        background: linear-gradient(135deg, rgba(13, 148, 136, 0.08) 0%, rgba(13, 148, 136, 0.02) 100%), var(--page-color, #fff);
-                        box-shadow: 0 2px 8px rgba(13, 148, 136, 0.08);
+                        border-color: rgba(98, 0, 234, 0.25);
+                        background: linear-gradient(135deg, rgba(98, 0, 234, 0.08) 0%, rgba(98, 0, 234, 0.02) 100%), var(--page-color, #fff);
+                        box-shadow: 0 2px 8px rgba(98, 0, 234, 0.08);
 
                         .payment-icon-wrap {
-                            background: #0d9488;
-                            box-shadow: 0 2px 6px rgba(13, 148, 136, 0.35);
+                            background: #6200EA;
+                            box-shadow: 0 2px 6px rgba(98, 0, 234, 0.35);
                         }
 
                         &:hover {
-                            border-color: rgba(13, 148, 136, 0.5);
-                            box-shadow: 0 6px 16px rgba(13, 148, 136, 0.16);
+                            border-color: rgba(98, 0, 234, 0.5);
+                            box-shadow: 0 6px 16px rgba(98, 0, 234, 0.16);
                         }
                     }
 
@@ -2718,19 +2718,19 @@
                                     }
 
                                     &.membership-discount-row {
-                                        color: #0d9488;
+                                        color: #6200EA;
 
                                         .label {
-                                            color: #0d9488;
+                                            color: #6200EA;
 
                                             .rate-badge {
-                                                color: #0f766e;
-                                                background: #ccfbf1;
+                                                color: #4B00B5;
+                                                background: #EDE5FF;
                                             }
                                         }
 
                                         .value {
-                                            color: #0d9488;
+                                            color: #6200EA;
                                         }
                                     }
                                 }
@@ -2968,8 +2968,8 @@
                                 margin-top: 0.45rem;
                                 padding: 0.75rem 1rem;
                                 border-radius: 10px;
-                                border: 1px solid #99f6e4;
-                                background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+                                border: 1px solid #C8B6FF;
+                                background: linear-gradient(135deg, #F5F6FA 0%, #EDE5FF 100%);
                                 display: flex;
                                 flex-direction: column;
                                 gap: 0.35rem;
@@ -2983,7 +2983,7 @@
                                 }
 
                                 .deposit-deduct-row {
-                                    color: #0f766e;
+                                    color: #4B00B5;
                                     font-weight: 600;
                                 }
 
@@ -2992,7 +2992,7 @@
                                     font-size: 1rem;
                                     font-weight: 800;
                                     padding-top: 0.3rem;
-                                    border-top: 1px dashed rgba(13, 148, 136, 0.35);
+                                    border-top: 1px dashed rgba(98, 0, 234, 0.35);
                                 }
                             }
 
@@ -3125,7 +3125,7 @@
     input[type="checkbox"] {
         width: 16px;
         height: 16px;
-        accent-color: #0d9488;
+        accent-color: #6200EA;
         cursor: pointer;
     }
 }
@@ -3137,8 +3137,8 @@
     border-radius: 999px;
     font-size: 0.72rem;
     font-weight: 600;
-    background: rgba(13, 148, 136, 0.14);
-    color: #0f766e;
+    background: rgba(98, 0, 234, 0.14);
+    color: #4B00B5;
     vertical-align: middle;
 }
 
@@ -3151,16 +3151,16 @@
 }
 
 .pay-qr-button {
-    background-color: #0d9488 !important;
-    border-color: #0d9488 !important;
+    background-color: #6200EA !important;
+    border-color: #6200EA !important;
     color: #fff !important;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
 
     &:hover {
-        background-color: #0f766e !important;
-        border-color: #0f766e !important;
+        background-color: #4B00B5 !important;
+        border-color: #4B00B5 !important;
     }
 }
 
@@ -3238,7 +3238,7 @@
         .bill-payment-card-badge {
             font-size: 0.7rem;
             font-weight: 700;
-            color: #028802;
+            color: #16794B;
             background: #dcfce7;
             padding: 0.12rem 0.5rem;
             border-radius: 999px;
@@ -3272,7 +3272,7 @@
 
             .payment-row-icon {
                 font-size: 1rem;
-                color: #0d9488;
+                color: #6200EA;
                 flex-shrink: 0;
             }
 
@@ -3280,9 +3280,9 @@
                 font-size: 0.72rem;
                 font-weight: 700;
                 font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-                color: #0f766e;
-                background: #f0fdfa;
-                border: 1px solid #99f6e4;
+                color: #4B00B5;
+                background: #EDE5FF;
+                border: 1px solid #C8B6FF;
                 padding: 0.08rem 0.42rem;
                 border-radius: 6px;
                 white-space: nowrap;
@@ -3291,7 +3291,7 @@
 
         .payment-row-value {
             font-weight: 700;
-            color: #0f766e;
+            color: #4B00B5;
             font-variant-numeric: tabular-nums;
             text-align: end;
             white-space: nowrap;

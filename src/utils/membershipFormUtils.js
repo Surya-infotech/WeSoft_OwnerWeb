@@ -195,7 +195,7 @@ export const buildMembershipPlanPayload = (formData) => ({
     badgeText: String(formData.badgeText || "").trim() || "VIP",
     badgeColor: /^#[0-9a-fA-F]{6}$/.test(String(formData.badgeColor || "").trim())
         ? formData.badgeColor.trim()
-        : "#0d9488",
+        : "#6200EA",
     icon: String(formData.icon || "").trim() || "crown",
     sortOrder: toNumOrDefault(formData.sortOrder, 1),
     branchids: formData.planLevel === "branch" ? formData.branchids : [],

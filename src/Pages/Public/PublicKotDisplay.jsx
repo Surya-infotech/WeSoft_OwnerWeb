@@ -1372,11 +1372,11 @@ const PublicKotDisplay = () => {
                                 <div
                                     className="kds-station-chip kds-station-chip--active kds-station-chip--readonly"
                                     style={{
-                                        borderColor: currentStation.color || "#10b981",
-                                        backgroundColor: currentStation.color ? `${currentStation.color}18` : "#ecfdf5",
+                                        borderColor: currentStation.color || "#6200EA",
+                                        backgroundColor: currentStation.color ? `${currentStation.color}18` : "#EDE5FF",
                                     }}
                                 >
-                                    <span className="station-dot" style={{ backgroundColor: currentStation.color || "#10b981" }} />
+                                    <span className="station-dot" style={{ backgroundColor: currentStation.color || "#6200EA" }} />
                                     <span className="station-chip-title">{currentStation.stationname}</span>
                                     {currentStation.stationcode && <span className="station-chip-code">[{currentStation.stationcode}]</span>}
                                     <span className="station-chip-count">({count})</span>

@@ -710,10 +710,10 @@ const KotOrder = () => {
                                 role="tab"
                                 aria-selected={isSelected}
                                 className={`kds-station-chip ${isSelected ? "kds-station-chip--active" : ""}`}
-                                style={isSelected ? { borderColor: st.color || "#10b981", backgroundColor: st.color ? `${st.color}18` : "#ecfdf5" } : {}}
+                                style={isSelected ? { borderColor: st.color || "#6200EA", backgroundColor: st.color ? `${st.color}18` : "#EDE5FF" } : {}}
                                 onClick={() => setSelectedStationId(String(st.stationid))}
                             >
-                                <span className="station-dot" style={{ backgroundColor: st.color || "#10b981" }} />
+                                <span className="station-dot" style={{ backgroundColor: st.color || "#6200EA" }} />
                                 <span className="station-chip-title">{st.stationname}</span>
                                 {st.stationcode && <span className="station-chip-code">[{st.stationcode}]</span>}
                                 <span className="station-chip-count">({count})</span>

@@ -34,7 +34,7 @@
 
             .pay-qr-title-icon {
                 font-size: 1.85rem;
-                color: #0d9488;
+                color: #6200EA;
             }
 
             h4 {
@@ -82,9 +82,9 @@
             cursor: pointer;
 
             &.active {
-                border-color: #0d9488;
-                background: rgba(13, 148, 136, 0.12);
-                color: #0f766e;
+                border-color: #6200EA;
+                background: rgba(98, 0, 234, 0.12);
+                color: #4B00B5;
             }
         }
     }
@@ -111,7 +111,7 @@
         }
 
         .pay-qr-retry-btn {
-            background: #0d9488;
+            background: #6200EA;
             color: #fff;
             border: none;
             border-radius: 8px;

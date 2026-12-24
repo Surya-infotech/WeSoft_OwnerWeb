@@ -384,7 +384,7 @@ export default function PosCartSidebar({
                   <span
                     className="pos-member-compact-vip"
                     style={{
-                      backgroundColor: appliedMembership.membership.badgeColor || "#0d9488",
+                      backgroundColor: appliedMembership.membership.badgeColor || "#6200EA",
                     }}
                   >
                     <CardMembershipIcon className="pos-icon-11" />
