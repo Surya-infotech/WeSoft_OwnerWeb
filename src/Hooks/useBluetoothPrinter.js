@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+    clearBluetoothPrinterState,
     connectBluetoothPrinter,
     disconnectBluetoothPrinter,
     getPreviousBluetoothDevices,
+    getSavedBluetoothPrinterState,
     isBluetoothSupported,
     printTestSlip,
+    saveBluetoothPrinterState,
 } from "../utils/bluetoothPrinter";
 import { useLanguage } from "../Context/useLanguage";
 
@@ -14,10 +17,10 @@ export const useBluetoothPrinter = (defaultBranchTitle = "WeSoft") => {
     const [bluetoothDevice, setBluetoothDevice] = useState(null);
     const [printerSession, setPrinterSession] = useState(null);
     const [savedPrinterName, setSavedPrinterName] = useState(() => {
-        return localStorage.getItem("savoryops_bt_printer_name") || "";
+        return getSavedBluetoothPrinterState().name;
     });
     const [printerName, setPrinterName] = useState(() => {
-        return localStorage.getItem("savoryops_bt_printer_name") || "";
+        return getSavedBluetoothPrinterState().name;
     });
     const [isConnecting, setIsConnecting] = useState(false);
     const [printerMessage, setPrinterMessage] = useState("");
@@ -30,10 +33,11 @@ export const useBluetoothPrinter = (defaultBranchTitle = "WeSoft") => {
 
     // Auto-reconnect to a saved printer
     const attemptReconnect = useCallback(async () => {
-        const shouldAutoConnect =
-            localStorage.getItem("savoryops_bt_printer_autoconnect") === "true";
-        const savedName = localStorage.getItem("savoryops_bt_printer_name");
-        const savedId = localStorage.getItem("savoryops_bt_printer_id");
+        const {
+            autoConnect: shouldAutoConnect,
+            name: savedName,
+            id: savedId,
+        } = getSavedBluetoothPrinterState();
 
         if (!shouldAutoConnect || !isBluetoothSupported()) {
             setIsConnecting(false);
@@ -108,7 +112,7 @@ export const useBluetoothPrinter = (defaultBranchTitle = "WeSoft") => {
     useEffect(() => {
         let isMounted = true;
         const initConnect = async () => {
-            if (localStorage.getItem("savoryops_bt_printer_autoconnect") === "true") {
+            if (getSavedBluetoothPrinterState().autoConnect) {
                 const session = await attemptReconnect();
                 if (!session && isMounted) {
                     const onUserTap = async () => {
@@ -145,8 +149,7 @@ export const useBluetoothPrinter = (defaultBranchTitle = "WeSoft") => {
             let targetDevice = null;
             if (preferSaved) {
                 const prevDevices = await getPreviousBluetoothDevices();
-                const savedId = localStorage.getItem("savoryops_bt_printer_id");
-                const sName = localStorage.getItem("savoryops_bt_printer_name");
+                const { id: savedId, name: sName } = getSavedBluetoothPrinterState();
                 targetDevice =
                     prevDevices.find((d) => d.id === savedId) ||
                     prevDevices.find((d) => d.name === sName) ||
@@ -161,13 +164,7 @@ export const useBluetoothPrinter = (defaultBranchTitle = "WeSoft") => {
             setSavedPrinterName(session.name);
             setIsConnecting(false);
 
-            localStorage.setItem("savoryops_bt_printer_autoconnect", "true");
-            if (session.device?.id) {
-                localStorage.setItem("savoryops_bt_printer_id", session.device.id);
-            }
-            if (session.name) {
-                localStorage.setItem("savoryops_bt_printer_name", session.name);
-            }
+            saveBluetoothPrinterState(session);
 
             const modeDesc =
                 session.printerType === "CAT_PRINTER"
@@ -202,9 +199,7 @@ export const useBluetoothPrinter = (defaultBranchTitle = "WeSoft") => {
 
     // Disconnect button handler
     const handleDisconnectPrinter = () => {
-        localStorage.removeItem("savoryops_bt_printer_autoconnect");
-        localStorage.removeItem("savoryops_bt_printer_id");
-        localStorage.removeItem("savoryops_bt_printer_name");
+        clearBluetoothPrinterState();
         setSavedPrinterName("");
 
         if (bluetoothDevice) {

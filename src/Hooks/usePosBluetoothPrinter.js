@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  clearBluetoothPrinterState,
   connectBluetoothPrinter,
   disconnectBluetoothPrinter,
   getPreviousBluetoothDevices,
+  getSavedBluetoothPrinterState,
   isBluetoothSupported,
   printTestSlip,
+  saveBluetoothPrinterState,
 } from "../utils/bluetoothPrinter";
 
 /** Manages Bluetooth thermal printer connection, auto-reconnect, and test printing. */
@@ -12,13 +15,13 @@ const usePosBluetoothPrinter = ({ translations, posPayload }) => {
   const [bluetoothDevice, setBluetoothDevice] = useState(null);
   const [printerSession, setPrinterSession] = useState(null);
   const [savedPrinterName, setSavedPrinterName] = useState(() => {
-    return localStorage.getItem("savoryops_bt_printer_name") || "";
+    return getSavedBluetoothPrinterState().name;
   });
   const [printerName, setPrinterName] = useState(() => {
-    return localStorage.getItem("savoryops_bt_printer_name") || "";
+    return getSavedBluetoothPrinterState().name;
   });
   const [isConnecting, setIsConnecting] = useState(() => {
-    return localStorage.getItem("savoryops_bt_printer_autoconnect") === "true";
+    return getSavedBluetoothPrinterState().autoConnect;
   });
   const [printerMessage, setPrinterMessage] = useState("");
   const printerSessionRef = useRef(null);
@@ -28,10 +31,11 @@ const usePosBluetoothPrinter = ({ translations, posPayload }) => {
   }, [printerSession]);
 
   const attemptReconnect = useCallback(async () => {
-    const shouldAutoConnect =
-      localStorage.getItem("savoryops_bt_printer_autoconnect") === "true";
-    const savedName = localStorage.getItem("savoryops_bt_printer_name");
-    const savedId = localStorage.getItem("savoryops_bt_printer_id");
+    const {
+      autoConnect: shouldAutoConnect,
+      name: savedName,
+      id: savedId,
+    } = getSavedBluetoothPrinterState();
 
     if (!shouldAutoConnect || !isBluetoothSupported()) {
       setIsConnecting(false);
@@ -99,7 +103,7 @@ const usePosBluetoothPrinter = ({ translations, posPayload }) => {
   useEffect(() => {
     let isMounted = true;
     const initConnect = async () => {
-      if (localStorage.getItem("savoryops_bt_printer_autoconnect") === "true") {
+      if (getSavedBluetoothPrinterState().autoConnect) {
         const session = await attemptReconnect();
         if (!session && isMounted) {
           const onUserTap = async () => {
@@ -133,8 +137,7 @@ const usePosBluetoothPrinter = ({ translations, posPayload }) => {
       let targetDevice = null;
       if (preferSaved) {
         const prevDevices = await getPreviousBluetoothDevices();
-        const savedId = localStorage.getItem("savoryops_bt_printer_id");
-        const sName = localStorage.getItem("savoryops_bt_printer_name");
+        const { id: savedId, name: sName } = getSavedBluetoothPrinterState();
         targetDevice =
           prevDevices.find((d) => d.id === savedId) ||
           prevDevices.find((d) => d.name === sName) ||
@@ -149,13 +152,7 @@ const usePosBluetoothPrinter = ({ translations, posPayload }) => {
       setSavedPrinterName(session.name);
       setIsConnecting(false);
 
-      localStorage.setItem("savoryops_bt_printer_autoconnect", "true");
-      if (session.device?.id) {
-        localStorage.setItem("savoryops_bt_printer_id", session.device.id);
-      }
-      if (session.name) {
-        localStorage.setItem("savoryops_bt_printer_name", session.name);
-      }
+      saveBluetoothPrinterState(session);
 
       const modeDesc =
         session.printerType === "CAT_PRINTER"
@@ -185,9 +182,7 @@ const usePosBluetoothPrinter = ({ translations, posPayload }) => {
   };
 
   const handleDisconnectPrinter = () => {
-    localStorage.removeItem("savoryops_bt_printer_autoconnect");
-    localStorage.removeItem("savoryops_bt_printer_id");
-    localStorage.removeItem("savoryops_bt_printer_name");
+    clearBluetoothPrinterState();
     setSavedPrinterName("");
 
     if (bluetoothDevice) {

@@ -26,13 +26,16 @@ import { formatOrderItemQtyLabel } from "../../utils/scaleBarcodeParser";
 import BranchInactiveView from "../../Components/Public/BranchInactiveView";
 import { useLanguage } from "../../Context/useLanguage";
 import {
+    clearBluetoothPrinterState,
     connectBluetoothPrinter,
     disconnectBluetoothPrinter,
     getPreviousBluetoothDevices,
+    getSavedBluetoothPrinterState,
     isBluetoothSupported,
     playKitchenChime,
     printKotTicket,
     printTestSlip,
+    saveBluetoothPrinterState,
     DEFAULT_KOT_PRINT_SETTINGS,
 } from "../../utils/bluetoothPrinter";
 import {
@@ -158,13 +161,13 @@ const PublicKotDisplay = () => {
     const [bluetoothDevice, setBluetoothDevice] = useState(null);
     const [printerSession, setPrinterSession] = useState(null);
     const [savedPrinterName, setSavedPrinterName] = useState(() => {
-        return localStorage.getItem("savoryops_bt_printer_name") || "";
+        return getSavedBluetoothPrinterState().name;
     });
     const [printerName, setPrinterName] = useState(() => {
-        return localStorage.getItem("savoryops_bt_printer_name") || "";
+        return getSavedBluetoothPrinterState().name;
     });
     const [isConnecting, setIsConnecting] = useState(() => {
-        return localStorage.getItem("savoryops_bt_printer_autoconnect") === "true";
+        return getSavedBluetoothPrinterState().autoConnect;
     });
     const [printerMessage, setPrinterMessage] = useState("");
     const [autoPrintEnabled, setAutoPrintEnabled] = useState(true);
@@ -309,9 +312,11 @@ const PublicKotDisplay = () => {
      * Auto-reconnect to a saved printer on page reload
      */
     const attemptReconnect = useCallback(async () => {
-        const shouldAutoConnect = localStorage.getItem("savoryops_bt_printer_autoconnect") === "true";
-        const savedName = localStorage.getItem("savoryops_bt_printer_name");
-        const savedId = localStorage.getItem("savoryops_bt_printer_id");
+        const {
+            autoConnect: shouldAutoConnect,
+            name: savedName,
+            id: savedId,
+        } = getSavedBluetoothPrinterState();
 
         if (isBranchInactive || !shouldAutoConnect || !isBluetoothSupported()) {
             setIsConnecting(false);
@@ -383,7 +388,7 @@ const PublicKotDisplay = () => {
             const item = printQueueRef.current.shift();
             let session = printerSessionRef.current;
 
-            if (!session?.txCharacteristic && localStorage.getItem("savoryops_bt_printer_autoconnect") === "true") {
+            if (!session?.txCharacteristic && getSavedBluetoothPrinterState().autoConnect) {
                 session = await attemptReconnect();
             }
 
@@ -489,7 +494,7 @@ const PublicKotDisplay = () => {
                             playKitchenChime();
                         }
 
-                        if (autoPrintEnabledRef.current && (printerSessionRef.current?.txCharacteristic || localStorage.getItem("savoryops_bt_printer_autoconnect") === "true")) {
+                        if (autoPrintEnabledRef.current && (printerSessionRef.current?.txCharacteristic || getSavedBluetoothPrinterState().autoConnect)) {
                             newKots.forEach((kot) => enqueueKotPrint(kot, true));
                         } else if (!printerSessionRef.current?.txCharacteristic) {
                             const newNos = newKots.map((k) => `#${k.kotNo}`).join(", ");
@@ -546,7 +551,7 @@ const PublicKotDisplay = () => {
     useEffect(() => {
         let isMounted = true;
         const initConnect = async () => {
-            if (localStorage.getItem("savoryops_bt_printer_autoconnect") === "true") {
+            if (getSavedBluetoothPrinterState().autoConnect) {
                 const session = await attemptReconnect();
                 if (!session && isMounted) {
                     const onUserTap = async () => {
@@ -732,8 +737,7 @@ const PublicKotDisplay = () => {
             let targetDevice = null;
             if (preferSaved) {
                 const prevDevices = await getPreviousBluetoothDevices();
-                const savedId = localStorage.getItem("savoryops_bt_printer_id");
-                const sName = localStorage.getItem("savoryops_bt_printer_name");
+                const { id: savedId, name: sName } = getSavedBluetoothPrinterState();
                 targetDevice =
                     prevDevices.find((d) => d.id === savedId) ||
                     prevDevices.find((d) => d.name === sName) ||
@@ -748,13 +752,7 @@ const PublicKotDisplay = () => {
             setSavedPrinterName(session.name);
             setIsConnecting(false);
 
-            localStorage.setItem("savoryops_bt_printer_autoconnect", "true");
-            if (session.device?.id) {
-                localStorage.setItem("savoryops_bt_printer_id", session.device.id);
-            }
-            if (session.name) {
-                localStorage.setItem("savoryops_bt_printer_name", session.name);
-            }
+            saveBluetoothPrinterState(session);
 
             const modeDesc = session.printerType === "CAT_PRINTER" ? " (Mini Thermal)" : " (ESC/POS)";
             setPrinterMessage(`${t.printerconnected}: ${session.name}${modeDesc}`);
@@ -777,9 +775,7 @@ const PublicKotDisplay = () => {
     };
 
     const handleDisconnectPrinter = () => {
-        localStorage.removeItem("savoryops_bt_printer_autoconnect");
-        localStorage.removeItem("savoryops_bt_printer_id");
-        localStorage.removeItem("savoryops_bt_printer_name");
+        clearBluetoothPrinterState();
         setSavedPrinterName("");
 
         if (bluetoothDevice) {

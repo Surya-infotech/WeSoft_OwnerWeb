@@ -36,6 +36,59 @@ export const isBluetoothSupported = () => {
     return typeof navigator !== "undefined" && Boolean(navigator.bluetooth);
 };
 
+const BT_PRINTER_STORAGE_KEYS = {
+    name: "wesoft_bt_printer_name",
+    id: "wesoft_bt_printer_id",
+    autoConnect: "wesoft_bt_printer_autoconnect",
+};
+
+/**
+ * Reads saved Bluetooth printer pairing state from localStorage.
+ * @returns {{ autoConnect: boolean, name: string, id: string }}
+ */
+export const getSavedBluetoothPrinterState = () => {
+    try {
+        return {
+            autoConnect: localStorage.getItem(BT_PRINTER_STORAGE_KEYS.autoConnect) === "true",
+            name: localStorage.getItem(BT_PRINTER_STORAGE_KEYS.name) || "",
+            id: localStorage.getItem(BT_PRINTER_STORAGE_KEYS.id) || "",
+        };
+    } catch {
+        return { autoConnect: false, name: "", id: "" };
+    }
+};
+
+/**
+ * Persists paired Bluetooth printer session details for auto-reconnect.
+ * @param {{ device?: { id?: string }, name?: string }} session
+ */
+export const saveBluetoothPrinterState = (session) => {
+    try {
+        localStorage.setItem(BT_PRINTER_STORAGE_KEYS.autoConnect, "true");
+        if (session?.device?.id) {
+            localStorage.setItem(BT_PRINTER_STORAGE_KEYS.id, session.device.id);
+        }
+        if (session?.name) {
+            localStorage.setItem(BT_PRINTER_STORAGE_KEYS.name, session.name);
+        }
+    } catch {
+        /* ignore storage errors */
+    }
+};
+
+/**
+ * Clears saved Bluetooth printer pairing state from localStorage.
+ */
+export const clearBluetoothPrinterState = () => {
+    try {
+        localStorage.removeItem(BT_PRINTER_STORAGE_KEYS.autoConnect);
+        localStorage.removeItem(BT_PRINTER_STORAGE_KEYS.id);
+        localStorage.removeItem(BT_PRINTER_STORAGE_KEYS.name);
+    } catch {
+        /* ignore storage errors */
+    }
+};
+
 /**
  * CRC8 checksum calculation for Cat Printer 0x5178 protocol
  */
