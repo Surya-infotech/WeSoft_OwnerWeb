@@ -66,8 +66,8 @@ describe("OwnerWeb secureTokenStorage cross-tab sync", () => {
         try {
             const mod = await import("../secureTokenStorage");
             mod.initSecureTokenStorage({
-                ownerTokenKey: "savoryopsowner_token",
-                managerTokenKey: "savoryopsmanager_token",
+                ownerTokenKey: "wesoftowner_token",
+                managerTokenKey: "wesoftmanager_token",
                 backendUrl: "http://localhost:8081",
             });
 
@@ -76,28 +76,28 @@ describe("OwnerWeb secureTokenStorage cross-tab sync", () => {
 
             // Setting token routes to sessionStorage (not persistent localStorage) and broadcasts SESSION_SYNC
             localStorageObj.setItem("USER_TYPE", "Owner");
-            localStorageObj.setItem("savoryopsowner_token", "jwt_tab1");
-            expect(localStore.getItem("savoryopsowner_token")).toBeNull();
-            expect(tab1Session.getItem("savoryopsowner_token")).toBe("jwt_tab1");
-            expect(localStorageObj.getItem("savoryopsowner_token")).toBe("jwt_tab1");
+            localStorageObj.setItem("wesoftowner_token", "jwt_tab1");
+            expect(localStore.getItem("wesoftowner_token")).toBeNull();
+            expect(tab1Session.getItem("wesoftowner_token")).toBe("jwt_tab1");
+            expect(localStorageObj.getItem("wesoftowner_token")).toBe("jwt_tab1");
             expect(posted).toContainEqual({
                 type: "SESSION_SYNC",
-                key: "savoryopsowner_token",
+                key: "wesoftowner_token",
                 token: "jwt_tab1",
                 userType: "Owner",
             });
 
             // Incoming SESSION_SYNC hydrates empty sessionStorage and dispatches event
-            tab1Session.removeItem("savoryopsowner_token");
-            expect(localStorageObj.getItem("savoryopsowner_token")).toBeNull();
+            tab1Session.removeItem("wesoftowner_token");
+            expect(localStorageObj.getItem("wesoftowner_token")).toBeNull();
             // Simulate Tab 1 answering a BroadcastChannel SESSION_SYNC
             const channelInstance = posted;
             expect(Array.isArray(channelInstance)).toBe(true);
 
             // Clearing token wipes sessionStorage and broadcasts SESSION_CLEARED
-            localStorageObj.setItem("savoryopsowner_token", "jwt_tab2");
-            localStorageObj.removeItem("savoryopsowner_token");
-            expect(tab1Session.getItem("savoryopsowner_token")).toBeNull();
+            localStorageObj.setItem("wesoftowner_token", "jwt_tab2");
+            localStorageObj.removeItem("wesoftowner_token");
+            expect(tab1Session.getItem("wesoftowner_token")).toBeNull();
             expect(posted).toContainEqual({ type: "SESSION_CLEARED" });
         } finally {
             delete globalThis.window;

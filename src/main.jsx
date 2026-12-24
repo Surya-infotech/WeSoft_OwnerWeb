@@ -8,8 +8,8 @@ import { BranchFiscalProvider } from './Context/BranchFiscalContext.jsx';
 import { initSecureTokenStorage } from './utils/secureTokenStorage.js';
 
 initSecureTokenStorage({
-  ownerTokenKey: import.meta.env.VITE_OWNERTOKEN_NAME || 'savoryopsowner_token',
-  managerTokenKey: import.meta.env.VITE_MANAGERTOKEN_NAME || 'savoryopsmanager_token',
+  ownerTokenKey: import.meta.env.VITE_OWNERTOKEN_NAME || 'wesoftowner_token',
+  managerTokenKey: import.meta.env.VITE_MANAGERTOKEN_NAME || 'wesoftmanager_token',
   backendUrl: import.meta.env.VITE_BACKEND_URL || '',
 });
 
