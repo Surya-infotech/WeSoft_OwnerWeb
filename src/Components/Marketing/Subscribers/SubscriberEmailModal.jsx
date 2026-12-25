@@ -326,7 +326,7 @@ const SubscriberEmailModal = ({
                                         )}
                                     </div>
                                     <div className="preview-footer-note">
-                                        &copy; {new Date().getFullYear()} WeSoft Technologies. Reply-To: info@savoryops.com
+                                        &copy; {new Date().getFullYear()} WeSoft Technologies. Reply-To: info@wesoft.az
                                     </div>
                                 </div>
                             )}
