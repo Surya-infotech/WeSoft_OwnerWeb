@@ -2,12 +2,13 @@ import { initializeApp, getApps } from "firebase/app";
 import { getMessaging, getToken, onMessage, isSupported } from "firebase/messaging";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDwK5CJM5X5MwRWSpTTFjBoq5O6YuYGUYo",
-  authDomain: "savoryops-notification.firebaseapp.com",
-  projectId: "savoryops-notification",
-  storageBucket: "savoryops-notification.firebasestorage.app",
-  messagingSenderId: "166494710636",
-  appId: "1:166494710636:web:dceb6ddbdbb326daf1e149"
+  apiKey: "AIzaSyB8okVlAbnlb-CWEfxqsK5TxE61Ckt4Gyo",
+  authDomain: "wesoft-57969.firebaseapp.com",
+  projectId: "wesoft-57969",
+  storageBucket: "wesoft-57969.firebasestorage.app",
+  messagingSenderId: "426393458509",
+  appId: "1:426393458509:web:281f0209231f698c964904",
+  measurementId: "G-4MXSH5X9CL"
 };
 
 // Initialize Firebase App singleton
