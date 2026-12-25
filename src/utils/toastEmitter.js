@@ -8,7 +8,7 @@
 export const notify = (message, options = {}) => {
     if (typeof window !== 'undefined' && message) {
         window.dispatchEvent(
-            new CustomEvent('savoryops:toast', {
+            new CustomEvent('wesoft:toast', {
                 detail: { message, ...options }
             })
         );

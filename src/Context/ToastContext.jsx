@@ -7,8 +7,8 @@ import CloseIcon from '@mui/icons-material/Close';
 import { useLanguage } from './useLanguage';
 
 const ToastContext =
-    globalThis.__SAVORYOPS_TOAST_CONTEXT__ ||
-    (globalThis.__SAVORYOPS_TOAST_CONTEXT__ = createContext(null));
+    globalThis.__WESOFT_TOAST_CONTEXT__ ||
+    (globalThis.__WESOFT_TOAST_CONTEXT__ = createContext(null));
 
 const SlideTransition = (props) => {
     return <Slide {...props} direction="left" />;
@@ -77,7 +77,7 @@ export const ToastProvider = ({ children }) => {
         setCurrentToast(null);
     };
 
-    // Listen for custom savoryops:toast events dispatched by non-React utilities
+    // Listen for custom wesoft:toast events dispatched by non-React utilities
     useEffect(() => {
         const handleEvent = (event) => {
             const detail = event.detail;
@@ -86,8 +86,8 @@ export const ToastProvider = ({ children }) => {
             }
         };
 
-        window.addEventListener('savoryops:toast', handleEvent);
-        return () => window.removeEventListener('savoryops:toast', handleEvent);
+        window.addEventListener('wesoft:toast', handleEvent);
+        return () => window.removeEventListener('wesoft:toast', handleEvent);
     }, [showToast]);
 
     const contextValue = useMemo(() => ({
