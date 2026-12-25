@@ -2,8 +2,8 @@ import { createContext, useContext, useState, useEffect, useCallback, useMemo } 
 import { useAuth } from '../Middleware/Auth';
 
 const BranchFiscalContext =
-    globalThis.__SAVORYOPS_BRANCH_FISCAL_CONTEXT__ ||
-    (globalThis.__SAVORYOPS_BRANCH_FISCAL_CONTEXT__ = createContext(null));
+    globalThis.__WESOFT_BRANCH_FISCAL_CONTEXT__ ||
+    (globalThis.__WESOFT_BRANCH_FISCAL_CONTEXT__ = createContext(null));
 
 export const BranchFiscalProvider = ({ children }) => {
     const { ownerId, token } = useAuth();

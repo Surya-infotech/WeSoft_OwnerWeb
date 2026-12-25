@@ -121,8 +121,8 @@ export const initSecureTokenStorage = ({
       }
     }
 
-    if (!window.__savoryopsStorageProxied) {
-      window.__savoryopsStorageProxied = true;
+    if (!window.__wesoftStorageProxied) {
+      window.__wesoftStorageProxied = true;
       const origProtoGet = Storage.prototype.getItem;
       const origProtoSet = Storage.prototype.setItem;
       const origProtoRemove = Storage.prototype.removeItem;
@@ -188,8 +188,8 @@ export const initSecureTokenStorage = ({
   }
 
   try {
-    if (window.__savoryopsFetchWrapped) return;
-    window.__savoryopsFetchWrapped = true;
+    if (window.__wesoftFetchWrapped) return;
+    window.__wesoftFetchWrapped = true;
 
     const baseFetch = window.fetch.bind(window);
     window.fetch = function (resource, config = {}) {

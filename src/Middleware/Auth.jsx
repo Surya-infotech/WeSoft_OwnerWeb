@@ -6,8 +6,8 @@ import {
 } from "../utils/secureTokenStorage";
 
 const AuthContext =
-    globalThis.__SAVORYOPS_AUTH_CONTEXT__ ||
-    (globalThis.__SAVORYOPS_AUTH_CONTEXT__ = createContext(null));
+    globalThis.__WESOFT_AUTH_CONTEXT__ ||
+    (globalThis.__WESOFT_AUTH_CONTEXT__ = createContext(null));
 
 const parseImpersonationFromToken = (rawToken) => {
     try {

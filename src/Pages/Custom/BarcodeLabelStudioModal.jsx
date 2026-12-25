@@ -108,10 +108,10 @@ const BarcodeLabelStudioModal = ({
   const [statusMsg, setStatusMsg] = useState("");
 
   const [activeDriverTab, setActiveDriverTab] = useState("browser");
-  const [zplIp, setZplIp] = useState(() => localStorage.getItem("savoryops_zpl_ip") || "");
-  const [zplPort, setZplPort] = useState(() => localStorage.getItem("savoryops_zpl_port") || "9100");
+  const [zplIp, setZplIp] = useState(() => localStorage.getItem("wesoft_zpl_ip") || "");
+  const [zplPort, setZplPort] = useState(() => localStorage.getItem("wesoft_zpl_port") || "9100");
   const [zplRelayUrl, setZplRelayUrl] = useState(
-    () => localStorage.getItem("savoryops_zpl_relay") || "http://localhost:9101/print-zpl"
+    () => localStorage.getItem("wesoft_zpl_relay") || "http://localhost:9101/print-zpl"
   );
   const [zplSending, setZplSending] = useState(false);
 
@@ -415,9 +415,9 @@ const BarcodeLabelStudioModal = ({
       setErrorMsg(translations.printeriprequired);
       return;
     }
-    localStorage.setItem("savoryops_zpl_ip", zplIp.trim());
-    localStorage.setItem("savoryops_zpl_port", zplPort.trim() || "9100");
-    localStorage.setItem("savoryops_zpl_relay", zplRelayUrl.trim());
+    localStorage.setItem("wesoft_zpl_ip", zplIp.trim());
+    localStorage.setItem("wesoft_zpl_port", zplPort.trim() || "9100");
+    localStorage.setItem("wesoft_zpl_relay", zplRelayUrl.trim());
 
     setZplSending(true);
     setErrorMsg("");

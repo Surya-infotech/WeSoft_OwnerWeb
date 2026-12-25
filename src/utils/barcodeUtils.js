@@ -4,7 +4,7 @@ import {
   parseScaleBarcode,
 } from "./scaleBarcodeParser";
 
-const SCANNER_MUTED_STORAGE_KEY = "savoryops_pos_scanner_muted";
+const SCANNER_MUTED_STORAGE_KEY = "wesoft_pos_scanner_muted";
 
 let sharedAudioCtx = null;
 

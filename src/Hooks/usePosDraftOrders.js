@@ -16,7 +16,7 @@ const safeJsonParse = (raw, fallback) => {
 export default function usePosDraftOrders({ ownerId, selectedBranch } = {}) {
   const storageKey =
     ownerId && selectedBranch
-      ? `savoryops_pos_drafts_${ownerId}_${selectedBranch}`
+      ? `wesoft_pos_drafts_${ownerId}_${selectedBranch}`
       : "";
 
   const [cartLines, setCartLines] = useState([]);
