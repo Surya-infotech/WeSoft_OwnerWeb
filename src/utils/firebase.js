@@ -114,7 +114,7 @@ export const requestOwnerNotificationPermission = async (token) => {
 
       if (response.ok) {
         lastRegisteredFcmToken = fcmToken;
-        localStorage.setItem("SAVORYOPS_OWNER_FCM_TOKEN", fcmToken);
+        localStorage.setItem("WESOFT_OWNER_FCM_TOKEN", fcmToken);
       } else {
         const resData = await response.json().catch(() => ({}));
         console.warn("⚠️ [FCM] Failed to save owner token on backend:", response.status, resData);
@@ -138,7 +138,7 @@ export const requestOwnerNotificationPermission = async (token) => {
  * @param {string} token - Owner JWT token
  */
 export const removeOwnerFcmToken = async (token) => {
-  const fcmToken = localStorage.getItem("SAVORYOPS_OWNER_FCM_TOKEN");
+  const fcmToken = localStorage.getItem("WESOFT_OWNER_FCM_TOKEN");
   if (!fcmToken) return;
 
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
@@ -159,7 +159,7 @@ export const removeOwnerFcmToken = async (token) => {
       console.error("[FCM] Error removing owner FCM token:", err);
     } finally {
       lastRegisteredFcmToken = null;
-      localStorage.removeItem("SAVORYOPS_OWNER_FCM_TOKEN");
+      localStorage.removeItem("WESOFT_OWNER_FCM_TOKEN");
     }
   }
 };
@@ -198,7 +198,7 @@ export const setupForegroundNotificationListener = async (onReceive) => {
 
     // Dispatch custom window event for in-app real-time notification list refresh
     try {
-      window.dispatchEvent(new CustomEvent("savoryops_notification_received", { detail: payload }));
+      window.dispatchEvent(new CustomEvent("wesoft_notification_received", { detail: payload }));
     } catch {
       // Ignore
     }

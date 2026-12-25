@@ -33,7 +33,7 @@ messaging.onBackgroundMessage((payload) => {
       body: payload.data?.body || "",
       icon: payload.data?.icon || "/logo.png",
       badge: "/logo.png",
-      tag: payload.data?.tag || payload.data?.type || "savoryops_notification",
+      tag: payload.data?.tag || payload.data?.type || "wesoft_notification",
       data: payload.data || {},
     };
 

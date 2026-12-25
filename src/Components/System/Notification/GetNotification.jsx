@@ -20,7 +20,7 @@ import '../../../Scss/System/Notification/getnotification.scss';
 
 const notifySync = () => {
     try {
-        window.dispatchEvent(new Event('savoryops_notification_received'));
+        window.dispatchEvent(new Event('wesoft_notification_received'));
     } catch { /* ignore */ }
 };
 

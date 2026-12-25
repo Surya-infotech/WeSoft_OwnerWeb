@@ -12,7 +12,7 @@ const Logout = () => {
     useEffect(() => {
         const performLogout = async () => {
             try {
-                const fcmToken = localStorage.getItem("SAVORYOPS_OWNER_FCM_TOKEN");
+                const fcmToken = localStorage.getItem("WESOFT_OWNER_FCM_TOKEN");
                 if (adminPanelBackendPath) {
                     await removeOwnerFcmToken(token);
                     if (token) {

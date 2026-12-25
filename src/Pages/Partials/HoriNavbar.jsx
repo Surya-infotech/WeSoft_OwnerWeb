@@ -272,10 +272,10 @@ const HoriNavbar = () => {
     useEffect(() => {
         fetchNotifications();
         const handlePush = () => fetchNotifications();
-        window.addEventListener('savoryops_notification_received', handlePush);
+        window.addEventListener('wesoft_notification_received', handlePush);
         const interval = setInterval(fetchNotifications, 60000);
         return () => {
-            window.removeEventListener('savoryops_notification_received', handlePush);
+            window.removeEventListener('wesoft_notification_received', handlePush);
             clearInterval(interval);
         };
     }, [fetchNotifications]);
