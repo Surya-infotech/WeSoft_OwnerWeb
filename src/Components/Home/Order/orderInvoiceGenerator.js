@@ -94,7 +94,7 @@ const loadLogoAsBase64 = async (url) => {
 };
 
 /**
- * CSS stylesheet exactly matching SavoryOps_UserWebsite / SavoryOps_UserApp
+ * CSS stylesheet exactly matching WeSoft_UserWebsite / WeSoft_UserApp
  */
 const generateInvoiceStyles = () => `
   @page {
@@ -525,7 +525,7 @@ const generateInvoiceStyles = () => `
 `;
 
 /**
- * Builds the inner invoice HTML matching SavoryOps_UserWebsite / SavoryOps_UserApp
+ * Builds the inner invoice HTML matching WeSoft_UserWebsite / WeSoft_UserApp
  */
 const generateInvoiceBodyHTML = (
   orderData,
