@@ -49,7 +49,7 @@ export const requestOwnerNotificationPermission = async (token) => {
     console.warn(
       "[FCM] Insecure origin detected (" + window.location.origin + "). " +
       "Web Push and Service Workers require HTTPS or localhost. " +
-      "For local development on custom domains (*.savoryops.local), enable Chrome flag: chrome://flags/#unsafely-treat-insecure-origin-as-secure"
+      "For local development on custom domains (*.wesoft.local), enable Chrome flag: chrome://flags/#unsafely-treat-insecure-origin-as-secure"
     );
   }
 
