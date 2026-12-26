@@ -492,7 +492,7 @@ const HoriNavbar = () => {
                                 setLanguageDropdownVisible(false);
                                 setQuickMenuVisible(false);
                                 setNotificationVisible(false);
-                                window.dispatchEvent(new CustomEvent('savoryops:open-ai-copilot', { detail: { prompt: '' } }));
+                                window.dispatchEvent(new CustomEvent('wesoft:open-ai-copilot', { detail: { prompt: '' } }));
                             }}
                             title={translations.aicopilot}
                             aria-label={translations.aicopilot}

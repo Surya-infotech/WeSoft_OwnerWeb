@@ -214,7 +214,7 @@ const AiInsightsHub = () => {
             ? translations.explainnextstepsprompt.replace('{title}', title)
             : title;
         window.dispatchEvent(
-            new CustomEvent('savoryops:open-ai-copilot', {
+            new CustomEvent('wesoft:open-ai-copilot', {
                 detail: { prompt },
             })
         );
@@ -340,7 +340,7 @@ const AiInsightsHub = () => {
                                 className="secondary-action-btn"
                                 onClick={() =>
                                     window.dispatchEvent(
-                                        new CustomEvent('savoryops:open-ai-copilot', {
+                                        new CustomEvent('wesoft:open-ai-copilot', {
                                             detail: { prompt: translations.todaypriorityactionsprompt },
                                         })
                                     )

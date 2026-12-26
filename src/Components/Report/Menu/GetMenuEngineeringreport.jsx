@@ -266,7 +266,7 @@ const GetMenuEngineeringreport = ({ searchValue, selectedFiscalYear, selectedBra
                                 className="ai-inline-helper-btn"
                                 onClick={() =>
                                     window.dispatchEvent(
-                                        new CustomEvent('savoryops:open-ai-copilot', {
+                                        new CustomEvent('wesoft:open-ai-copilot', {
                                             detail: { prompt: translations.menumargincopilotprompt },
                                         })
                                     )

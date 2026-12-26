@@ -406,7 +406,7 @@ const BarcodeLabelStudioModal = ({
 
   const handleDownloadZpl = () => {
     const filePrefix = sourceType === "purchase" && purchaseId ? `grn-${purchaseId}` : sourceType;
-    downloadZplFile(zplOutput, `savoryops-${filePrefix}-labels.zpl`);
+    downloadZplFile(zplOutput, `wesoft-${filePrefix}-labels.zpl`);
     setStatusMsg(translations.zpldownloaded);
   };
 

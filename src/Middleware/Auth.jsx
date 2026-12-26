@@ -116,7 +116,7 @@ export const AuthProvider = ({ children }) => {
             localStorage.removeItem("EMPLOYEE_ID");
             setEmployeeId("");
         }
-        window.dispatchEvent(new CustomEvent("savoryops:subscription-invalidate"));
+        window.dispatchEvent(new CustomEvent("wesoft:subscription-invalidate"));
     }, [adminTokenName, managerTokenName, idname]);
 
     useEffect(() => {
@@ -178,12 +178,12 @@ export const AuthProvider = ({ children }) => {
                     /* keep unauthenticated until login */
                 } finally {
                     if (!cancelled) {
-                        window.dispatchEvent(new CustomEvent("savoryops:verify-token-done"));
+                        window.dispatchEvent(new CustomEvent("wesoft:verify-token-done"));
                     }
                 }
             })();
         } else {
-            window.dispatchEvent(new CustomEvent("savoryops:verify-token-done"));
+            window.dispatchEvent(new CustomEvent("wesoft:verify-token-done"));
         }
 
         return () => {
@@ -208,7 +208,7 @@ export const AuthProvider = ({ children }) => {
         localStorage.removeItem("IMPERSONATED_OWNER_NAME");
         setIsImpersonated(false);
         setImpersonatedOwnerName("");
-        window.dispatchEvent(new CustomEvent("savoryops:subscription-invalidate"));
+        window.dispatchEvent(new CustomEvent("wesoft:subscription-invalidate"));
     };
 
     return (

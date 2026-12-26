@@ -628,7 +628,7 @@ const ShiftSchedule = () => {
                         className="ai-staffing-copilot-btn"
                         onClick={() =>
                           window.dispatchEvent(
-                            new CustomEvent("savoryops:open-ai-copilot", {
+                            new CustomEvent("wesoft:open-ai-copilot", {
                               detail: {
                                 prompt: `${aiStaffingHint.title}: ${aiStaffingHint.summary}`,
                               },

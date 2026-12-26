@@ -414,7 +414,7 @@ export const generateZplLabels = ({
   return blocks.join("\n\n");
 };
 
-export const downloadZplFile = (zplContent, filename = "savoryops-labels.zpl") => {
+export const downloadZplFile = (zplContent, filename = "wesoft-labels.zpl") => {
   if (!zplContent) return;
   const blob = new Blob([zplContent], { type: "text/plain;charset=utf-8" });
   const url = URL.createObjectURL(blob);

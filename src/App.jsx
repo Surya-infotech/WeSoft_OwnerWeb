@@ -99,8 +99,8 @@ const AppContent = () => {
       setAiCopilotPrompt(prompt);
       setAiCopilotOpen(true);
     };
-    window.addEventListener("savoryops:open-ai-copilot", handleOpenCopilot);
-    return () => window.removeEventListener("savoryops:open-ai-copilot", handleOpenCopilot);
+    window.addEventListener("wesoft:open-ai-copilot", handleOpenCopilot);
+    return () => window.removeEventListener("wesoft:open-ai-copilot", handleOpenCopilot);
   }, []);
 
   const handleExitImpersonation = () => {

@@ -7,7 +7,7 @@ import { createTheme } from "@mui/material/styles";
  * - Surfaces:  var(--page-color), var(--form-input-color)
  * - Text:      var(--text-color)
  *
- * Matches SavoryOpsAdminPanel `src/theme/muiTheme.js` so Owner and Admin share the same MUI defaults.
+ * Matches WeSoft_AdminPanel `src/theme/muiTheme.js` so Owner and Admin share the same MUI defaults.
  */
 export const muiTheme = createTheme({
   typography: {
