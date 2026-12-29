@@ -253,7 +253,7 @@ const AddSupplier = () => {
                                                 placeholder={translations.phonenumberplaceholder}
                                                 value={phone}
                                                 onChange={handlePhoneChange}
-                                                defaultCountry="IN"
+                                                defaultCountry="AZ"
                                                 required
                                                 autoComplete="off"
                                             />

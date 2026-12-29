@@ -383,7 +383,7 @@ const EditBranch = () => {
                                                 placeholder={translations.phonenumberplaceholder}
                                                 value={branchDetails.phone}
                                                 onChange={handlePhoneChange}
-                                                defaultCountry="IN"
+                                                defaultCountry="AZ"
                                                 required
                                             />
                                             {phoneError && (

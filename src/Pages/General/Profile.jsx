@@ -385,7 +385,7 @@ const Profile = () => {
                                 <div className={`phone-input-wrapper ${phoneError ? 'has-phone-error' : ''}`}>
                                     <PhoneInput
                                         international
-                                        defaultCountry="IN"
+                                        defaultCountry="AZ"
                                         value={profileData.phone}
                                         onChange={handlePhoneChange}
                                         placeholder={translations.phone}

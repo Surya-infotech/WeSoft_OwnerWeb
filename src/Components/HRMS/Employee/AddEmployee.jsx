@@ -446,7 +446,7 @@ const AddEmployee = () => {
                                             placeholder={translations.phonenumberplaceholder}
                                             value={formData.phone}
                                             onChange={handlePhoneChange}
-                                            defaultCountry="IN"
+                                            defaultCountry="AZ"
                                             required
                                         />
                                         {phoneError && (

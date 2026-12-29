@@ -98,7 +98,7 @@ export default function PosSplitPaymentModal({
                       placeholder={translations.phonenumberplaceholder}
                       value={orderPhoneNumber}
                       onChange={handleOrderPhoneChange}
-                      defaultCountry="IN"
+                      defaultCountry="AZ"
                       disabled={orderSubmitting}
                     />
                     {orderPhoneError ? (

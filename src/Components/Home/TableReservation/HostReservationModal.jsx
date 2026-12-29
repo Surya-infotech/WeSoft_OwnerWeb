@@ -319,7 +319,7 @@ const HostReservationModal = ({
                                         placeholder={translations.phonenumberplaceholder}
                                         value={phone}
                                         onChange={handlePhoneChange}
-                                        defaultCountry="IN"
+                                        defaultCountry="AZ"
                                         autoComplete="off"
                                     />
                                     {phoneError ? <div className="phone-error-message">{phoneError}</div> : null}

@@ -363,7 +363,7 @@ const IssueGiftCardModal = ({
                                                 <div className={`phone-input-wrapper ${purchaserPhoneError ? "has-phone-error" : ""}`}>
                                                     <PhoneInput
                                                         international
-                                                        defaultCountry="IN"
+                                                        defaultCountry="AZ"
                                                         placeholder={translations.phonenumberplaceholder}
                                                         value={purchaserPhone}
                                                         onChange={(val) => validateOptionalPhone(val, setPurchaserPhone, setPurchaserPhoneError)}
