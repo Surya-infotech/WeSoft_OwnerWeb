@@ -1,5 +1,6 @@
 const LANGUAGE_OPTIONS = [
     { name: 'Arabic', code: 'SA', short: 'Ara' },
+    { name: 'Azerbaijani', code: 'AZ', short: 'Aze' },
     { name: 'Chinese (S)', code: 'CN', short: 'ZH-S' },
     { name: 'Chinese (T)', code: 'TW', short: 'ZH-T' },
     { name: 'Dutch', code: 'NL', short: 'Dut' },
@@ -23,6 +24,7 @@ const DEFAULT_LANGUAGE = 'English';
 
 const BROWSER_LANG_MAP = {
     ar: 'Arabic',
+    az: 'Azerbaijani',
     nl: 'Dutch',
     en: 'English',
     et: 'Estonian',
